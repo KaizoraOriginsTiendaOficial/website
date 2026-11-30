@@ -493,6 +493,28 @@ footer { border-top: 1px solid rgba(255,255,255,.1); padding: 30px 0; background
 .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .video-more { text-align: center; margin-top: 22px; }
 
+/* Estreno de YouTube con cuenta atrás */
+.yt-premiere { position: absolute; inset: 0; display: flex; align-items: flex-end; background-size: cover; background-position: center; background-color: #14101a; color: #fff; }
+.yt-premiere::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,11,23,.15) 20%, rgba(16,11,23,.92) 100%); }
+.yt-badge { position: absolute; top: 14px; left: 14px; z-index: 1; background: var(--pink); color: #190b18; font-weight: 800; font-size: .72rem; letter-spacing: .08em; padding: 5px 12px; border-radius: 999px; }
+.yt-info { position: relative; z-index: 1; width: 100%; padding: 22px; }
+.yt-title { font-weight: 800; font-size: clamp(1rem, 2.4vw, 1.5rem); line-height: 1.25; }
+.yt-date { color: var(--muted); font-size: .9rem; margin: 4px 0 14px; text-transform: capitalize; }
+.yt-count { display: flex; gap: 10px; }
+.yt-count div { background: rgba(255,255,255,.1); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; min-width: 64px; text-align: center; backdrop-filter: blur(4px); }
+.yt-count b { display: block; font-size: clamp(1.2rem, 3.4vw, 1.9rem); font-weight: 900; color: var(--pink2); font-variant-numeric: tabular-nums; }
+.yt-count i { font-style: normal; font-size: .68rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+@media (max-width: 560px) {
+  .yt-badge { top: 8px; left: 8px; font-size: .62rem; padding: 3px 9px; }
+  .yt-info { padding: 10px 12px; }
+  .yt-title { font-size: .88rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .yt-date { font-size: .72rem; margin: 2px 0 8px; }
+  .yt-count { gap: 6px; }
+  .yt-count div { padding: 4px 6px; min-width: 46px; border-radius: 9px; }
+  .yt-count b { font-size: 1.05rem; }
+  .yt-count i { font-size: .58rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
@@ -1342,7 +1364,7 @@ canvas#fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-eve
       <p>Siempre el vídeo más reciente del canal, se actualiza solo.</p>
     </div>
     <div class="video-wrap reveal">
-      <div class="video-frame">
+      <div class="video-frame" id="ytFrame">
         <iframe src="https://www.youtube.com/embed?listType=playlist&amp;list=UUQYr-sDFBeRW1IucnZWdlIg" title="Último vídeo de YoSoyAnthony" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
       </div>
       <div class="video-more"><a class="btn btn-primary" href="https://www.youtube.com/@YonoSoyAnthony" target="_blank" rel="noopener noreferrer">VER EL CANAL ↗</a></div>
@@ -1649,6 +1671,63 @@ const countdownTimer = setInterval(updateCountdown, 1000);
     const nl=document.getElementById('navLinks'); if(nl) nl.classList.remove('open');
     const h=a.getAttribute('href'); if(h&&h.charAt(0)==='#'){ const t=document.querySelector(h); if(t){ t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); } }
   }));
+})();
+</script>
+<script>
+/* Último vídeo / próximo estreno de YouTube.
+   Pega tu llave de API en YT_API_KEY (ver instrucciones). Si queda vacía, se queda el reproductor simple de la lista de subidas. */
+(function () {
+  var YT_API_KEY = '';                                  // <- AQUÍ tu llave de la YouTube Data API v3
+  var UPLOADS = 'UUQYr-sDFBeRW1IucnZWdlIg';             // lista de subidas del canal
+  var box = document.getElementById('ytFrame');
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function cuenta(ms) {
+    var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    return { d: d, h: pad(h), m: pad(m), s: pad(s % 60) };
+  }
+  function elegir(items, ahora) {   // primero un estreno futuro (el más cercano); si no hay, el más reciente
+    var prox = null;
+    items.forEach(function (v) {
+      var l = v.liveStreamingDetails; if (!l || !l.scheduledStartTime || l.actualStartTime) return;
+      var t = Date.parse(l.scheduledStartTime); if (t > ahora && (!prox || t < prox.t)) prox = { v: v, t: t };
+    });
+    return prox ? { tipo: 'estreno', v: prox.v, t: prox.t } : (items[0] ? { tipo: 'video', v: items[0] } : null);
+  }
+  function embed(id) {
+    box.innerHTML = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(id) + '" title="Último vídeo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+  }
+  function tarjeta(v, t) {
+    var th = v.snippet.thumbnails || {}, img = (th.maxres || th.standard || th.high || th.medium || {}).url || '';
+    var fecha = new Date(t).toLocaleString('es', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' });
+    var a = document.createElement('a'); a.className = 'yt-premiere'; a.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id); a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.style.backgroundImage = img ? 'url("' + img + '")' : 'none';
+    a.innerHTML = '<span class="yt-badge">ESTRENO</span><div class="yt-info"><div class="yt-title"></div><div class="yt-date"></div><div class="yt-count" aria-live="off"></div></div>';
+    a.querySelector('.yt-title').textContent = v.snippet.title; a.querySelector('.yt-date').textContent = fecha;
+    box.innerHTML = ''; box.appendChild(a);
+    var out = a.querySelector('.yt-count');
+    function tick() {
+      var r = t - Date.now();
+      if (r <= 0) { clearInterval(iv); embed(v.id); return; }
+      var c = cuenta(r);
+      out.innerHTML = '<div><b>' + c.d + '</b><i>días</i></div><div><b>' + c.h + '</b><i>horas</i></div><div><b>' + c.m + '</b><i>min</i></div><div><b>' + c.s + '</b><i>seg</i></div>';
+    }
+    var iv = setInterval(tick, 1000); tick();
+  }
+  if (typeof module !== 'undefined') module.exports = { cuenta: cuenta, elegir: elegir };
+  if (!box || !YT_API_KEY) return;
+  function pedir(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  var base = 'https://www.googleapis.com/youtube/v3/';
+  pedir(base + 'playlistItems?part=contentDetails&maxResults=10&playlistId=' + UPLOADS + '&key=' + YT_API_KEY).then(function (j) {
+    var ids = (j.items || []).map(function (i) { return i.contentDetails.videoId; }).filter(Boolean);
+    if (!ids.length) return;
+    return pedir(base + 'videos?part=snippet,liveStreamingDetails,status&id=' + ids.join(',') + '&key=' + YT_API_KEY).then(function (r) {
+      var orden = {}; ids.forEach(function (id, i) { orden[id] = i; });
+      var items = (r.items || []).filter(function (v) { return v.status && v.status.privacyStatus === 'public'; }).sort(function (a, b) { return orden[a.id] - orden[b.id]; });
+      var e = elegir(items, Date.now()); if (!e) return;
+      if (e.tipo === 'estreno') tarjeta(e.v, e.t); else embed(e.v.id);
+    });
+  }).catch(function () { /* si falla, se queda el reproductor simple */ });
 })();
 </script>
 </body>
