@@ -5,2042 +5,1139 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#09070e">
 <title>Kaizora Origins | Próximamente</title>
-
 <style>
-:root{
-    --bg:#09070e;
-    --panel:#12101c;
-    --panel2:#1b1729;
-    --purple:#9B5DE5;
-    --pink:#FF6DE1;
-    --white:#f7f3ff;
-    --muted:#aaa0bb;
-    --green:#65e6a7;
-    --red:#ff557a;
-}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Pixelify+Sans:wght@500;600;700&display=swap');
+:root{--bg:#09070e;--white:#f7f3ff;--muted:#c4bad4;--acc:#ff6de1;--acc2:#9B5DE5;--line:#63418a;--glow:#9b5de533;--top:#25133b;}
+body.th-navidad{--bg:#07101f;--acc:#ff5a6e;--acc2:#2fbf7a;--line:#2f6b8a;--glow:#4dd68c33;--top:#15335e;}
+body.th-halloween{--bg:#0b0612;--acc:#ff8a1f;--acc2:#9B5DE5;--line:#7a4a1c;--glow:#ff8a1f33;--top:#3a1450;}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-    margin:0;
-    padding:25px 14px 60px;
-    background:
-        radial-gradient(ellipse at 50% 0%,#25133b 0%,transparent 45%),
-        var(--bg);
-    color:var(--white);
-    font-family:Arial,Helvetica,sans-serif;
-}
+body{margin:0;padding:25px 14px 60px;background:radial-gradient(ellipse at 50% 0%,var(--top) 0%,transparent 48%),var(--bg);color:var(--white);font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif}
 .page{width:min(1050px,100%);margin:auto}
-header{text-align:center;margin:10px auto 28px}
-.logo{
-    font-size:clamp(32px,7vw,58px);
-    font-weight:1000;
-    letter-spacing:3px;
-    background:linear-gradient(100deg,#fff,#cba4ff,#ff6de1);
-    color:transparent;
-    background-clip:text;
-    -webkit-background-clip:text;
-    text-shadow:0 0 35px #9b5de544;
-}
-.subtitle{
-    color:var(--muted);
-    font-size:13px;
-    letter-spacing:4px;
-    font-weight:800;
-    margin-top:5px;
-}
-.intro{
-    text-align:center;
-    color:#c9bfd7;
-    line-height:1.7;
-    max-width:650px;
-    margin:0 auto 24px;
-}
-.game-shell{
-    background:linear-gradient(145deg,#171121,#0d0a14);
-    border:1px solid #63418a;
-    border-radius:18px;
-    padding:14px;
-    box-shadow:0 0 45px #9b5de522,0 20px 60px #0008;
-}
-.game-heading{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-    flex-wrap:wrap;
-    padding:5px 4px 13px;
-}
-.game-heading strong{color:var(--pink);letter-spacing:1px}
-.game-heading span{font-size:12px;color:var(--muted)}
-.hud{
-    display:grid;
-    grid-template-columns:repeat(5,minmax(0,1fr));
-    gap:8px;
-    margin-bottom:12px;
-}
-.hud-item{
-    background:#0b0911;
-    border:1px solid #332441;
-    border-radius:10px;
-    padding:9px 7px;
-    min-width:0;
-}
-.hud-label{
-    font-size:10px;
-    color:var(--muted);
-    font-weight:800;
-    letter-spacing:1px;
-    text-transform:uppercase;
-}
-.hud-value{
-    font-size:15px;
-    font-weight:900;
-    margin-top:5px;
-    overflow-wrap:anywhere;
-}
-#healthText{color:#ff6688}
-#moneyText{color:#ffd66e}
-#killsText{color:#cba4ff}
-#armorText{color:#8edbff}
-#hungerText{color:#ffad70}
-.canvas-wrap{
-    width:100%;
-    position:relative;
-    overflow:hidden;
-    border-radius:12px;
-    border:1px solid #49315f;
-    background:#090711;
-}
-canvas{
-    display:block;
-    width:100%;
-    height:auto;
-    aspect-ratio:900/410;
-    touch-action:none;
-}
-.boss-panel{
-    display:none;
-    margin:0 0 10px;
-    background:#100b18;
-    border:1px solid #673b85;
-    border-radius:10px;
-    padding:9px 12px;
-}
+.garland{display:none;height:26px;position:relative;margin:-25px -14px 14px;overflow:hidden;border-top:3px solid #1d2a1d}
+body.th-navidad .garland{display:block}
+.garland::before,.garland::after{content:"";position:absolute;inset:0}
+.garland::before{background:radial-gradient(circle at 14px 13px,#ff4d5e 0 6px,transparent 7px) 0 0/56px 26px,radial-gradient(circle at 42px 13px,#ffe14d 0 6px,transparent 7px) 0 0/56px 26px;animation:gl 1.4s steps(2) infinite}
+.garland::after{background:radial-gradient(circle at 28px 13px,#4dd6ff 0 6px,transparent 7px) 0 0/56px 26px,radial-gradient(circle at 0 13px,#5dff9a 0 6px,transparent 7px) 0 0/56px 26px;animation:gl 1.4s steps(2) infinite reverse}
+@keyframes gl{50%{opacity:.35}}
+header{text-align:center;margin:10px auto 22px}
+.logo{font-size:clamp(34px,7vw,60px);font-weight:900;letter-spacing:3px;background:linear-gradient(100deg,#fff,#cba4ff,#ff6de1);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 35px var(--glow)}
+body.th-navidad .logo{background-image:linear-gradient(100deg,#fff,#ffb3bd,#7dffb4)}
+body.th-halloween .logo{background-image:linear-gradient(100deg,#fff0d9,#ff8a1f,#c08cff)}
+.subtitle{color:var(--muted);font-size:14px;letter-spacing:4px;font-weight:800;margin-top:5px}
+.intro{text-align:center;color:#d8cfe6;line-height:1.7;max-width:680px;margin:0 auto 24px;font-size:16px}
+.game-shell{background:linear-gradient(145deg,#171121,#0d0a14);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 0 45px var(--glow),0 20px 60px #0008}
+body.th-navidad .game-shell{background:linear-gradient(145deg,#0f1c33,#0a1222)}
+body.th-halloween .game-shell{background:linear-gradient(145deg,#1d0f22,#0e0714)}
+.game-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 4px 12px}
+.game-heading strong{color:var(--acc);letter-spacing:1px;font-size:15px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tools label{font-size:12px;color:var(--muted);font-weight:700}
+.tools select,.tools button{background:#0b0911;color:#fff;border:1px solid #4d3a63;border-radius:8px;padding:7px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.tools select:disabled{opacity:.5;cursor:not-allowed}
+.hud{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.hud-item{background:#0b0911;border:1px solid #3a2a4c;border-radius:10px;padding:9px 9px 10px;min-width:0}
+.hud-label{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.hud-value{font-size:18px;font-weight:900;margin-top:4px;overflow-wrap:anywhere}
+.bar{height:6px;background:#2a2036;border-radius:6px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;transition:width .2s}
+#healthText{color:#ff7d98}#healthBar i{background:linear-gradient(90deg,#ff4d6d,#ff8aa0)}
+#hungerText{color:#ffb680}#hungerBar i{background:linear-gradient(90deg,#ff9248,#ffd08a)}
+#moneyText{color:#ffd66e}#killsText{color:#d6b4ff}#armorText{color:#8edbff}#bossTimeText{color:var(--acc)}
+.canvas-wrap{width:100%;position:relative;overflow:hidden;border-radius:12px;border:1px solid #49315f;background:#090711}
+canvas{display:block;width:100%;height:auto;aspect-ratio:900/410;touch-action:none}
+.boss-panel{display:none;margin:0 0 10px;background:#100b18;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
 .boss-panel.active{display:block}
-.boss-top{
-    display:flex;
-    justify-content:space-between;
-    gap:8px;
-    font-size:12px;
-    font-weight:900;
-    margin-bottom:7px;
-}
-.boss-top span:first-child{color:var(--pink)}
-.boss-bar{
-    height:10px;
-    background:#35233e;
-    border-radius:20px;
-    overflow:hidden;
-}
-.boss-fill{
-    width:100%;
-    height:100%;
-    background:linear-gradient(90deg,#9B5DE5,#FF6DE1);
-    transition:width .15s;
-}
-.controls{
-    display:grid;
-    grid-template-columns:repeat(6,1fr);
-    gap:8px;
-    margin-top:12px;
-}
-.control{
-    min-height:48px;
-    border:1px solid #51366b;
-    background:linear-gradient(145deg,#241632,#130e1d);
-    color:white;
-    border-radius:11px;
-    font-weight:900;
-    font-size:13px;
-    cursor:pointer;
-    touch-action:none;
-    user-select:none;
-    -webkit-user-select:none;
-}
+.boss-top{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:900;margin-bottom:7px}
+.boss-top span:first-child{color:var(--acc)}
+.boss-bar{height:12px;background:#35233e;border-radius:20px;overflow:hidden}
+.boss-fill{width:100%;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .15s}
+.controls{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+.control{min-height:50px;border:1px solid #51366b;background:linear-gradient(145deg,#241632,#130e1d);color:#fff;border-radius:11px;font-weight:800;font-size:14px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;font-family:inherit}
 .control:active{background:#59347b;transform:scale(.97)}
-.control.attack{border-color:#a64eaa;color:#ffb4f1}
-.control.pause{border-color:#71608b;color:#d8c7f4}
-.game-message{
-    text-align:center;
-    color:var(--muted);
-    font-size:11px;
-    line-height:1.6;
-    padding:10px 3px 0;
-}
-.section-title{
-    text-align:center;
-    margin:45px 0 20px;
-}
-.section-title small{
-    color:var(--pink);
-    font-weight:900;
-    letter-spacing:3px;
-}
-.section-title h2{
-    font-size:clamp(24px,5vw,34px);
-    margin:9px 0;
-}
-.section-title p{color:var(--muted);font-size:13px}
-.shop{
-    background:linear-gradient(145deg,#15101e,#0d0a13);
-    border:1px solid #49315f;
-    border-radius:16px;
-    padding:18px;
-}
+.control.attack{border-color:var(--acc);color:#fff}
+.control.pause{border-color:#71608b;color:#e2d4f8}
+.control.big{width:100%;margin-top:10px;font-size:15px}
+.control.start{border-color:var(--acc);background:linear-gradient(100deg,var(--acc2),var(--acc))}
+.game-message{text-align:center;color:var(--muted);font-size:13px;line-height:1.6;padding:12px 3px 0;min-height:44px}
+.section-title{text-align:center;margin:45px 0 20px}
+.section-title small{color:var(--acc);font-weight:900;letter-spacing:3px;font-size:13px}
+.section-title h2{font-size:clamp(26px,5vw,36px);margin:9px 0}
+.section-title p{color:var(--muted);font-size:15px;margin:0}
+.shop{background:linear-gradient(145deg,#15101e,#0d0a13);border:1px solid var(--line);border-radius:16px;padding:18px}
 .shop-category{margin:20px 0 12px}
-.shop-category h3{
-    color:var(--pink);
-    font-size:15px;
-    letter-spacing:1px;
-    border-bottom:1px solid #382543;
-    padding-bottom:9px;
-}
-.shop-grid{
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:10px;
-}
-.shop-card{
-    background:#100d17;
-    border:1px solid #352541;
-    border-radius:12px;
-    padding:13px;
-    min-width:0;
-}
-.shop-card h4{margin:0 0 7px;font-size:14px}
-.shop-card p{
-    color:var(--muted);
-    font-size:11px;
-    line-height:1.5;
-    min-height:32px;
-}
-.shop-price{color:#ffd66e;font-weight:900;font-size:13px}
-.shop-card button{
-    width:100%;
-    border:0;
-    border-radius:8px;
-    margin-top:10px;
-    padding:10px 6px;
-    background:linear-gradient(100deg,#8b49c7,#d94fba);
-    color:white;
-    font-weight:900;
-    font-size:11px;
-    cursor:pointer;
-}
-.shop-card button:disabled{
-    background:#30283a;
-    color:#887d96;
-    cursor:not-allowed;
-}
-.shop-status{
-    font-size:10px;
-    color:var(--muted);
-    margin-top:7px;
-    min-height:12px;
-}
-.notice{
-    margin-top:20px;
-    border:1px solid #57386e;
-    background:#130e1c;
-    border-radius:12px;
-    padding:14px;
-    text-align:center;
-    color:#c8bad8;
-    font-size:12px;
-    line-height:1.7;
-}
+.shop-category h3{color:var(--acc);font-size:16px;letter-spacing:1px;border-bottom:1px solid #382543;padding-bottom:9px;margin:0 0 12px}
+.shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.shop-card{background:#100d17;border:1px solid #352541;border-radius:12px;padding:13px;min-width:0;transition:border-color .2s,box-shadow .2s}
+.shop-card.afford{border-color:#3fbf7f;box-shadow:0 0 14px #3fbf7f33}
+.shop-card.owned{opacity:.72}
+.shop-card h4{margin:0 0 6px;font-size:16px}
+.shop-card p{color:var(--muted);font-size:13px;line-height:1.5;min-height:40px;margin:0 0 6px}
+.shop-price{color:#ffd66e;font-weight:900;font-size:16px}
+.shop-need{font-size:12px;color:#b6aac8;min-height:16px;margin-top:3px}
+.shop-card.afford .shop-need{color:#6dffae}
+.shop-card button{width:100%;border:0;border-radius:8px;margin-top:8px;padding:11px 6px;background:linear-gradient(100deg,var(--acc2),var(--acc));color:white;font-weight:900;font-size:13px;cursor:pointer;font-family:inherit}
+.shop-card button:disabled{background:#30283a;color:#a89cb8;cursor:not-allowed}
+.shop-status{font-size:12px;color:#ffd0f0;margin-top:7px;min-height:15px}
+.notice{margin-top:20px;border:1px solid var(--line);background:#130e1c;border-radius:12px;padding:15px;text-align:center;color:#d6c9e6;font-size:14px;line-height:1.7}
 @media(max-width:650px){
-    body{padding:16px 9px 40px}
-    .game-shell{padding:9px}
-    .hud{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .controls{grid-template-columns:repeat(3,1fr)}
-    .control{min-height:46px}
-    .shop{padding:12px}
-    .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body{padding:16px 9px 40px}
+ .game-shell{padding:9px}
+ .hud{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .controls{grid-template-columns:repeat(3,1fr)}
+ .control{min-height:50px}
+ .shop{padding:12px}
+ .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hud-value{font-size:16px}
 }
-@media(max-width:380px){
-    .shop-grid{grid-template-columns:1fr}
-}
+@media(max-width:380px){.shop-grid{grid-template-columns:1fr}}
+
+/* --- estilo Minecraft --- */
+:root{--px:'Pixelify Sans','Trebuchet MS',system-ui,sans-serif}
+.logo{font-family:var(--px);font-weight:700;letter-spacing:.04em;font-size:clamp(48px,11vw,96px);line-height:.95;background:linear-gradient(180deg,#f2f2f2 10%,#b9b9b9 50%,#7a7a7a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(1px 1px 0 #1c1c1c) drop-shadow(2px 2px 0 #1c1c1c) drop-shadow(3px 3px 0 #1c1c1c) drop-shadow(4px 4px 0 #1c1c1c) drop-shadow(6px 8px 0 rgba(0,0,0,.45))}
+.subtitle{font-family:var(--px);font-weight:700;font-size:clamp(18px,3.2vw,28px);letter-spacing:.14em;color:#ff9bea;text-shadow:3px 3px 0 #5a1a4f;margin-top:10px}
+.intro{font-size:17px}
+.game-shell,.shop{border-radius:0;border:4px solid;border-color:#6a5885 #120b1a #120b1a #6a5885;background:#2b2236;box-shadow:0 0 0 4px #000,8px 8px 0 4px rgba(0,0,0,.45)}
+.game-heading strong,.hud-label,.hud-value,.boss-top,.control,.shop-card h4,.shop-price,.section-title small,.section-title h2,.shop-category h3,.shop-card button,.tools label,.tools select,.tools button{font-family:var(--px)}
+.game-heading strong{font-size:18px;color:#ff9bea;text-shadow:2px 2px 0 #000}
+.hud-item{border-radius:0;background:#18111f;border:3px solid;border-color:#0c0712 #4d3a63 #4d3a63 #0c0712}
+.hud-label{font-size:13px;letter-spacing:.08em}.hud-value{font-size:20px;text-shadow:2px 2px 0 #000}
+.bar{border-radius:0;height:8px;background:#0c0712;border:2px solid #000}
+.canvas-wrap{border-radius:0;border:4px solid #000;box-shadow:inset 0 0 0 3px #4d3a63;background:#000}
+.boss-panel{border-radius:0;border:3px solid #000;background:#18111f}
+.boss-bar{border-radius:0;height:18px;border:3px solid #000;background:#0c0712}
+.control,.tools select,.tools button{border-radius:0;background:#7d7d7d;color:#fff;border:3px solid #000;box-shadow:inset 3px 3px 0 #bdbdbd,inset -3px -3px 0 #4d4d4d;text-shadow:2px 2px 0 #3f3f3f;letter-spacing:.04em}
+.control{font-size:16px;font-weight:600}
+.control:hover,.tools button:hover{background:#7b86d4;color:#ffffa0;box-shadow:inset 3px 3px 0 #b9c0ff,inset -3px -3px 0 #4a52a0}
+.control:active{transform:none;background:#6a6a8a;box-shadow:inset 3px 3px 0 #4d4d4d,inset -3px -3px 0 #bdbdbd}
+.control.attack{background:#c43fa5;box-shadow:inset 3px 3px 0 #ffa8ec,inset -3px -3px 0 #7a2066;border-color:#000}
+.control.pause{border-color:#000}
+.control.start{background:#3f9b3f;box-shadow:inset 3px 3px 0 #86e086,inset -3px -3px 0 #236023;border-color:#000}
+.control.start:hover{background:#52bb52}
+.game-message{font-size:14px;color:#d8cfe6}
+.section-title h2{font-size:clamp(30px,6vw,46px);text-shadow:4px 4px 0 #000}
+.section-title small{font-size:15px;color:#55ff55;text-shadow:2px 2px 0 #0a3a0a}
+.shop-category h3{font-size:20px;color:#ff9bea;text-shadow:2px 2px 0 #000;border-bottom:4px dashed #4d3a63}
+.shop-card{border-radius:0;background:#100010;border:4px solid;border-image:linear-gradient(180deg,#5a00ff,#2b0080) 1;box-shadow:0 0 0 3px #000}
+.shop-card.afford{border-image:linear-gradient(180deg,#55ff55,#1f7a1f) 1;box-shadow:0 0 0 3px #000,0 0 16px #55ff5544}
+.shop-card h4{font-size:19px;color:#ffff55;text-shadow:2px 2px 0 #3f3f00}
+.shop-card p{font-size:14px;color:#d6d0e2}
+.shop-price{font-size:20px;color:#ffaa00;text-shadow:2px 2px 0 #3f2a00}
+.shop-card button{border-radius:0;border:3px solid #000;background:#3f9b3f;box-shadow:inset 3px 3px 0 #86e086,inset -3px -3px 0 #236023;text-shadow:2px 2px 0 #3f3f3f;font-size:15px}
+.shop-card button:hover:not(:disabled){background:#52bb52;color:#ffffa0}
+.shop-card button:disabled{background:#6b6b6b;box-shadow:inset 3px 3px 0 #8f8f8f,inset -3px -3px 0 #4a4a4a;color:#e0e0e0}
+.notice{border-radius:0;border:3px solid #000;background:#18111f;font-size:15px}
+.tools select{padding:6px 8px;box-shadow:inset 2px 2px 0 #bdbdbd,inset -2px -2px 0 #4d4d4d}
 </style>
 </head>
-
-<body>
+<body class="th-normal">
+<div class="garland" aria-hidden="true"></div>
 <div class="page">
-
 <header>
-    <div class="logo">KAIZORA</div>
-    <div class="subtitle">ORIGINS · PRÓXIMAMENTE</div>
+  <div class="logo">KAIZORA</div>
+  <div class="subtitle">ORIGINS · PRÓXIMAMENTE</div>
 </header>
-
-<p class="intro">
-    Tu aventura comienza aquí. Sobrevive a las criaturas, consigue monedas,
-    mejora tu equipamiento y prepárate para enfrentarte al enemigo más
-    poderoso del End.
-</p>
+<p class="intro">Tu aventura comienza aquí. Sobrevive a las criaturas, consigue monedas, mejora tu equipamiento y prepárate para enfrentarte al enemigo más poderoso del End.</p>
 
 <section class="game-shell" id="gameSection">
-
-    <div class="game-heading">
-        <strong>✦ SUPERVIVENCIA KAIZORA</strong>
-        <span>Jugador: Owner YoSoyAnthonyyy</span>
+  <div class="game-heading">
+    <strong>✦ SUPERVIVENCIA KAIZORA</strong>
+    <div class="tools">
+      <label for="diffSel">Dificultad</label>
+      <select id="diffSel"><option value="facil">Fácil</option><option value="normal" selected>Normal</option><option value="dificil">Difícil</option></select>
+      <button type="button" id="muteBtn" aria-label="Sonido">🔊 Sonido</button>
     </div>
+  </div>
 
-    <div class="hud">
-        <div class="hud-item">
-            <div class="hud-label">Vida</div>
-            <div class="hud-value" id="healthText">❤️ 10/10</div>
-        </div>
-        <div class="hud-item">
-            <div class="hud-label">Hambre</div>
-            <div class="hud-value" id="hungerText">🍖 100%</div>
-        </div>
-        <div class="hud-item">
-            <div class="hud-label">Monedas</div>
-            <div class="hud-value" id="moneyText">0</div>
-        </div>
-        <div class="hud-item">
-            <div class="hud-label">Eliminaciones</div>
-            <div class="hud-value" id="killsText">0</div>
-        </div>
-        <div class="hud-item">
-            <div class="hud-label">Armadura</div>
-            <div class="hud-value" id="armorText">Ninguna</div>
-        </div>
-    </div>
+  <div class="hud">
+    <div class="hud-item"><div class="hud-label">Vida</div><div class="hud-value" id="healthText">10/10</div><div class="bar" id="healthBar"><i></i></div></div>
+    <div class="hud-item"><div class="hud-label">Hambre</div><div class="hud-value" id="hungerText">100%</div><div class="bar" id="hungerBar"><i></i></div></div>
+    <div class="hud-item"><div class="hud-label">Monedas</div><div class="hud-value" id="moneyText">$0</div></div>
+    <div class="hud-item"><div class="hud-label">Eliminaciones</div><div class="hud-value" id="killsText">0</div></div>
+    <div class="hud-item"><div class="hud-label">Armadura</div><div class="hud-value" id="armorText">Ninguna</div></div>
+    <div class="hud-item"><div class="hud-label">Próximo jefe</div><div class="hud-value" id="bossTimeText">0:35</div></div>
+  </div>
 
-    <div class="boss-panel" id="bossPanel">
-        <div class="boss-top">
-            <span id="bossName">JEFE</span>
-            <span id="bossHealthText">100%</span>
-        </div>
-        <div class="boss-bar">
-            <div class="boss-fill" id="bossFill"></div>
-        </div>
-    </div>
+  <div class="boss-panel" id="bossPanel">
+    <div class="boss-top"><span id="bossName">JEFE</span><span id="bossHealthText">100%</span></div>
+    <div class="boss-bar"><div class="boss-fill" id="bossFill"></div></div>
+  </div>
 
-    <div class="canvas-wrap">
-        <canvas id="gameCanvas" width="900" height="410"></canvas>
-    </div>
+  <div class="canvas-wrap"><canvas id="gameCanvas" width="900" height="410"></canvas></div>
 
-    <div class="controls">
-        <button class="control" data-hold="left">◀ IZQUIERDA</button>
-        <button class="control" data-hold="right">DERECHA ▶</button>
-        <button class="control" data-action="jump">⬆ SALTAR</button>
-        <button class="control attack" data-action="shoot">🏹 DISPARAR</button>
-        <button class="control" data-action="eat">🍖 COMER</button>
-        <button class="control pause" data-action="pause">Ⅱ PAUSA</button>
-    </div>
+  <div class="controls">
+    <button class="control" data-hold="left">◀ IZQUIERDA</button>
+    <button class="control" data-hold="right">DERECHA ▶</button>
+    <button class="control" data-action="jump">⬆ SALTAR</button>
+    <button class="control attack" data-hold="fire">🏹 DISPARAR</button>
+    <button class="control" data-action="eat">🍖 COMER</button>
+    <button class="control pause" data-action="pause">Ⅱ PAUSA</button>
+  </div>
+  <button class="control big start" id="startBtn" type="button">▶ COMENZAR</button>
+  <button class="control big" id="restartBtn" type="button">↻ REINICIAR PARTIDA</button>
 
-    <div class="game-message" id="gameMessage">
-        A / D para moverte · ESPACIO para saltar · F para disparar · E para comer · P para pausar.
-        <br>Derrota las oleadas y vence al Ender Dragon para completar la aventura.
-    </div>
+  <div class="game-message" id="gameMessage"></div>
 </section>
 
 <div class="section-title" id="shopSection">
-    <small>MEJORA TU EQUIPAMIENTO</small>
-    <h2>Armería de Kaizora</h2>
-    <p>Compra mejoras con las monedas que consigas durante tu aventura.</p>
+  <small>MEJORA TU EQUIPAMIENTO</small>
+  <h2>Armería de Kaizora</h2>
+  <p>Compra mejoras con las monedas que consigas. Las que puedes pagar se marcan en verde. El juego se pausa mientras miras la tienda.</p>
 </div>
 
 <section class="shop">
-
-    <div class="shop-category">
-        <h3>⚔ ARMADURAS</h3>
-        <div class="shop-grid" id="armorShop"></div>
-    </div>
-
-    <div class="shop-category">
-        <h3>🏹 MEJORAS DE ARCO</h3>
-        <div class="shop-grid" id="bowShop"></div>
-    </div>
-
-    <div class="shop-category">
-        <h3>❤️ MEJORAS DE VIDA</h3>
-        <div class="shop-grid" id="heartShop"></div>
-    </div>
-
-    <div class="shop-category">
-        <h3>🍖 COMIDA</h3>
-        <div class="shop-grid" id="foodShop"></div>
-    </div>
-
-    <div class="notice">
-        <strong style="color:#FF6DE1">IMPORTANTE</strong><br>
-        Las mejoras se compran con monedas obtenidas jugando.
-        Cada mejora de armadura y arco debe desbloquearse en orden.
-        El objetivo definitivo es derrotar al Ender Dragon.
-    </div>
+  <div class="shop-category"><h3>⚔ ARMADURAS</h3><div class="shop-grid" id="armorShop"></div></div>
+  <div class="shop-category"><h3>🏹 MEJORAS DE ARCO</h3><div class="shop-grid" id="bowShop"></div></div>
+  <div class="shop-category"><h3>❤️ MEJORAS DE VIDA</h3><div class="shop-grid" id="heartShop"></div></div>
+  <div class="shop-category"><h3>🍖 COMIDA</h3><div class="shop-grid" id="foodShop"></div></div>
+  <div class="notice">
+    <strong style="color:var(--acc)">IMPORTANTE</strong><br>
+    Las mejoras se compran con monedas obtenidas jugando. Armaduras, arcos y corazones se desbloquean en orden.
+    Los enemigos sueltan regalos con bonificaciones. El objetivo final es derrotar al Ender Dragon.
+  </div>
 </section>
-
 </div>
 
 <script>
 "use strict";
+const THEME="normal";
+const TH={
+ normal:{title:"KAIZORA SURVIVAL",sub:"Prepárate para la aventura.",acc:"#ff6de1",acc2:"#b57cff",sky:["#100b20","#211332","#0b0911"],star:"#e6caff"},
+ navidad:{title:"KAIZORA · NAVIDAD",sub:"Defiende la Navidad de Kaizora.",acc:"#ff5a6e",acc2:"#5dff9a",sky:["#081230","#17306a","#2d2a5e"],star:"#ffffff"},
+ halloween:{title:"KAIZORA · HALLOWEEN",sub:"Sobrevive a la noche más oscura.",acc:"#ff8a1f",acc2:"#b57cff",sky:["#0c0416","#2a0b3a","#6a2418"],star:"#ffd9a8"}
+}[THEME];
 
-const canvas = document.getElementById("gameCanvas");
-const ctx = canvas.getContext("2d");
+const canvas=document.getElementById("gameCanvas");
+const ctx=canvas.getContext("2d");
+const W=900,H=410,GROUND=345;
+const $=id=>document.getElementById(id);
 
-const W = canvas.width;
-const H = canvas.height;
-const GROUND = 345;
+/* ---------- utilidades ---------- */
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function moneyFormat(v){return "$"+Math.floor(v).toLocaleString("en-US");}
+function moneyShort(v){v=Math.floor(v);if(v>=1e6)return "$"+(v/1e6).toFixed(v%1e6?2:0).replace(/\.?0+$/,"")+"M";if(v>=1e3)return "$"+(v/1e3).toFixed(v%1e3?1:0).replace(/\.0$/,"")+"K";return "$"+v;}
+function fmtTime(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
 
-let running = false;
-let paused = false;
-let gameOver = false;
-let victory = false;
-let lastFrame = 0;
-let animationTime = 0;
-let elapsed = 0;
-let spawnTimer = 0;
-let enemyProjectiles = [];
-let playerArrows = [];
-let particles = [];
-let enemies = [];
-let floatingTexts = [];
-let bossStage = 0;
-let bossWaiting = false;
-let bossAnnouncement = "";
-let announcementTimer = 0;
-let shake = 0;
-let invulnerable = 0;
-let frameId = 0;
-let countdown = 0;
-let countdownTimer = null;
+/* ---------- récords guardados ---------- */
+const SAVE_KEY="kzSurvivalBest_"+THEME;
+let best={kills:0,time:0,money:0,wins:0};
+try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(s)best=Object.assign(best,s);}catch(e){}
+function saveBest(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(best));}catch(e){}}
 
-const keys = {left:false,right:false};
-
-const player = {
-    x:115,
-    y:GROUND-58,
-    w:38,
-    h:58,
-    vx:0,
-    vy:0,
-    speed:260,
-    jumpPower:570,
-    grounded:true,
-    facing:1,
-    health:10,
-    maxHealth:10,
-    hunger:100,
-    money:0,
-    kills:0,
-    armor:0,
-    armorName:"Ninguna",
-    bow:0,
-    arrowDamage:1,
-    food:0,
-    attackCooldown:0,
-    hurtCooldown:0
-};
-
-const armorItems = [
-    {name:"Cuero",price:250000,defense:1},
-    {name:"Hierro",price:750000,defense:2},
-    {name:"Diamante",price:1800000,defense:3},
-    {name:"Netherite",price:4000000,defense:4},
-    {name:"Kaizora",price:8500000,defense:6}
-];
-
-const bowItems = [
-    {name:"Arco reforzado",price:300000,damage:2},
-    {name:"Arco de poder",price:850000,damage:3},
-    {name:"Arco celestial",price:1800000,damage:5},
-    {name:"Arco astral",price:3500000,damage:8},
-    {name:"Arco Kaizora",price:7000000,damage:12}
-];
-
-const heartItems = [
-    {name:"+2 corazones",price:500000,amount:2},
-    {name:"+2 corazones II",price:1000000,amount:2},
-    {name:"+2 corazones III",price:2000000,amount:2},
-    {name:"+2 corazones IV",price:3500000,amount:2},
-    {name:"+2 corazones V",price:5000000,amount:2}
-];
-
-const foodItems = [
-    {name:"Manzana",price:25000,hunger:20,heal:1},
-    {name:"Pan",price:50000,hunger:30,heal:1},
-    {name:"Carne cocinada",price:100000,hunger:45,heal:2},
-    {name:"Manzana dorada",price:350000,hunger:60,heal:5},
-    {name:"Carne encantada",price:750000,hunger:100,heal:8},
-    {name:"Banquete Kaizora",price:1500000,hunger:100,heal:15}
-];
-
-const bossSchedule = [
-    {time:35,type:"IRON GOLEM",name:"GUARDIÁN DE PIEDRA",hp:65,reward:180000},
-    {time:85,type:"WITHER",name:"WITHER",hp:110,reward:350000},
-    {time:145,type:"ENDERMAN EXE",name:"ENDERMAN EXE",hp:155,reward:650000},
-    {time:220,type:"WITHER EXE",name:"SEÑOR DEL VACÍO",hp:230,reward:1200000},
-    {time:310,type:"ENDER DRAGON",name:"ENDER DRAGON",hp:420,reward:5000000}
-];
-
-const normalTypes = [
-    {type:"ZOMBIE",hp:3,speed:65,reward:1200,damage:1,color:"#56a65c"},
-    {type:"SKELETON",hp:3,speed:75,reward:1600,damage:1,color:"#d6d0c7"},
-    {type:"CREEPER",hp:5,speed:58,reward:2200,damage:3,color:"#59bd69"},
-    {type:"ENDERMAN",hp:8,speed:105,reward:5000,damage:2,color:"#4b225f"},
-    {type:"IRON GOLEM",hp:16,speed:42,reward:8500,damage:3,color:"#aaa7a0"},
-    {type:"WITHER",hp:22,speed:52,reward:12000,damage:3,color:"#282631"}
-];
-
-function moneyFormat(value){
-    return "$"+Math.floor(value).toLocaleString("en-US");
+/* ---------- sonido sintetizado ---------- */
+let AC=null,muted=false;
+try{muted=localStorage.getItem("kzSurvMute")==="1";}catch(e){}
+function initAudio(){
+  if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){AC=null;}}
+  if(AC&&AC.state==="suspended")AC.resume();
+}
+function tone(f,d,type,vol,slide,delay){
+  if(muted||!AC)return;
+  try{
+    const t=AC.currentTime+(delay||0),o=AC.createOscillator(),g=AC.createGain();
+    o.type=type||"square";o.frequency.setValueAtTime(f,t);
+    if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);
+    g.gain.setValueAtTime(vol||.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02);
+  }catch(e){}
+}
+function sfx(n){
+  if(n==="shoot")tone(620,.09,"square",.035,-300);
+  else if(n==="hit")tone(220,.07,"square",.04,-80);
+  else if(n==="kill"){tone(300,.1,"triangle",.06,200);}
+  else if(n==="hurt"){tone(180,.22,"sawtooth",.07,-110);}
+  else if(n==="coin"){tone(880,.07,"square",.035);tone(1320,.1,"square",.035,0,.06);}
+  else if(n==="power"){tone(520,.1,"triangle",.07,0);tone(780,.1,"triangle",.07,0,.09);tone(1040,.16,"triangle",.07,0,.18);}
+  else if(n==="jump")tone(300,.12,"square",.03,260);
+  else if(n==="boom"){tone(110,.4,"sawtooth",.1,-80);tone(70,.5,"square",.07,-30,.05);}
+  else if(n==="boss"){tone(110,.5,"sawtooth",.09,40);tone(147,.5,"sawtooth",.09,40,.25);tone(98,.8,"sawtooth",.09,-20,.5);}
+  else if(n==="buy"){tone(660,.08,"square",.05);tone(990,.14,"square",.05,0,.08);}
+  else if(n==="no")tone(140,.15,"square",.05,-40);
+  else if(n==="win"){[523,659,784,1047].forEach((f,i)=>tone(f,.2,"triangle",.08,0,i*.14));}
+  else if(n==="lose"){[400,320,240,160].forEach((f,i)=>tone(f,.25,"sawtooth",.07,0,i*.16));}
+  else if(n==="tp")tone(900,.18,"sine",.05,-600);
 }
 
+/* ---------- datos ---------- */
+const DIFFS={facil:{hp:.8,dmg:.7,reward:1},normal:{hp:1,dmg:1,reward:1},dificil:{hp:1.3,dmg:1.35,reward:1.25}};
+let diff=DIFFS.normal;
+
+const player={x:115,y:GROUND-80,w:26,h:80,vx:0,vy:0,knock:0,speed:260,jumpPower:570,grounded:true,jumps:0,
+  health:10,maxHealth:10,hunger:100,money:0,kills:0,armor:0,armorName:"Ninguna",bow:0,arrowDamage:1,
+  hearts:0,food:[0,0,0,0,0,0],attackCooldown:0,regen:0};
+
+const armorItems=[
+ {name:"Cuero",price:250000,icon:"🥋"},{name:"Hierro",price:750000,icon:"⛓️"},{name:"Diamante",price:1800000,icon:"💎"},
+ {name:"Netherite",price:4000000,icon:"🖤"},{name:"Kaizora",price:8500000,icon:"👑"}];
+const bowItems=[
+ {name:"Arco reforzado",price:300000,damage:2,icon:"🏹"},{name:"Arco de poder",price:850000,damage:3,icon:"🏹"},
+ {name:"Arco celestial",price:1800000,damage:5,icon:"🌟"},{name:"Arco astral",price:3500000,damage:8,pierce:true,icon:"✨"},
+ {name:"Arco Kaizora",price:7000000,damage:12,pierce:true,icon:"👑"}];
+const heartItems=[
+ {name:"+2 corazones",price:500000,amount:2},{name:"+2 corazones II",price:1000000,amount:2},{name:"+2 corazones III",price:2000000,amount:2},
+ {name:"+2 corazones IV",price:3500000,amount:2},{name:"+2 corazones V",price:5000000,amount:2}];
+const foodItems=[
+ {name:"Manzana",price:25000,hunger:20,heal:1,icon:"🍎"},{name:"Pan",price:50000,hunger:30,heal:1,icon:"🍞"},
+ {name:"Carne cocinada",price:100000,hunger:45,heal:2,icon:"🍖"},{name:"Manzana dorada",price:350000,hunger:60,heal:5,icon:"🌟"},
+ {name:"Carne encantada",price:750000,hunger:100,heal:8,icon:"🥩"},{name:"Banquete Kaizora",price:1500000,hunger:100,heal:15,icon:"🍽️"}];
+
+const bossSchedule=[
+ {time:35,type:"IRON GOLEM",name:"GUARDIÁN DE PIEDRA",hp:65,reward:180000},
+ {time:85,type:"WITHER",name:"WITHER",hp:110,reward:350000},
+ {time:145,type:"ENDERMAN EXE",name:"ENDERMAN EXE",hp:155,reward:650000},
+ {time:220,type:"WITHER EXE",name:"SEÑOR DEL VACÍO",hp:230,reward:1200000},
+ {time:310,type:"ENDER DRAGON",name:"ENDER DRAGON",hp:420,reward:5000000}];
+
+const normalTypes=[
+ {type:"ZOMBIE",hp:3,speed:65,reward:1200,damage:1,color:"#56a65c"},
+ {type:"SKELETON",hp:3,speed:75,reward:1600,damage:1,color:"#d6d0c7"},
+ {type:"CREEPER",hp:5,speed:58,reward:2200,damage:3,color:"#59bd69"},
+ {type:"ENDERMAN",hp:8,speed:105,reward:5000,damage:2,color:"#4b225f"},
+ {type:"IRON GOLEM",hp:16,speed:42,reward:8500,damage:3,color:"#aaa7a0"},
+ {type:"WITHER",hp:22,speed:52,reward:12000,damage:3,color:"#282631"}];
+
+const DROPS={
+ heart:{glyph:"♥",color:"#ff4d6d",text:"+2 ♥",w:30},
+ food:{glyph:"🍖",color:"#ff9248",text:"+Hambre",w:24},
+ rapid:{glyph:"⚡",color:"#ffd24d",text:"Disparo rápido",w:16},
+ shield:{glyph:"🛡",color:"#4db8ff",text:"Escudo",w:15},
+ coins:{glyph:"$",color:"#ffd66e",text:"Monedas x2",w:15}};
+
+/* ---------- estado ---------- */
+let mode="intro",pauseReason="user",resumeAfterShop=false,cdTimer=0;
+let animationTime=0,elapsed=0,spawnTimer=1,shake=0,invulnerable=0;
+let enemies=[],enemyProjectiles=[],playerArrows=[],particles=[],floatingTexts=[],drops=[];
+let bossStage=0,bossWaiting=false,bossAnnouncement="",announcementTimer=0;
+let buffs={rapid:0,shield:0,coins:0},combo={count:0,timer:0};
+let hudTimer=0,canvasVisible=true,newRecord=false,runKills=0;
+const keys={left:false,right:false,fire:false};
+
+/* ---------- mensajes ---------- */
+const HINT="A / D mover · ESPACIO saltar (doble salto) · F disparar (mantén) · E comer · P pausa.";
+function showMessage(m){$("gameMessage").textContent=m;}
+
+/* ---------- HUD ---------- */
+function bossLabel(){
+  if(enemies.some(e=>e.boss))return "En combate";
+  if(bossStage>=bossSchedule.length)return "—";
+  if(bossWaiting)return "¡Se acerca!";
+  return fmtTime(bossSchedule[bossStage].time-elapsed);
+}
 function updateHUD(){
-    document.getElementById("healthText").textContent =
-        "❤️ "+Math.ceil(player.health)+"/"+player.maxHealth;
-    document.getElementById("hungerText").textContent =
-        "🍖 "+Math.floor(player.hunger)+"%";
-    document.getElementById("moneyText").textContent =
-        moneyFormat(player.money);
-    document.getElementById("killsText").textContent =
-        player.kills;
-    document.getElementById("armorText").textContent =
-        player.armorName;
-
-    const boss = enemies.find(e=>e.boss);
-    const panel = document.getElementById("bossPanel");
-
-    if(boss){
-        panel.classList.add("active");
-        document.getElementById("bossName").textContent =
-            boss.displayName;
-        const pct = Math.max(0,boss.hp/boss.maxHp*100);
-        document.getElementById("bossHealthText").textContent =
-            Math.ceil(pct)+"%";
-        document.getElementById("bossFill").style.width = pct+"%";
-    }else{
-        panel.classList.remove("active");
-    }
-
-    updateShopButtons();
+  $("healthText").textContent="❤️ "+Math.ceil(player.health)+"/"+player.maxHealth;
+  $("healthBar").firstElementChild.style.width=(player.health/player.maxHealth*100)+"%";
+  $("hungerText").textContent="🍖 "+Math.floor(player.hunger)+"%";
+  $("hungerBar").firstElementChild.style.width=player.hunger+"%";
+  $("moneyText").textContent=moneyShort(player.money);
+  $("moneyText").title=moneyFormat(player.money);
+  $("killsText").textContent=player.kills;
+  $("armorText").textContent=player.armorName;
+  $("bossTimeText").textContent=bossLabel();
+  const boss=enemies.find(e=>e.boss),panel=$("bossPanel");
+  if(boss){
+    panel.classList.add("active");
+    $("bossName").textContent=boss.displayName;
+    const pct=Math.max(0,boss.hp/boss.maxHp*100);
+    $("bossHealthText").textContent=Math.ceil(pct)+"%";
+    $("bossFill").style.width=pct+"%";
+  }else panel.classList.remove("active");
+  updateShop();
 }
 
-/* TIENDA */
-
-function createShopCards(containerId,items,category){
-    const container = document.getElementById(containerId);
-    container.innerHTML = "";
-
-    items.forEach((item,index)=>{
-        const card = document.createElement("div");
-        card.className = "shop-card";
-        card.innerHTML = `
-            <h4>${item.name}</h4>
-            <p>${category==="armor"?"Protección: "+item.defense:
-                 category==="bow"?"Daño: "+item.damage:
-                 category==="heart"?"Aumenta tu vida máxima":
-                 "Recupera hambre y vida"}</p>
-            <div class="shop-price">${moneyFormat(item.price)}</div>
-            <button type="button" data-buy="${category}" data-index="${index}">COMPRAR</button>
-            <div class="shop-status" id="${category}Status${index}"></div>
-        `;
-        container.appendChild(card);
+/* ---------- tienda ---------- */
+const SHOP={armor:{items:armorItems,box:"armorShop"},bow:{items:bowItems,box:"bowShop"},heart:{items:heartItems,box:"heartShop"},food:{items:foodItems,box:"foodShop"}};
+function ownedCount(cat){return cat==="armor"?player.armor:cat==="bow"?player.bow:cat==="heart"?player.hearts:0;}
+function descFor(cat,item,i){
+  if(cat==="armor")return "Reduce el daño recibido un "+((i+1)*9)+"% en total.";
+  if(cat==="bow")return "Daño de flecha: "+item.damage+(item.pierce?" · atraviesa enemigos":"");
+  if(cat==="heart")return "+2 corazones máximos (hasta 20).";
+  return "Hambre +"+item.hunger+"% · Vida +"+item.heal+" · En mochila: ";
+}
+function buildShop(){
+  Object.keys(SHOP).forEach(cat=>{
+    const box=$(SHOP[cat].box);box.innerHTML="";
+    SHOP[cat].items.forEach((item,i)=>{
+      const c=document.createElement("div");c.className="shop-card";c.id=cat+"Card"+i;
+      c.innerHTML='<h4>'+(item.icon?item.icon+" ":"")+item.name+'</h4><p id="'+cat+'Desc'+i+'"></p><div class="shop-price">'+moneyShort(item.price)+'</div><div class="shop-need" id="'+cat+'Need'+i+'"></div><button type="button" data-buy="'+cat+'" data-index="'+i+'">COMPRAR</button><div class="shop-status" id="'+cat+'Status'+i+'"></div>';
+      box.appendChild(c);
     });
+  });
+  document.querySelectorAll("[data-buy]").forEach(b=>b.addEventListener("click",()=>buyItem(b.dataset.buy,+b.dataset.index)));
 }
-
-createShopCards("armorShop",armorItems,"armor");
-createShopCards("bowShop",bowItems,"bow");
-createShopCards("heartShop",heartItems,"heart");
-createShopCards("foodShop",foodItems,"food");
-
-document.querySelectorAll("[data-buy]").forEach(button=>{
-    button.addEventListener("click",()=>{
-        buyItem(button.dataset.buy,Number(button.dataset.index));
+function updateShop(){
+  Object.keys(SHOP).forEach(cat=>{
+    SHOP[cat].items.forEach((item,i)=>{
+      const card=$(cat+"Card"+i),btn=card.querySelector("button"),need=$(cat+"Need"+i),desc=$(cat+"Desc"+i);
+      let label="COMPRAR",disabled=false,state="",nt="";
+      const owned=ownedCount(cat);
+      if(cat==="food"){desc.textContent=descFor(cat,item,i)+player.food[i];}
+      else desc.textContent=descFor(cat,item,i);
+      if(cat!=="food"){
+        if(i<owned){label=(cat==="armor"&&i===owned-1)||(cat==="bow"&&i===owned-1)?"EQUIPADO":"ADQUIRIDO";disabled=true;state="owned";}
+        else if(i>owned){label="BLOQUEADO";disabled=true;nt="Compra la anterior primero";}
+        else if(cat==="heart"&&player.maxHealth>=20){label="MÁXIMO";disabled=true;}
+      }
+      if(!disabled){
+        if(player.money>=item.price){state="afford";nt="¡Listo para comprar!";}
+        else nt="Te faltan "+moneyShort(item.price-player.money);
+      }
+      card.className="shop-card"+(state?" "+state:"");
+      need.textContent=nt;btn.textContent=label;btn.disabled=disabled;
     });
-});
-
-function buyItem(category,index){
-    if(gameOver || victory) return;
-
-    let item;
-    let status;
-
-    if(category==="armor"){
-        item=armorItems[index];
-        status=document.getElementById("armorStatus"+index);
-        if(index!==player.armor){
-            if(index!==player.armor+1){
-                status.textContent="Debes comprar la anterior primero.";
-                return;
-            }
-            if(player.money<item.price){
-                status.textContent="No tienes suficientes monedas.";
-                return;
-            }
-            player.money-=item.price;
-            player.armor=index+1;
-            player.armorName=item.name;
-            status.textContent="¡Equipado!";
-        }else{
-            status.textContent="Ya tienes esta mejora.";
-        }
-    }
-
-    if(category==="bow"){
-        item=bowItems[index];
-        status=document.getElementById("bowStatus"+index);
-        if(index!==player.bow){
-            if(index!==player.bow+1){
-                status.textContent="Debes comprar la anterior primero.";
-                return;
-            }
-            if(player.money<item.price){
-                status.textContent="No tienes suficientes monedas.";
-                return;
-            }
-            player.money-=item.price;
-            player.bow=index+1;
-            player.arrowDamage=item.damage;
-            status.textContent="¡Arco equipado!";
-        }else{
-            status.textContent="Ya tienes este arco.";
-        }
-    }
-
-    if(category==="heart"){
-        item=heartItems[index];
-        status=document.getElementById("heartStatus"+index);
-        if(player.money<item.price){
-            status.textContent="No tienes suficientes monedas.";
-            return;
-        }
-        if(player.maxHealth>=20){
-            status.textContent="Has alcanzado el máximo de vida.";
-            return;
-        }
-        player.money-=item.price;
-        player.maxHealth=Math.min(20,player.maxHealth+item.amount);
-        player.health=Math.min(player.maxHealth,player.health+item.amount);
-        status.textContent="¡Vida máxima aumentada!";
-    }
-
-    if(category==="food"){
-        item=foodItems[index];
-        status=document.getElementById("foodStatus"+index);
-        if(player.money<item.price){
-            status.textContent="No tienes suficientes monedas.";
-            return;
-        }
-        player.money-=item.price;
-        player.food++;
-        status.textContent="Comprado. Comida disponible: "+player.food;
-    }
-
-    updateHUD();
+  });
+}
+function buyItem(cat,i){
+  if(mode==="over"||mode==="win")return;
+  const item=SHOP[cat].items[i],st=$(cat+"Status"+i);
+  if(cat!=="food"&&i!==ownedCount(cat)){st.textContent="Debes comprar la anterior primero.";sfx("no");return;}
+  if(player.money<item.price){st.textContent="No tienes suficientes monedas.";sfx("no");return;}
+  if(cat==="heart"&&player.maxHealth>=20){st.textContent="Has alcanzado el máximo de vida.";return;}
+  player.money-=item.price;
+  if(cat==="armor"){player.armor=i+1;player.armorName=item.name;st.textContent="¡Equipada!";}
+  if(cat==="bow"){player.bow=i+1;player.arrowDamage=item.damage;st.textContent="¡Arco equipado!";}
+  if(cat==="heart"){player.hearts=i+1;player.maxHealth=Math.min(20,player.maxHealth+item.amount);player.health=Math.min(player.maxHealth,player.health+item.amount);st.textContent="¡Vida máxima aumentada!";}
+  if(cat==="food"){player.food[i]++;st.textContent="Comprado. Tienes "+player.food[i]+".";}
+  sfx("buy");updateHUD();
 }
 
-function updateShopButtons(){
-    document.querySelectorAll("[data-buy]").forEach(button=>{
-        const category=button.dataset.buy;
-        const index=Number(button.dataset.index);
-        let disabled=false;
-
-        if(category==="armor"){
-            disabled=index>player.armor;
-            button.textContent=index<player.armor?"ADQUIRIDO":
-                index===player.armor?"EQUIPADO":"BLOQUEADO";
-        }
-        if(category==="bow"){
-            disabled=index>player.bow;
-            button.textContent=index<player.bow?"ADQUIRIDO":
-                index===player.bow?"EQUIPADO":"BLOQUEADO";
-        }
-        if(category==="heart"){
-            disabled=player.maxHealth>=20;
-            button.textContent=disabled?"MÁXIMO":"COMPRAR";
-        }
-        if(category==="food"){
-            button.textContent="COMPRAR";
-        }
-
-        button.disabled=disabled;
-    });
+/* ---------- partículas y textos ---------- */
+function burst(x,y,color,n,sp,life){
+  for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-.5)*sp,vy:(Math.random()-.5)*sp,life:(life||.5)*rnd(.6,1.2),max:life||.5,color});
 }
+function floatText(x,y,text,color){floatingTexts.push({x,y,text,color:color||"#ffe58d",life:1.2});}
 
-/* JUGADOR */
-
+/* ---------- jugador ---------- */
 function jump(){
-    if(!running || paused || gameOver || victory) return;
-    if(player.grounded){
-        player.vy=-player.jumpPower;
-        player.grounded=false;
-    }
+  if(mode!=="play")return;
+  if(player.grounded){player.vy=-player.jumpPower;player.grounded=false;player.jumps=1;sfx("jump");burst(player.x+player.w/2,GROUND,"#ffffff",5,90,.3);}
+  else if(player.jumps<2){player.vy=-player.jumpPower*.88;player.jumps=2;sfx("jump");burst(player.x+player.w/2,player.y+player.h,TH.acc,8,120,.35);}
 }
-
-/* DISPARO: SIEMPRE HACIA LA DERECHA */
-
 function shoot(){
-    if(!running || paused || gameOver || victory) return;
-    if(player.attackCooldown>0) return;
-
-    player.attackCooldown=0.32;
-
-    playerArrows.push({
-        x:player.x+player.w/2+20,
-        y:player.y+24,
-        vx:650,
-        damage:player.arrowDamage,
-        life:1.8
-    });
+  if(mode!=="play"||player.attackCooldown>0)return;
+  player.attackCooldown=buffs.rapid>0?.13:.32;
+  playerArrows.push({x:player.x+player.w/2+58,y:player.y+24,vx:680,damage:player.arrowDamage,life:1.8,pierce:player.bow>=4?2:0,hit:[],lvl:player.bow});
+  sfx("shoot");
 }
-
 function eat(){
-    if(!running || paused || gameOver || victory) return;
-    if(player.food<=0){
-        showMessage("No tienes comida. Compra alimentos en la tienda.");
-        return;
-    }
-    player.food--;
-    player.hunger=Math.min(100,player.hunger+45);
-    player.health=Math.min(player.maxHealth,player.health+3);
-    showMessage("Has comido. Comida restante: "+player.food);
-    updateHUD();
+  if(mode!=="play")return;
+  let idx=-1;for(let i=foodItems.length-1;i>=0;i--)if(player.food[i]>0){idx=i;break;}
+  if(idx<0){showMessage("No tienes comida. Compra alimentos en la tienda.");sfx("no");return;}
+  player.food[idx]--;const f=foodItems[idx];
+  player.hunger=Math.min(100,player.hunger+f.hunger);
+  player.health=Math.min(player.maxHealth,player.health+f.heal);
+  floatText(player.x,player.y-10,"+"+f.heal+" ♥","#ff8aa0");sfx("power");
+  showMessage("Has comido "+f.name+". Te quedan: "+player.food[idx]);updateHUD();
+}
+function hurtPlayer(amount,fromX){
+  if(invulnerable>0||buffs.shield>0||mode!=="play")return;
+  const dmg=Math.max(.5,amount*diff.dmg*(1-player.armor*.09));
+  player.health-=dmg;invulnerable=.85;shake=9;sfx("hurt");
+  if(fromX!==undefined)player.knock=(player.x+player.w/2<fromX?-1:1)*230;
+  burst(player.x+player.w/2,player.y+player.h/2,"#ff557a",9,200,.4);
+  combo.count=0;combo.timer=0;
+  if(player.health<=0){player.health=0;endGame();}
+  updateHUD();
 }
 
-function hurtPlayer(amount){
-    if(invulnerable>0 || gameOver || victory) return;
-
-    const reduction=player.armor*0.09;
-    const damage=Math.max(0.5,amount*(1-reduction));
-
-    player.health-=damage;
-    invulnerable=0.85;
-    shake=8;
-
-    for(let i=0;i<8;i++){
-        particles.push({
-            x:player.x+player.w/2,
-            y:player.y+player.h/2,
-            vx:(Math.random()-.5)*180,
-            vy:(Math.random()-.5)*180,
-            life:.4,
-            color:"#ff557a"
-        });
-    }
-
-    if(player.health<=0){
-        player.health=0;
-        endGame();
-    }
-    updateHUD();
+/* ---------- enemigos ---------- */
+function bossSize(t){return t==="ENDER DRAGON"?[175,115]:t.includes("WITHER")?[105,75]:t==="ENDERMAN EXE"?[40,150]:[105,147];}
+const SZ={ZOMBIE:[28,80],SKELETON:[28,80],CREEPER:[32,65],ENDERMAN:[28,108],"IRON GOLEM":[70,98],WITHER:[65,55]};
+function spawnEnemy(d,isBoss){
+  const e={type:d.type,displayName:d.name||d.type,x:W+rnd(0,100),y:GROUND-(SZ[d.type]||[40,56])[1],w:(SZ[d.type]||[40,56])[0],h:(SZ[d.type]||[40,56])[1],
+    hp:Math.ceil(d.hp*diff.hp),maxHp:Math.ceil(d.hp*diff.hp),speed:d.speed||45,reward:d.reward||1000,damage:d.damage||1,
+    color:d.color||"#9B5DE5",boss:isBoss,attackTimer:1.2+Math.random(),fuse:0,teleportTimer:2+Math.random(),
+    phase:Math.random()*6,fireTimer:1.4,dead:false,flash:0,anim:Math.random()*6,altShot:0};
+  if(d.type.includes("WITHER")){e.y=175;e.w=isBoss?105:65;e.h=isBoss?75:55;}
+  
+  if(isBoss){
+    const s=bossSize(d.type);e.w=s[0];e.h=s[1];
+    e.y=d.type==="ENDER DRAGON"?100:d.type.includes("WITHER")?175:GROUND-e.h;
+    e.x=(W-e.w)/2;e.fixedX=e.x;e.speed=0;
+    bossAnnouncement=d.name||d.type;announcementTimer=3.3;sfx("boss");shake=10;
+    showMessage("⚠ ¡JEFE EN CAMINO: "+bossAnnouncement+"!");
+  }
+  enemies.push(e);
 }
-
-function showMessage(message){
-    document.getElementById("gameMessage").textContent=message;
-}
-
-/* ENEMIGOS Y JEFES */
-
-function spawnEnemy(typeData,isBoss=false){
-    const data=typeData;
-    const boss=isBoss;
-
-    const width=boss?bossWidth(data.type):38;
-    const height=boss?bossHeight(data.type):50;
-
-    const enemy={
-        type:data.type,
-        displayName:data.name||data.type,
-
-        // Los jefes aparecen en el centro y permanecen allí.
-        x:boss?(W-width)/2:W+Math.random()*100,
-
-        // Altura pensada para que las flechas lanzadas al saltar
-        // puedan alcanzar a los jefes.
-        y:boss?175:GROUND-50,
-
-        w:width,
-        h:height,
-        hp:data.hp,
-        maxHp:data.hp,
-        speed:data.speed||45,
-        reward:data.reward||1000,
-        damage:data.damage||1,
-        color:data.color||"#9B5DE5",
-        boss,
-        attackTimer:1.2+Math.random(),
-        fuse:0,
-        teleportTimer:2+Math.random(),
-        phase:Math.random()*6,
-        fireTimer:1.4,
-        dead:false
-    };
-
-    if(data.type==="ENDER DRAGON"){
-        enemy.y=100;
-        enemy.w=175;
-        enemy.h=115;
-        enemy.speed=0;
-    }
-
-    if(data.type.includes("WITHER")){
-        enemy.y=175;
-        enemy.w=boss?105:65;
-        enemy.h=boss?75:55;
-    }
-
-    if(data.type==="ENDERMAN EXE"){
-        enemy.y=175;
-        enemy.h=90;
-        enemy.w=55;
-    }
-
-    // Fijar la posición central después de definir el tamaño final.
-    if(boss){
-        enemy.x=(W-enemy.w)/2;
-        enemy.fixedX=enemy.x;
-    }
-
-    enemies.push(enemy);
-
-    if(boss){
-        bossAnnouncement=data.name||data.type;
-        announcementTimer=3.3;
-        showMessage("⚠ ¡JEFE EN CAMINO: "+bossAnnouncement+"!");
-    }
-}
-
-function bossWidth(type){
-    if(type==="ENDER DRAGON")return 175;
-    if(type.includes("WITHER"))return 105;
-    return 75;
-}
-
-function bossHeight(type){
-    if(type==="ENDER DRAGON")return 115;
-    if(type.includes("WITHER"))return 75;
-    return 85;
-}
-
 function spawnNormal(){
-    const difficulty=1+Math.min(elapsed/180,2.5);
-    const pool=normalTypes.filter((_,i)=>{
-        if(elapsed<25)return i<2;
-        if(elapsed<65)return i<3;
-        if(elapsed<120)return i<4;
-        return true;
-    });
-    const data={...pool[Math.floor(Math.random()*pool.length)]};
-    data.hp=Math.ceil(data.hp*difficulty);
-    data.speed*=Math.min(1.6,difficulty);
-    data.reward=Math.floor(data.reward*difficulty);
-    spawnEnemy(data,false);
+  const dd=1+Math.min(elapsed/180,2.5);
+  const pool=normalTypes.filter((_,i)=>elapsed<25?i<2:elapsed<65?i<3:elapsed<120?i<4:true);
+  const d={...pool[Math.floor(Math.random()*pool.length)]};
+  d.hp=Math.ceil(d.hp*dd);d.speed*=Math.min(1.6,dd);d.reward=Math.floor(d.reward*dd*diff.reward);
+  spawnEnemy(d,false);
 }
-
 function checkBossProgress(){
-    if(bossStage>=bossSchedule.length || victory) return;
-
-    const next=bossSchedule[bossStage];
-
-    if(elapsed>=next.time){
-        bossWaiting=true;
-
-        // No aparece el siguiente jefe hasta que no quede
-        // ningún enemigo vivo en pantalla.
-        if(enemies.length===0){
-            bossWaiting=false;
-            bossStage++;
-            spawnEnemy(next,true);
-        }
+  if(bossStage>=bossSchedule.length)return;
+  const next=bossSchedule[bossStage];
+  if(elapsed>=next.time){
+    bossWaiting=true;
+    if(enemies.length===0){bossWaiting=false;bossStage++;next.reward=Math.floor(next.reward*diff.reward);spawnEnemy(next,true);}
+  }
+}
+function aim(e,speed,dmg,r,color,spread,life,ox,oy){
+  const sx=(ox!==undefined?ox:e.x),sy=(oy!==undefined?oy:e.y+e.h/2);
+  const tx=player.x+player.w/2,ty=player.y+player.h/2;
+  const a=Math.atan2(ty-sy,tx-sx)+(spread||0);
+  enemyProjectiles.push({x:sx,y:sy,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,damage:dmg,radius:r,color,life:life||3.2});
+}
+function enemyAttack(e,dt){
+  e.attackTimer-=dt;
+  const p2=e.boss&&e.hp<e.maxHp*.5;
+  if(e.type==="SKELETON"&&e.attackTimer<=0){
+    e.attackTimer=2.2;enemyProjectiles.push({x:e.x-30,y:e.y+26,vx:-320,vy:0,damage:1,radius:7,color:"#e8e4dc",life:3,arrow:true});
+  }
+  if(e.type==="CREEPER"){
+    const dist=player.x-e.x;
+    if(dist>-30&&dist<120){e.fuse+=dt;if(e.fuse>1.3){createExplosion(e.x,e.y+e.h/2,105,3);e.dead=true;}}
+    else e.fuse=Math.max(0,e.fuse-dt*1.5);
+  }
+  if(e.type==="IRON GOLEM"){
+    if(e.boss&&e.attackTimer<=0){
+      e.attackTimer=p2?1.1:1.65;aim(e,330,2,13,TH.acc);
+      if(p2){e.altShot++;if(e.altShot%2===0)enemyProjectiles.push({x:e.x,y:GROUND-10,vx:-380,vy:0,damage:2,radius:17,color:"#b6a8a0",life:2.5});}
+    }else if(!e.boss&&e.attackTimer<=0){
+      if(Math.abs(player.x-e.x)<170){e.attackTimer=2.6;enemyProjectiles.push({x:e.x,y:GROUND-8,vx:-370,vy:0,damage:2,radius:17,color:"#b6a8a0",life:2});}
+      else e.attackTimer=.5;
     }
+  }
+  if(e.type==="WITHER"&&e.attackTimer<=0){
+    e.attackTimer=e.boss?(p2?1.0:1.6):1.9;
+    if(e.boss&&p2){aim(e,270,2,11,"#9a93a6",-.22);aim(e,270,2,11,"#9a93a6",0);aim(e,270,2,11,"#9a93a6",.22);}
+    else aim(e,250,2,11,"#77717e");
+  }
+  if(e.type==="ENDERMAN"&&!e.boss){
+    e.teleportTimer-=dt;
+    if(e.teleportTimer<=0&&e.x>player.x+100){
+      burst(e.x+e.w/2,e.y+e.h/2,"#b65aff",10,120,.5);e.x-=100+Math.random()*110;e.teleportTimer=2.5+Math.random()*2;sfx("tp");
+      burst(e.x+e.w/2,e.y+e.h/2,"#b65aff",10,120,.5);
+    }
+  }
+  if(e.type==="ENDERMAN EXE"){
+    e.teleportTimer-=dt;
+    if(e.teleportTimer<=0){
+      burst(e.x+e.w/2,e.y+e.h/2,"#ff4ce5",14,160,.6);
+      const xs=[340,450,560,660];e.fixedX=xs[Math.floor(Math.random()*xs.length)]-e.w/2;e.x=e.fixedX;
+      e.teleportTimer=p2?2.2:3.2;sfx("tp");burst(e.x+e.w/2,e.y+e.h/2,"#ff4ce5",14,160,.6);
+    }
+    if(e.attackTimer<=0){e.attackTimer=p2?.95:1.4;aim(e,300,2,12,"#c65aff");if(p2)aim(e,300,2,10,"#c65aff",.3);}
+  }
+  if(e.type==="WITHER EXE"&&e.attackTimer<=0){
+    e.attackTimer=p2?.95:1.4;
+    const n=p2?5:3;for(let i=0;i<n;i++)aim(e,280,2,11,"#c65aff",(i-(n-1)/2)*.2);
+  }
+  if(e.type==="ENDER DRAGON"){
+    e.fireTimer-=dt;e.x=e.fixedX;e.y=100+Math.sin(animationTime/380+e.phase)*12;
+    if(e.fireTimer<=0){
+      e.fireTimer=p2?1.0:1.45;
+      aim(e,330,3,14,"#d65aff",0,3.5,e.x,e.y+e.h*.65);
+      aim(e,280,2,10,TH.acc,.25,3.5,e.x,e.y+e.h*.65+15);
+      if(p2)aim(e,280,2,10,TH.acc,-.25,3.5,e.x,e.y+e.h*.65+15);
+    }
+  }
+}
+function createExplosion(x,y,r,dmg){
+  particles.push({x,y,vx:0,vy:0,life:.6,max:.6,color:"#75e36b",explosion:r});
+  burst(x,y,"#ffe27a",14,260,.5);
+  if(Math.hypot(player.x+player.w/2-x,player.y+player.h/2-y)<r)hurtPlayer(dmg,x);
+  shake=12;sfx("boom");
+}
+function killEnemy(e){
+  if(e.dead)return;
+  e.dead=true;player.kills++;runKills++;
+  combo.count++;combo.timer=2.6;
+  const mult=Math.min(3,1+Math.floor(combo.count/4)*.5)*(buffs.coins>0?2:1);
+  const money=Math.floor(e.reward*mult);player.money+=money;
+  floatText(e.x,e.y,"+"+moneyShort(money));
+  burst(e.x+e.w/2,e.y+e.h/2,e.color,16,260,.8);sfx("kill");
+  if(Math.random()<(e.boss?1:.17))spawnDrop(e.x+e.w/2,e.y+e.h/2);
+  if(e.boss){for(let i=0;i<3;i++)spawnDrop(e.x+rnd(0,e.w),e.y+e.h/2);showMessage("¡JEFE DERROTADO! "+e.displayName+" · "+moneyFormat(money));shake=14;if(e.type==="ENDER DRAGON")winGame();}
+  updateHUD();
 }
 
-function enemyAttack(enemy,dt){
-    enemy.attackTimer-=dt;
-
-    if(enemy.type==="SKELETON" && enemy.attackTimer<=0){
-        enemy.attackTimer=2.2;
-        enemyProjectiles.push({
-            x:enemy.x,
-            y:enemy.y+20,
-            vx:-300,
-            vy:0,
-            damage:1,
-            radius:7,
-            color:"#e8e4dc",
-            life:3
-        });
-    }
-
-    if(enemy.type==="CREEPER"){
-        const distance=player.x-enemy.x;
-        if(distance>0 && distance<120){
-            enemy.fuse+=dt;
-            if(enemy.fuse>1.3){
-                createExplosion(enemy.x,enemy.y+enemy.h/2,105,3);
-                enemy.dead=true;
-            }
-        }else{
-            enemy.fuse=Math.max(0,enemy.fuse-dt*1.5);
-        }
-    }
-
-    // El Guardián de Hierro jefe dispara bolas a la altura
-    // del jugador. Los gólems normales conservan su ataque terrestre.
-    if(enemy.type==="IRON GOLEM" && enemy.attackTimer<=0){
-        if(enemy.boss){
-            enemy.attackTimer=1.65;
-            const targetY=player.y+player.h/2;
-            const startY=enemy.y+enemy.h/2;
-
-            enemyProjectiles.push({
-                x:enemy.x,
-                y:startY,
-                vx:-330,
-                vy:(targetY-startY)*0.8,
-                damage:2,
-                radius:13,
-                color:"#ff6de1",
-                life:3
-            });
-        }else if(Math.abs(player.x-enemy.x)<170){
-            enemy.attackTimer=2.6;
-            enemyProjectiles.push({
-                x:enemy.x,
-                y:GROUND-8,
-                vx:-370,
-                vy:0,
-                damage:2,
-                radius:17,
-                color:"#b6a8a0",
-                life:2
-            });
-        }else{
-            enemy.attackTimer=.5;
-        }
-    }
-
-    if(enemy.type.includes("WITHER") && enemy.attackTimer<=0){
-        enemy.attackTimer=1.7;
-        enemyProjectiles.push({
-            x:enemy.x,
-            y:enemy.y+enemy.h/2,
-            vx:-250,
-            vy:(player.y+player.h/2-(enemy.y+enemy.h/2))*.65,
-            damage:2,
-            radius:11,
-            color:"#77717e",
-            life:3
-        });
-    }
-
-    if(enemy.type==="ENDERMAN" || enemy.type==="ENDERMAN EXE"){
-        // El Enderman normal puede teletransportarse.
-        // El jefe permanece inmóvil en su posición central.
-        if(!enemy.boss){
-            enemy.teleportTimer-=dt;
-            if(enemy.teleportTimer<=0 && enemy.x>player.x+100){
-                enemy.x-=100+Math.random()*110;
-                enemy.teleportTimer=2.5+Math.random()*2;
-
-                for(let i=0;i<10;i++){
-                    particles.push({
-                        x:enemy.x+enemy.w/2,
-                        y:enemy.y+enemy.h/2,
-                        vx:(Math.random()-.5)*120,
-                        vy:(Math.random()-.5)*120,
-                        life:.5,
-                        color:"#b65aff"
-                    });
-                }
-            }
-        }
-    }
-
-    if(enemy.type==="ENDER DRAGON"){
-        enemy.fireTimer-=dt;
-
-        // El dragón se mantiene en el centro, con movimiento vertical
-        // suave, sin abandonar nunca el campo de batalla.
-        enemy.x=enemy.fixedX;
-        enemy.y=100+Math.sin(animationTime/380+enemy.phase)*12;
-
-        if(enemy.fireTimer<=0){
-            enemy.fireTimer=1.45;
-
-            enemyProjectiles.push({
-                x:enemy.x,
-                y:enemy.y+enemy.h*.65,
-                vx:-330,
-                vy:(player.y+player.h/2-(enemy.y+enemy.h*.65))*.7,
-                damage:3,
-                radius:14,
-                color:"#d65aff",
-                life:3.5
-            });
-
-            enemyProjectiles.push({
-                x:enemy.x,
-                y:enemy.y+enemy.h*.65+15,
-                vx:-280,
-                vy:70,
-                damage:2,
-                radius:10,
-                color:"#ff6de1",
-                life:3.5
-            });
-        }
-    }
-
-    // Ataque general de los jefes: proyectiles dirigidos
-    // hacia la posición actual del jugador.
-    if(enemy.boss &&
-       enemy.type!=="ENDER DRAGON" &&
-       enemy.type!=="IRON GOLEM" &&
-       enemy.attackTimer<=0){
-
-        enemy.attackTimer=1.4;
-
-        const startY=enemy.y+enemy.h/2;
-        const targetY=player.y+player.h/2;
-
-        enemyProjectiles.push({
-            x:enemy.x,
-            y:startY,
-            vx:-280,
-            vy:(targetY-startY)*.65,
-            damage:2,
-            radius:12,
-            color:"#c65aff",
-            life:3
-        });
-    }
+/* ---------- regalos / bonificaciones ---------- */
+function spawnDrop(x,y){
+  let tot=0;Object.values(DROPS).forEach(d=>tot+=d.w);let r=Math.random()*tot,k="heart";
+  for(const key in DROPS){r-=DROPS[key].w;if(r<=0){k=key;break;}}
+  drops.push({kind:k,x:clamp(x,20,W-20),y:clamp(y,40,GROUND-30),vy:-120,life:10,ph:Math.random()*6});
+}
+function collectDrop(d){
+  const D=DROPS[d.kind];sfx("power");burst(d.x,d.y,D.color,12,200,.5);floatText(d.x,d.y-12,D.text,D.color);
+  if(d.kind==="heart")player.health=Math.min(player.maxHealth,player.health+2);
+  if(d.kind==="food")player.hunger=Math.min(100,player.hunger+35);
+  if(d.kind==="rapid")buffs.rapid=7;
+  if(d.kind==="shield")buffs.shield=5;
+  if(d.kind==="coins")buffs.coins=10;
+  updateHUD();
 }
 
-function createExplosion(x,y,radius,damage){
-    particles.push({
-        x,y,vx:0,vy:0,life:.6,
-        color:"#75e36b",
-        explosion:radius
-    });
-
-    const px=player.x+player.w/2;
-    const py=player.y+player.h/2;
-
-    if(Math.hypot(px-x,py-y)<radius){
-        hurtPlayer(damage);
-    }
-
-    shake=10;
-}
-
-function killEnemy(enemy){
-    if(enemy.dead)return;
-
-    enemy.dead=true;
-    player.kills++;
-    player.money+=enemy.reward;
-
-    floatingTexts.push({
-        x:enemy.x,
-        y:enemy.y,
-        text:"+"+moneyFormat(enemy.reward),
-        life:1.2
-    });
-
-    for(let i=0;i<14;i++){
-        particles.push({
-            x:enemy.x+enemy.w/2,
-            y:enemy.y+enemy.h/2,
-            vx:(Math.random()-.5)*230,
-            vy:(Math.random()-.5)*230,
-            life:.6+Math.random()*.5,
-            color:enemy.color
-        });
-    }
-
-    if(enemy.boss){
-        showMessage("¡JEFE DERROTADO! "+enemy.displayName+" · "+moneyFormat(enemy.reward));
-
-        if(enemy.type==="ENDER DRAGON"){
-            winGame();
-        }
-    }
-
-    updateHUD();
-}
-
-/* ACTUALIZACIÓN */
-
+/* ---------- actualización ---------- */
 function update(dt){
-    if(!running || paused || gameOver || victory)return;
+  elapsed+=dt;
+  player.attackCooldown=Math.max(0,player.attackCooldown-dt);
+  invulnerable=Math.max(0,invulnerable-dt);
+  for(const k in buffs)buffs[k]=Math.max(0,buffs[k]-dt);
+  if(combo.timer>0){combo.timer-=dt;if(combo.timer<=0)combo.count=0;}
+  if(keys.fire)shoot();
 
-    elapsed+=dt;
-    animationTime+=dt*1000;
+  player.vx=keys.left?-player.speed:keys.right?player.speed:0;
+  player.x+=(player.vx+player.knock)*dt;
+  player.knock*=Math.max(0,1-dt*7);
+  player.x=clamp(player.x,0,W-player.w);
+  player.vy+=1450*dt;player.y+=player.vy*dt;
+  if(player.y+player.h>=GROUND){player.y=GROUND-player.h;player.vy=0;player.grounded=true;player.jumps=0;}
 
-    player.attackCooldown=Math.max(0,player.attackCooldown-dt);
-    invulnerable=Math.max(0,invulnerable-dt);
-    player.hurtCooldown=Math.max(0,player.hurtCooldown-dt);
+  player.hunger=Math.max(0,player.hunger-dt*.35);
+  if(player.hunger<=0&&Math.random()<dt*.8)hurtPlayer(.5);
+  if(player.hunger>65&&player.health<player.maxHealth){player.regen-=dt;if(player.regen<=0){player.health=Math.min(player.maxHealth,player.health+.1);player.regen=1;}}
 
-    if(keys.left){
-        player.vx=-player.speed;
-    }else if(keys.right){
-        player.vx=player.speed;
-    }else{
-        player.vx=0;
-    }
+  checkBossProgress();
+  const bossExists=enemies.some(e=>e.boss);
+  if(!bossWaiting&&!bossExists){
+    spawnTimer-=dt;
+    if(spawnTimer<=0){spawnNormal();spawnTimer=Math.max(.65,2.5-elapsed*.003);}
+  }
 
-    // El personaje siempre mira hacia la derecha.
-    player.facing=1;
+  enemies.forEach(e=>{
+    if(e.dead)return;
+    e.anim+=dt;e.flash=Math.max(0,e.flash-dt);
+    if(e.boss)e.x=e.fixedX;
+    else if(e.type.includes("WITHER"))e.x-=e.speed*.3*dt;
+    else e.x-=e.speed*dt;
+    enemyAttack(e,dt);
+    if(e.dead)return;
+    const close=player.x<e.x+e.w&&player.x+player.w>e.x&&player.y<e.y+e.h&&player.y+player.h>e.y;
+    if(close&&e.type!=="CREEPER")hurtPlayer(e.damage*.5,e.x+e.w/2);
+    if(close&&e.type==="CREEPER")e.fuse+=dt;
+    if(e.x+e.w<0&&!e.boss)e.dead=true;
+  });
+  enemies=enemies.filter(e=>!e.dead);
 
-    player.x+=player.vx*dt;
-    player.x=Math.max(0,Math.min(W-player.w,player.x));
-
-    player.vy+=1450*dt;
-    player.y+=player.vy*dt;
-
-    if(player.y+player.h>=GROUND){
-        player.y=GROUND-player.h;
-        player.vy=0;
-        player.grounded=true;
-    }
-
-    player.hunger=Math.max(0,player.hunger-dt*.35);
-
-    if(player.hunger<=0 && Math.random()<dt*.8){
-        hurtPlayer(.5);
-    }
-
-    if(player.hunger>65 && player.health<player.maxHealth){
-        player.hurtCooldown-=dt;
-
-        if(player.hurtCooldown<=0){
-            player.health=Math.min(player.maxHealth,player.health+.1);
-            player.hurtCooldown=1;
-        }
-    }
-
-    checkBossProgress();
-
-    const bossExists=enemies.some(e=>e.boss);
-
-    if(!bossWaiting && !bossExists){
-        spawnTimer-=dt;
-        const interval=Math.max(.65,2.5-elapsed*.003);
-
-        if(spawnTimer<=0){
-            spawnNormal();
-            spawnTimer=interval;
-        }
-    }
-
-    enemies.forEach(enemy=>{
-        if(enemy.dead)return;
-
-        // Los jefes nunca avanzan ni abandonan la pantalla.
-        // Los enemigos normales conservan su movimiento habitual.
-        if(enemy.boss){
-            enemy.x=enemy.fixedX;
-        }else if(enemy.type!=="ENDER DRAGON" &&
-                 !enemy.type.includes("WITHER")){
-            enemy.x-=enemy.speed*dt;
-        }else{
-            enemy.x-=enemy.speed*.3*dt;
-        }
-
-        enemyAttack(enemy,dt);
-
-        const close=
-            player.x<enemy.x+enemy.w &&
-            player.x+player.w>enemy.x &&
-            player.y<enemy.y+enemy.h &&
-            player.y+player.h>enemy.y;
-
-        if(close){
-            if(enemy.type==="CREEPER"){
-                enemy.fuse+=dt;
-            }else{
-                hurtPlayer(enemy.damage*dt*1.8);
-            }
-        }
-
-        // Solo los enemigos normales pueden salir del escenario.
-        // Los jefes permanecen hasta ser derrotados.
-        if(enemy.x+enemy.w<0 && !enemy.boss){
-            enemy.dead=true;
-        }
+  playerArrows.forEach(a=>{
+    a.x+=a.vx*dt;a.life-=dt;
+    enemies.forEach(e=>{
+      if(e.dead||a.life<=0||a.hit.includes(e))return;
+      if(a.x>e.x&&a.x<e.x+e.w&&a.y>e.y&&a.y<e.y+e.h){
+        e.hp-=a.damage;e.flash=.12;a.hit.push(e);sfx("hit");
+        burst(a.x,a.y,TH.acc,5,120,.25);
+        if(a.pierce>0)a.pierce--;else a.life=0;
+        if(e.hp<=0)killEnemy(e);
+      }
     });
+  });
+  playerArrows=playerArrows.filter(a=>a.life>0&&a.x<W+20);
+  enemies=enemies.filter(e=>!e.dead);
 
-    enemies=enemies.filter(e=>!e.dead);
+  enemyProjectiles.forEach(p=>{
+    p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;
+    const cx=clamp(p.x,player.x,player.x+player.w),cy=clamp(p.y,player.y,player.y+player.h);
+    if(Math.hypot(p.x-cx,p.y-cy)<p.radius){hurtPlayer(p.damage,p.x);p.life=0;}
+    if(p.x<-30||p.y>GROUND+20||p.y<-30)p.life=0;
+  });
+  enemyProjectiles=enemyProjectiles.filter(p=>p.life>0);
 
-    playerArrows.forEach(arrow=>{
-        arrow.x+=arrow.vx*dt;
-        arrow.life-=dt;
+  drops.forEach(d=>{
+    d.life-=dt;
+    if(d.y<GROUND-24){d.vy+=500*dt;d.y+=d.vy*dt;if(d.y>GROUND-24){d.y=GROUND-24;d.vy=0;}}
+    const dx=player.x+player.w/2-d.x,dy=player.y+player.h/2-d.y,dist=Math.hypot(dx,dy);
+    if(dist<110&&d.y>=GROUND-30){d.x+=dx/dist*140*dt;}
+    if(Math.abs(dx)<26&&Math.abs(dy)<44){d.life=0;collectDrop(d);}
+  });
+  drops=drops.filter(d=>d.life>0);
 
-        enemies.forEach(enemy=>{
-            if(enemy.dead)return;
-
-            if(arrow.x>enemy.x &&
-               arrow.x<enemy.x+enemy.w &&
-               arrow.y>enemy.y &&
-               arrow.y<enemy.y+enemy.h){
-
-                enemy.hp-=arrow.damage;
-                arrow.life=0;
-
-                particles.push({
-                    x:arrow.x,
-                    y:arrow.y,
-                    vx:0,
-                    vy:-60,
-                    life:.25,
-                    color:"#ff6de1"
-                });
-
-                if(enemy.hp<=0){
-                    killEnemy(enemy);
-                }
-            }
-        });
-    });
-
-    playerArrows=playerArrows.filter(a=>
-        a.life>0 && a.x>-20 && a.x<W+20
-    );
-
-    enemies=enemies.filter(e=>!e.dead);
-
-    enemyProjectiles.forEach(p=>{
-        p.x+=p.vx*dt;
-        p.y+=p.vy*dt;
-        p.life-=dt;
-
-        if(p.x<player.x+player.w &&
-           p.x+p.radius>player.x &&
-           p.y<player.y+player.h &&
-           p.y+p.radius>player.y){
-
-            hurtPlayer(p.damage);
-            p.life=0;
-        }
-    });
-
-    enemyProjectiles=enemyProjectiles.filter(p=>p.life>0);
-
-    particles.forEach(p=>{
-        p.x+=p.vx*dt;
-        p.y+=p.vy*dt;
-        p.vy+=180*dt;
-        p.life-=dt;
-    });
-
-    particles=particles.filter(p=>p.life>0);
-
-    floatingTexts.forEach(t=>{
-        t.y-=30*dt;
-        t.life-=dt;
-    });
-
-    floatingTexts=floatingTexts.filter(t=>t.life>0);
-
-    announcementTimer=Math.max(0,announcementTimer-dt);
-    shake=Math.max(0,shake-dt*25);
-
-    updateHUD();
+  particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=180*dt;p.life-=dt;});
+  particles=particles.filter(p=>p.life>0);
+  floatingTexts.forEach(t=>{t.y-=30*dt;t.life-=dt;});
+  floatingTexts=floatingTexts.filter(t=>t.life>0);
+  announcementTimer=Math.max(0,announcementTimer-dt);
+  shake=Math.max(0,shake-dt*25);
+  hudTimer-=dt;if(hudTimer<=0){hudTimer=.15;updateHUD();}
 }
 
-/* DIBUJO */
-
-function drawBackground(){
-    const sky=ctx.createLinearGradient(0,0,0,H);
-    sky.addColorStop(0,"#100b20");
-    sky.addColorStop(.55,"#211332");
-    sky.addColorStop(1,"#0b0911");
-    ctx.fillStyle=sky;
-    ctx.fillRect(0,0,W,H);
-
-    for(let i=0;i<55;i++){
-        const x=(i*173+35)%W;
-        const y=(i*71+20)%230;
-        const blink=.5+Math.sin(animationTime*.002+i)*.4;
-        ctx.globalAlpha=blink;
-        ctx.fillStyle="#e6caff";
-        ctx.fillRect(x,y,2,2);
-    }
-
-    ctx.globalAlpha=1;
-
-    ctx.fillStyle="#21132f";
-
-    for(let i=0;i<7;i++){
-        const x=i*160-30;
-        ctx.beginPath();
-        ctx.moveTo(x,GROUND);
-        ctx.lineTo(x+35,230);
-        ctx.lineTo(x+85,GROUND);
-        ctx.fill();
-    }
-
-    ctx.fillStyle="#160f23";
-    ctx.fillRect(0,GROUND-55,W,65);
-
-    for(let i=0;i<5;i++){
-        const x=80+i*190;
-
-        ctx.fillStyle="#251638";
-        ctx.fillRect(x,GROUND-105,42,105);
-        ctx.fillRect(x-12,GROUND-115,66,13);
-
-        ctx.fillStyle="#9B5DE5";
-        ctx.fillRect(x+17,GROUND-88,8,27);
-
-        ctx.fillStyle="#FF6DE1";
-        ctx.fillRect(x+19,GROUND-85,4,19);
-    }
-
-    ctx.fillStyle="#17121e";
-    ctx.fillRect(0,GROUND,W,H-GROUND);
-
-    ctx.fillStyle="#54376c";
-    ctx.fillRect(0,GROUND,W,4);
-
-    for(let x=0;x<W;x+=45){
-        ctx.fillStyle="#241a30";
-        ctx.fillRect(x,GROUND+10,40,3);
-
-        ctx.fillStyle="#39264b";
-        ctx.fillRect(x+8,GROUND+27,17,3);
-    }
+/* ---------- texturas y modelos estilo Minecraft ---------- */
+function shade(hex,k){
+  const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;
+  const f=v=>clamp(Math.round(k>=0?v+(255-v)*k:v*(1+k)),0,255);
+  return "rgb("+f(r)+","+f(g)+","+f(b)+")";
 }
+function hash(x,y,s){let h=(Math.imul(x|0,374761393)+Math.imul(y|0,668265263)+Math.imul(s|0,2147483647))|0;h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967295;}
+function makeTex(w,h,fn){const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");fn((col,x,y,ww,hh)=>{g.fillStyle=col;g.fillRect(x,y,ww||1,hh||1);},g);return c;}
+function nz(R,x,y,w,h,base,seed,amp){for(let j=0;j<h;j++)for(let i=0;i<w;i++)R(shade(base,(hash(x+i,y+j,seed)-.5)*amp),x+i,y+j);}
+function overlay(c,rgba){const d=document.createElement("canvas");d.width=c.width;d.height=c.height;const g=d.getContext("2d");g.drawImage(c,0,0);g.globalCompositeOperation="source-atop";g.fillStyle=rgba;g.fillRect(0,0,d.width,d.height);return d;}
+function mkSet(c){return {n:c,d:overlay(c,"rgba(0,0,0,.34)"),w:overlay(c,"rgba(255,255,255,.88)")};}
+function pixmap(map,pal){const h=map.length,w=map[0].length;return makeTex(w,h,R=>{for(let y=0;y<h;y++)for(let x=0;x<w;x++){const ch=map[y][x];if(pal[ch])R(pal[ch],x,y);}});}
 
-function drawPenguin(){
-    const x=player.x,y=player.y;
-    const bob=player.grounded?Math.sin(animationTime*.012)*1.5:0;
+const TEX={};
+TEX.grass=makeTex(16,16,R=>{nz(R,0,0,16,16,"#8a5a36",11,.25);for(let x=0;x<16;x++){const hh=4+Math.floor(hash(x,0,5)*3);for(let y=0;y<hh;y++)R(shade("#5fb04a",(hash(x,y,6)-.5)*.35),x,y);}});
+TEX.dirt=makeTex(16,16,R=>{nz(R,0,0,16,16,"#8a5a36",12,.25);for(let k=0;k<7;k++)R("#5a3a20",Math.floor(hash(k,1,7)*14),Math.floor(hash(k,2,8)*14),2,1);});
+TEX.obs=makeTex(16,16,R=>{nz(R,0,0,16,16,"#1d1433",13,.4);R("#2c1f4d",0,0,16,1);R("#2c1f4d",0,0,1,16);R("#0b0716",0,15,16,1);R("#0b0716",15,0,1,16);R("#ff6de1",7,2,2,12);R("#ffc2f2",7,5,2,3);});
+TEX.log=makeTex(16,16,R=>{nz(R,0,0,16,16,"#5b3d22",14,.25);for(let x=3;x<16;x+=5)R("#3e2814",x,0,1,16);});
+TEX.leaf=makeTex(16,16,R=>{nz(R,0,0,16,16,"#2f7a3c",15,.55);});
+TEX.drag=makeTex(16,16,R=>{nz(R,0,0,16,16,"#2d1d42",16,.35);for(let k=0;k<5;k++)R("#4a2d6e",Math.floor(hash(k,3,9)*14),Math.floor(hash(k,4,9)*14),2,1);});
+const NIGHT="rgba(14,6,34,.5)";
+const T_LOG=overlay(TEX.log,NIGHT),T_LEAF=overlay(TEX.leaf,NIGHT);
 
-    ctx.save();
-    ctx.translate(x+player.w/2,y+bob);
+function humanoid(s){return {head:mkSet(makeTex(8,8,s.head)),body:mkSet(makeTex(s.bw,12,s.body)),arm:mkSet(makeTex(s.aw,s.al,s.arm)),leg:mkSet(makeTex(s.lw,s.ll,s.leg)),bw:s.bw,aw:s.aw,lw:s.lw,al:s.al,ll:s.ll};}
+const SKIN="#c08c62",MD={};
+MD.steve=humanoid({bw:5,aw:4,al:12,lw:4,ll:12,
+  head:R=>{nz(R,0,0,8,8,SKIN,1,.14);nz(R,0,0,8,2,"#3b2616",2,.25);nz(R,0,2,4,2,"#3b2616",3,.25);R("#3b2616",0,4,1,2);R("#ffffff",5,4,1,1);R("#3b3fb5",6,4,1,1);R("#a8734e",7,5,1,1);R("#7a4a35",5,6,2,1);},
+  body:R=>{nz(R,0,0,5,12,"#00a9a9",21,.16);R(shade("#00a9a9",-.25),0,11,5,1);},
+  arm:R=>{nz(R,0,0,4,12,SKIN,22,.14);nz(R,0,0,4,4,"#00a9a9",23,.16);},
+  leg:R=>{nz(R,0,0,4,12,"#3a3aa8",24,.2);nz(R,0,10,4,2,"#707070",25,.25);}});
+MD.zombie=humanoid({bw:5,aw:4,al:12,lw:4,ll:12,
+  head:R=>{nz(R,0,0,8,8,"#5f9a4e",41,.22);R("#1f1f1f",5,4,2,1);R("#3a6a30",5,6,3,1);R("#3a6a30",0,0,8,1);R("#4a7a3c",0,2,2,3);},
+  body:R=>{nz(R,0,0,5,12,"#2d8f9c",42,.2);R("#1f6a73",1,5,2,3);},
+  arm:R=>{nz(R,0,0,4,12,"#5f9a4e",43,.22);nz(R,0,0,4,3,"#2d8f9c",44,.2);},
+  leg:R=>{nz(R,0,0,4,12,"#3a3a8a",45,.22);nz(R,0,10,4,2,"#5a5a5a",46,.25);}});
+MD.skeleton=humanoid({bw:4,aw:3,al:12,lw:3,ll:12,
+  head:R=>{nz(R,0,0,8,8,"#d8d8d8",51,.12);R("#222222",5,3,2,2);R("#9a9a9a",7,5,1,1);R("#555555",5,6,3,1);R("#bdbdbd",0,0,8,1);},
+  body:R=>{nz(R,0,0,4,12,"#cfcfcf",52,.12);R("#2a2a2a",1,2,2,1);R("#2a2a2a",1,4,2,1);R("#2a2a2a",1,6,2,1);R("#2a2a2a",1,8,2,1);},
+  arm:R=>{nz(R,0,0,3,12,"#d8d8d8",53,.12);R("#9a9a9a",0,6,3,1);},
+  leg:R=>{nz(R,0,0,3,12,"#d8d8d8",54,.12);R("#9a9a9a",0,6,3,1);}});
+MD.ender=humanoid({bw:4,aw:2,al:28,lw:2,ll:28,
+  head:R=>{nz(R,0,0,8,8,"#15111d",61,.3);R("#f070ff",5,4,2,1);R("#ffffff",6,4,1,1);R("#2a2236",0,6,8,1);},
+  body:R=>{nz(R,0,0,4,12,"#15111d",62,.3);},
+  arm:R=>{nz(R,0,0,2,28,"#15111d",63,.3);},
+  leg:R=>{nz(R,0,0,2,28,"#1c1626",64,.3);}});
+const CR={head:mkSet(makeTex(8,8,R=>{nz(R,0,0,8,8,"#52b04a",71,.35);R("#0d1a0d",5,3,2,2);R("#0d1a0d",6,5,2,1);R("#0d1a0d",6,6,1,2);})),
+  body:mkSet(makeTex(5,12,R=>{nz(R,0,0,5,12,"#52b04a",72,.35);})),
+  leg:mkSet(makeTex(4,6,R=>{nz(R,0,0,4,6,"#46a040",73,.35);}))};
+const GOLEM=mkSet(makeTex(20,28,R=>{
+  nz(R,6,0,8,8,"#d9d4c8",81,.18);R("#8a6a50",9,5,2,3);R("#7a2a22",7,3,1,1);R("#7a2a22",12,3,1,1);
+  nz(R,2,8,16,12,"#a8a59a",82,.25);nz(R,0,9,3,17,"#9d9a90",83,.25);nz(R,17,9,3,17,"#9d9a90",84,.25);
+  nz(R,5,20,5,8,"#7d7a70",85,.25);nz(R,10,20,5,8,"#7d7a70",86,.25);
+  for(let k=0;k<7;k++)R("#4f7a3d",2+Math.floor(hash(k,5,2)*14),8+Math.floor(hash(k,6,2)*12),2,2);}));
+const SKULL=mkSet(makeTex(8,8,R=>{nz(R,0,0,8,8,"#2a2833",91,.3);R("#d9d4e6",1,3,2,2);R("#d9d4e6",5,3,2,2);R("#6a6478",2,6,4,1);}));
+const BOWTEX=makeTex(8,16,R=>{for(let y=0;y<16;y++){const t=(y-7.5)/7.5,bx=Math.round(5-4*t*t);R(y%2?"#8a5a2a":"#6e4520",bx,y);R("#a8723a",bx+1,y);}R("#3a2a1a",5,6,2,4);});
 
-    // Siempre mira hacia la derecha.
+const HEART=pixmap([".XX.XX.","XLXXXXX","XXXXXXX",".XXXXX.","..XXX..","...X..."],{X:"#e0202e",L:"#ffa0a0"});
+const HEART_E=pixmap([".XX.XX.","XXXXXXX","XXXXXXX",".XXXXX.","..XXX..","...X..."],{X:"#3a1218"});
+const DRUM=pixmap(["..XXXX..",".XXLLXX.",".XXXXXX.",".XXXXXX.","..XXXX..","..BB....",".BBB....",".B......"],{X:"#c9672a",L:"#f0a060",B:"#f2ead8"});
+const DRUM_E=pixmap(["..XXXX..",".XXXXXX.",".XXXXXX.",".XXXXXX.","..XXXX..","..BB....",".BBB....",".B......"],{X:"#3a2a1a",B:"#5a5448"});
+const ITEMS={
+  heart:HEART,food:DRUM,
+  rapid:pixmap(["...XXX.","..XXX..",".XXXXX.","...XX..","..XXX..","..XX...",".XX....",".X....."],{X:"#ffd24d"}),
+  shield:pixmap(["BBBBBBB","BLLBLLB","BLLBLLB","BBBBBBB","BLLBLLB",".BLLLB.","..BLB..","...B..."],{B:"#1c4a7a",L:"#4db8ff"}),
+  coins:pixmap(["..DDD..",".DXXXD.","DXLXXXD","DXLXXXD","DXXXXXD",".DXXXD.","..DDD.."],{X:"#ffd34d",L:"#fff3b0",D:"#b8860b"})};
 
-    ctx.globalAlpha=.25;
-    ctx.fillStyle="#000";
-    ctx.beginPath();
-    ctx.ellipse(0,player.h+2,23,5,0,0,Math.PI*2);
-    ctx.fill();
-    ctx.globalAlpha=1;
-
-    ctx.fillStyle="#171520";
-    roundRect(-17,12,34,43,12);
-    ctx.fill();
-
-    ctx.fillStyle="#eeeaf3";
-    roundRect(-11,25,22,27,9);
-    ctx.fill();
-
-    ctx.fillStyle="#171520";
-    roundRect(-19,0,38,31,12);
-    ctx.fill();
-
-    ctx.fillStyle="#f5f1fa";
-    roundRect(-13,8,26,18,8);
-    ctx.fill();
-
-    ctx.fillStyle="#21162b";
-    ctx.fillRect(-8,13,4,5);
-    ctx.fillRect(5,13,4,5);
-
-    ctx.fillStyle="#ffbd58";
-    ctx.beginPath();
-    ctx.moveTo(-5,21);
-    ctx.lineTo(7,21);
-    ctx.lineTo(1,27);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle="#e5a43d";
-    ctx.fillRect(-14,53,12,5);
-    ctx.fillRect(3,53,12,5);
-
-    if(player.armor>0){
-        ctx.strokeStyle=player.armor>=5?"#ff6de1":
-            player.armor>=4?"#b9bfc9":
-            player.armor>=3?"#65c9ff":
-            player.armor>=2?"#c3c7d1":"#9d754e";
-
-        ctx.lineWidth=3;
-        ctx.strokeRect(-17,12,34,42);
-    }
-
-    ctx.strokeStyle="#d6b4ff";
-    ctx.lineWidth=3;
-    ctx.beginPath();
-    ctx.arc(20,31,10,-Math.PI/2,Math.PI/2);
-    ctx.stroke();
-
-    ctx.restore();
-
-    ctx.fillStyle="#ff6de1";
-    ctx.font="bold 10px Arial";
-    ctx.textAlign="center";
-    ctx.fillText("Owner YoSoyAnthonyyy",x+player.w/2,y-9);
+function part(img,u,px,py,ang,ox,oy){ctx.save();ctx.translate(px,py);ctx.rotate(ang);ctx.drawImage(img,-ox*u,-oy*u,img.width*u,img.height*u);ctx.restore();}
+function drawModel(M,x,feetY,u,face,o){
+  const pick=(k,back)=>o.flash?M[k].w:(back?M[k].d:M[k].n);
+  const hh=8*u,bh=12*u,lh=M.ll*u,top=feetY-(hh+bh+lh),sh=hh+1.5*u,hip=hh+bh;
+  ctx.save();ctx.translate(x,top);if(face<0)ctx.scale(-1,1);
+  part(pick("leg",true),u,0,hip,-o.sw,M.lw/2,0);
+  part(pick("arm",true),u,0,sh,o.back,M.aw/2,1.5);
+  ctx.drawImage(o.flash?M.body.w:M.body.n,-M.bw*u/2,hh,M.bw*u,bh);
+  part(pick("leg"),u,0,hip,o.sw,M.lw/2,0);
+  ctx.drawImage(pick("head"),-3.6*u,0,8*u,8*u);
+  part(pick("arm"),u,0,sh,o.front,M.aw/2,1.5);
+  if(o.after)o.after(u,sh,M.al*u);
+  ctx.restore();
 }
-
-function roundRect(x,y,w,h,r){
-    ctx.beginPath();
-    ctx.roundRect(x,y,w,h,r);
+function drawBow(u,sy,hx,pull,ready){
+  const bl=hx-5.5*u;
+  ctx.drawImage(BOWTEX,bl,sy-8*u,8*u,16*u);
+  const tx=bl+1.4*u,ty1=sy-7.5*u,ty2=sy+7.5*u,px=tx-pull*3.2*u;
+  ctx.strokeStyle="#ececec";ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(tx,ty1);ctx.lineTo(px,sy);ctx.lineTo(tx,ty2);ctx.stroke();
+  if(ready){
+    ctx.fillStyle="#c9a26a";ctx.fillRect(px,sy-.5*u,hx+4*u-px,u);
+    ctx.fillStyle="#e4e4e4";ctx.beginPath();ctx.moveTo(hx+3.6*u,sy-1.3*u);ctx.lineTo(hx+6*u,sy);ctx.lineTo(hx+3.6*u,sy+1.3*u);ctx.fill();
+    ctx.fillStyle="#ffffff";ctx.fillRect(px,sy-1.2*u,2*u,.9*u);ctx.fillRect(px,sy+.3*u,2*u,.9*u);
+  }
 }
-
+function drawSteve(){
+  const ga=ctx.globalAlpha;
+  ctx.globalAlpha=.28;ctx.fillStyle="#000";ctx.beginPath();ctx.ellipse(player.x+player.w/2,GROUND+1,20,4,0,0,7);ctx.fill();ctx.globalAlpha=ga;
+  const moving=player.grounded&&Math.abs(player.vx)>1,t=animationTime*.016;
+  const sw=player.grounded?(moving?Math.sin(t)*.75:0):.55;
+  const ready=player.attackCooldown<=.04,recoil=player.attackCooldown>0?Math.min(.16,player.attackCooldown*.6):0;
+  drawModel(MD.steve,player.x+player.w/2,player.y+player.h,2.5,1,{sw,back:sw*.7,front:-Math.PI/2+recoil,after:(u,sy,al)=>drawBow(u,sy,al,ready?.7:0,ready)});
+  ctx.fillStyle=TH.acc;ctx.font="bold 12px 'Pixelify Sans',Arial";ctx.textAlign="center";
+  ctx.fillText("Owner YoSoyAnthonyyy",clamp(player.x+player.w/2,75,W-75),player.y-12);
+}
 function drawZombie(e){
-    const x=e.x,y=e.y;
-
-    ctx.fillStyle="#3b7547";
-    ctx.fillRect(x+7,y,24,22);
-
-    ctx.fillStyle="#8abf8d";
-    ctx.fillRect(x+10,y+7,5,5);
-    ctx.fillRect(x+24,y+7,5,5);
-
-    ctx.fillStyle="#243c2b";
-    ctx.fillRect(x+5,y+22,29,27);
-
-    ctx.fillStyle="#365b9b";
-    ctx.fillRect(x+5,y+49,12,7);
-    ctx.fillRect(x+22,y+49,12,7);
+  const sw=Math.sin(e.anim*7)*.6,b=Math.sin(e.anim*5)*.08;
+  drawModel(MD.zombie,e.x+e.w/2,e.y+e.h,2.5,-1,{sw,back:-1.45+b,front:-1.5-b,flash:e.flash>0});
 }
-
 function drawSkeleton(e){
-    const x=e.x,y=e.y;
-
-    ctx.fillStyle="#d8d3cc";
-    ctx.fillRect(x+8,y,23,22);
-
-    ctx.fillStyle="#292630";
-    ctx.fillRect(x+12,y+8,5,5);
-    ctx.fillRect(x+23,y+8,5,5);
-    ctx.fillRect(x+12,y+23,15,26);
-
-    ctx.fillStyle="#e8e1d7";
-    ctx.fillRect(x+5,y+25,7,20);
-    ctx.fillRect(x+27,y+25,7,20);
-    ctx.fillRect(x+12,y+48,6,7);
-    ctx.fillRect(x+23,y+48,6,7);
-
-    ctx.strokeStyle="#d5b98d";
-    ctx.lineWidth=2;
-    ctx.beginPath();
-    ctx.moveTo(x+37,y+9);
-    ctx.lineTo(x+37,y+46);
-    ctx.stroke();
+  const sw=Math.sin(e.anim*7)*.6;
+  drawModel(MD.skeleton,e.x+e.w/2,e.y+e.h,2.5,-1,{sw,back:.25,front:-Math.PI/2,flash:e.flash>0,after:(u,sy,al)=>drawBow(u,sy,al,e.attackTimer<.6?.8:0,true)});
 }
-
-function drawCreeper(e){
-    const x=e.x,y=e.y;
-    const flashing=e.fuse>0&&Math.floor(animationTime/100)%2===0;
-
-    ctx.fillStyle=flashing?"#efff9a":"#50a95d";
-    ctx.fillRect(x+5,y,29,33);
-    ctx.fillRect(x+9,y+31,8,17);
-    ctx.fillRect(x+23,y+31,8,17);
-
-    ctx.fillStyle="#14291b";
-    ctx.fillRect(x+10,y+10,5,6);
-    ctx.fillRect(x+24,y+10,5,6);
-    ctx.fillRect(x+15,y+20,10,7);
-    ctx.fillRect(x+8,y+48,8,7);
-    ctx.fillRect(x+23,y+48,8,7);
-
-    if(e.fuse>0){
-        ctx.fillStyle="#ffef82";
-        ctx.font="bold 10px Arial";
-        ctx.fillText("!",x+18,y-7);
-    }
-}
-
 function drawEnderman(e){
-    const x=e.x,y=e.y;
-
-    ctx.fillStyle="#171222";
-    ctx.fillRect(x+11,y,19,48);
-    ctx.fillRect(x+7,y+8,27,17);
-
-    ctx.fillStyle="#ff4ce5";
-    ctx.fillRect(x+10,y+15,6,3);
-    ctx.fillRect(x+25,y+15,6,3);
-
-    ctx.fillStyle="#21152d";
-    ctx.fillRect(x+12,y+46,5,9);
-    ctx.fillRect(x+25,y+46,5,9);
+  const u=e.h/50,sw=Math.sin(e.anim*6)*.5;
+  drawModel(MD.ender,e.x+e.w/2,e.y+e.h,u,-1,{sw,back:sw*.6,front:-sw*.6,flash:e.flash>0});
+  if(Math.random()<.25)particles.push({x:e.x+rnd(0,e.w),y:e.y+rnd(0,e.h),vx:0,vy:-30,life:.5,max:.5,color:"#b65aff"});
 }
-
+function drawCreeper(e){
+  const u=2.5,flashing=e.fuse>0&&Math.floor(animationTime/100)%2===0,w=flashing||e.flash>0;
+  const sg=k=>w?CR[k].w:CR[k].n,s=Math.sin(e.anim*8)*3,sc=1+Math.min(.18,e.fuse*.14);
+  ctx.save();ctx.translate(e.x+e.w/2,e.y+e.h);ctx.scale(-sc,sc);
+  ctx.drawImage(sg("leg"),-5*u+s,-6*u,4*u,6*u);ctx.drawImage(sg("leg"),1*u-s,-6*u,4*u,6*u);
+  ctx.drawImage(sg("body"),-2.5*u,-18*u,5*u,12*u);
+  ctx.drawImage(sg("head"),-3.6*u,-26*u,8*u,8*u);
+  ctx.restore();
+  if(e.fuse>0){ctx.fillStyle="#ffef82";ctx.font="bold 18px Arial";ctx.textAlign="center";ctx.fillText("!",e.x+e.w/2,e.y-8);}
+}
 function drawGolem(e){
-    const x=e.x,y=e.y;
-
-    ctx.fillStyle="#aaa69c";
-    ctx.fillRect(x+5,y+5,31,42);
-    ctx.fillRect(x+1,y+10,9,28);
-    ctx.fillRect(x+31,y+10,9,28);
-
-    ctx.fillStyle="#e0d9cd";
-    ctx.fillRect(x+8,y,25,18);
-
-    ctx.fillStyle="#8b382f";
-    ctx.fillRect(x+13,y+8,5,4);
-    ctx.fillRect(x+24,y+8,5,4);
-
-    ctx.fillStyle="#716b68";
-    ctx.fillRect(x+10,y+47,10,8);
-    ctx.fillRect(x+23,y+47,10,8);
+  const bob=e.boss?0:Math.abs(Math.sin(e.anim*4))*3;
+  ctx.drawImage(e.flash>0?GOLEM.w:GOLEM.n,e.x,e.y-bob,e.w,e.h);
 }
-
 function drawWither(e){
-    const x=e.x,y=e.y;
-
-    ctx.fillStyle="#25232c";
-    ctx.fillRect(x+5,y+15,48,24);
-    ctx.fillRect(x,y,19,20);
-    ctx.fillRect(x+20,y-5,19,20);
-    ctx.fillRect(x+40,y,19,20);
-
-    ctx.fillStyle="#a9a1b3";
-    ctx.fillRect(x+5,y+8,5,4);
-    ctx.fillRect(x+14,y+8,5,4);
-    ctx.fillRect(x+25,y+3,5,4);
-    ctx.fillRect(x+34,y+3,5,4);
-    ctx.fillRect(x+45,y+8,5,4);
-    ctx.fillRect(x+54,y+8,5,4);
+  const x=e.x,y=e.y+Math.sin(e.anim*3)*3,s=e.w*.34,fl=e.flash>0;
+  const sk=fl?SKULL.w:SKULL.n;
+  ctx.fillStyle=fl?"#fff":"#3a3744";
+  ctx.fillRect(x+e.w/2-s*.14,y+s,s*.28,e.h-s);
+  for(let i=0;i<3;i++)ctx.fillRect(x+e.w*.12,y+s*1.25+i*s*.34,e.w*.76,s*.14);
+  ctx.fillStyle=fl?"#fff":"#55516a";ctx.fillRect(x+e.w/2-s*.14,y+s,s*.1,e.h-s);
+  ctx.drawImage(sk,x+e.w/2-s/2,y-s*.15,s,s);
+  ctx.drawImage(sk,x,y+s*.25,s,s);
+  ctx.drawImage(sk,x+e.w-s,y+s*.25,s,s);
 }
-
 function drawDragon(e){
-    const x=e.x,y=e.y;
-    const flap=Math.sin(animationTime*.009)*24;
-
-    ctx.save();
-    ctx.translate(x+e.w/2,y+e.h/2);
-
-    ctx.fillStyle="#21152f";
-
-    ctx.beginPath();
-    ctx.moveTo(-15,-5);
-    ctx.lineTo(-85,-65-flap);
-    ctx.lineTo(-65,5);
-    ctx.lineTo(-30,25);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.moveTo(15,-5);
-    ctx.lineTo(85,-65+flap);
-    ctx.lineTo(65,5);
-    ctx.lineTo(30,25);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle="#17111f";
-    ctx.fillRect(-35,-14,70,30);
-    ctx.fillRect(25,-22,40,17);
-    ctx.fillRect(52,-31,25,23);
-
-    ctx.beginPath();
-    ctx.moveTo(-35,0);
-    ctx.lineTo(-85,12);
-    ctx.lineTo(-40,18);
-    ctx.fill();
-
-    ctx.fillStyle="#ff50dd";
-    ctx.fillRect(62,-23,5,5);
-
-    ctx.fillStyle="#6d398e";
-    ctx.fillRect(55,-39,5,12);
-    ctx.fillRect(72,-39,5,12);
-
-    ctx.globalAlpha=.65;
-    ctx.fillStyle="#9B5DE5";
-    ctx.fillRect(-25,10,48,4);
-    ctx.globalAlpha=1;
-
-    ctx.restore();
+  const x=e.x,y=e.y,flap=Math.sin(animationTime*.009)*24,fl=e.flash>0;
+  const dp=ctx.createPattern(TEX.drag,"repeat");dp.setTransform(new DOMMatrix().scale(3));
+  ctx.save();ctx.translate(x+e.w/2,y+e.h/2);
+  ctx.fillStyle=fl?"#fff":dp;ctx.strokeStyle="#120a1c";ctx.lineWidth=3;
+  [[-1,0],[1,0]].forEach(s=>{
+    ctx.beginPath();ctx.moveTo(15*s[0],-5);ctx.lineTo(85*s[0],-65+(-s[0]*flap*-1)*(s[0]));ctx.lineTo(65*s[0],5);ctx.lineTo(30*s[0],25);ctx.closePath();
+    ctx.fill();ctx.stroke();
+    ctx.strokeStyle="#6d398e";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(15*s[0],-5);ctx.lineTo(65*s[0],5);ctx.moveTo(15*s[0],-5);ctx.lineTo(52*s[0],20);ctx.stroke();
+    ctx.strokeStyle="#120a1c";ctx.lineWidth=3;
+  });
+  ctx.fillRect(-35,-14,70,30);ctx.strokeRect(-35,-14,70,30);
+  ctx.fillRect(25,-22,40,17);ctx.strokeRect(25,-22,40,17);
+  ctx.fillRect(52,-31,25,23);ctx.strokeRect(52,-31,25,23);
+  ctx.beginPath();ctx.moveTo(-35,0);ctx.lineTo(-90,12);ctx.lineTo(-40,18);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle="#ff50dd";ctx.fillRect(63,-24,6,6);ctx.fillStyle="#fff";ctx.fillRect(65,-23,2,2);
+  ctx.fillStyle="#7a45a0";ctx.fillRect(55,-39,5,12);ctx.fillRect(72,-39,5,12);
+  ctx.fillStyle="#b57cff";ctx.fillRect(-25,10,48,4);
+  ctx.fillStyle="#e8d4ff";for(let i=0;i<6;i++)ctx.fillRect(56+i*3,-9,2,3);
+  ctx.restore();
 }
-
 function drawEnemy(e){
-    if(e.type==="ZOMBIE")drawZombie(e);
-    else if(e.type==="SKELETON")drawSkeleton(e);
-    else if(e.type==="CREEPER")drawCreeper(e);
-    else if(e.type==="ENDERMAN"||e.type==="ENDERMAN EXE")drawEnderman(e);
-    else if(e.type==="IRON GOLEM")drawGolem(e);
-    else if(e.type.includes("WITHER"))drawWither(e);
-    else if(e.type==="ENDER DRAGON")drawDragon(e);
-
-    if(e.boss && e.type!=="ENDER DRAGON"){
-        ctx.fillStyle="#ff6de1";
-        ctx.font="bold 11px Arial";
-        ctx.textAlign="center";
-        ctx.fillText(e.displayName,e.x+e.w/2,e.y-12);
-    }
-
-    if(!e.boss){
-        const pct=Math.max(0,e.hp/e.maxHp);
-
-        ctx.fillStyle="#38283f";
-        ctx.fillRect(e.x,e.y-7,e.w,4);
-
-        ctx.fillStyle="#ff6de1";
-        ctx.fillRect(e.x,e.y-7,e.w*pct,4);
-    }
+  ctx.globalAlpha=1;
+  if(e.type==="ZOMBIE")drawZombie(e);
+  else if(e.type==="SKELETON")drawSkeleton(e);
+  else if(e.type==="CREEPER")drawCreeper(e);
+  else if(e.type==="ENDERMAN"||e.type==="ENDERMAN EXE")drawEnderman(e);
+  else if(e.type==="IRON GOLEM")drawGolem(e);
+  else if(e.type.includes("WITHER"))drawWither(e);
+  else if(e.type==="ENDER DRAGON")drawDragon(e);
+  if(e.boss&&e.type!=="ENDER DRAGON"){ctx.fillStyle=TH.acc;ctx.font="bold 13px 'Pixelify Sans',Arial";ctx.textAlign="center";ctx.fillText(e.displayName,e.x+e.w/2,e.y-14);}
+  if(!e.boss){
+    const pct=Math.max(0,e.hp/e.maxHp);
+    ctx.fillStyle="#000";ctx.fillRect(e.x-1,e.y-12,e.w+2,7);ctx.fillStyle="#38283f";ctx.fillRect(e.x,e.y-11,e.w,5);ctx.fillStyle="#55ff55";ctx.fillRect(e.x,e.y-11,e.w*pct,5);
+  }
+}
+function drawDrop(d){
+  const D=DROPS[d.kind],img=ITEMS[d.kind],bob=Math.sin(animationTime*.006+d.ph)*3;
+  if(d.life<3&&Math.floor(animationTime/120)%2===0)return;
+  const s=3.4,w=img.width*s,h=img.height*s;
+  ctx.save();ctx.shadowColor=D.color;ctx.shadowBlur=16;
+  ctx.drawImage(img,d.x-w/2,d.y+bob-h/2,w,h);ctx.shadowBlur=0;
+  ctx.fillStyle="rgba(255,255,255,"+(.5+Math.sin(animationTime*.01+d.ph)*.4)+")";
+  ctx.fillRect(d.x+w/2-2,d.y+bob-h/2-2,4,4);ctx.restore();
 }
 
+/* ---------- fondo ---------- */
+const bgC=document.createElement("canvas");bgC.width=W;bgC.height=H;
+const crystals=[],stars=[],clouds=[],amb=[];
+function oak(g,x,tall){
+  const s=24;
+  for(let k=0;k<tall;k++)g.drawImage(T_LOG,x,GROUND-s*(k+1),s,s);
+  const top=GROUND-s*tall;
+  [[0,-3,[0]],[0,-2,[-1,0,1]],[0,-1,[-2,-1,0,1,2]],[0,0,[-2,-1,1,2]]].forEach(r=>r[2].forEach(o=>g.drawImage(T_LEAF,x+o*s,top+r[1]*s,s,s)));
+}
+function buildBackground(){
+  const g=bgC.getContext("2d");g.imageSmoothingEnabled=false;
+  const sky=g.createLinearGradient(0,0,0,H);TH.sky.forEach((c,i)=>sky.addColorStop(i/(TH.sky.length-1),c));
+  g.fillStyle=sky;g.fillRect(0,0,W,H);
+  // luna de bloques
+  g.fillStyle="rgba(255,240,200,.10)";g.beginPath();g.arc(770,78,70,0,7);g.fill();
+  for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){if(dx*dx+dy*dy<=17){g.fillStyle=(dx===-1&&dy===-1)||(dx===2&&dy===1)||(dx===0&&dy===2)?"#e0d29a":"#fff4c2";g.fillRect(770+dx*8-4,78+dy*8-4,8,8);}}
+  // montañas escalonadas (2 capas)
+  [["#1a102c",96,.012,34],["#24173d",62,.017,22]].forEach((L,li)=>{
+    g.fillStyle=L[0];
+    for(let x=0;x<W;x+=12){const hh=Math.floor((L[1]+Math.sin(x*L[2]+li*2)*L[3]+hash(x,li,4)*8)/8)*8;g.fillRect(x,GROUND-hh,12,hh+4);}
+  });
+  // árboles
+  [[70,4],[300,5],[520,4],[690,5],[850,4]].forEach(t=>oak(g,t[0],t[1]));
+  // obeliscos Kaizora
+  [165,390,610,790].forEach((x,i)=>{
+    for(let k=0;k<3;k++)g.drawImage(TEX.obs,x,GROUND-32*(k+1),32,32);
+    crystals.push({x:x+16,y:GROUND-32*3-26,ph:i*1.7});
+  });
+  // suelo
+  for(let x=0;x<W;x+=32){g.drawImage(TEX.grass,x,GROUND,32,32);g.drawImage(TEX.dirt,x,GROUND+32,32,32);}
+  g.fillStyle="rgba(24,10,56,.34)";g.fillRect(0,GROUND,W,H-GROUND);
+  g.fillStyle="rgba(190,255,160,.28)";g.fillRect(0,GROUND,W,2);
+  // hierba alta y flores
+  for(let i=0;i<46;i++){
+    const x=Math.floor(hash(i,1,21)*W),h=6+Math.floor(hash(i,2,21)*7);
+    g.fillStyle=shade("#4a9a3a",-.35+hash(i,3,21)*.2);g.fillRect(x,GROUND-h,2,h);g.fillRect(x+3,GROUND-h+3,2,h-3);g.fillRect(x-3,GROUND-h+4,2,h-4);
+  }
+  [["#ff6de1"],["#b57cff"],["#ffd34d"],["#ffffff"]].forEach((c,j)=>{for(let k=0;k<4;k++){
+    const x=Math.floor(hash(k+j*9,5,22)*(W-20))+8;
+    g.fillStyle="#3c8a30";g.fillRect(x,GROUND-12,2,12);g.fillStyle=c[0];g.fillRect(x-2,GROUND-16,6,5);g.fillStyle="#fff7a0";g.fillRect(x,GROUND-14,2,2);}});
+  // antorchas (poste estático)
+  [34,866].forEach(x=>{g.drawImage(T_LOG,x-4,GROUND-36,8,36);});
+}
+buildBackground();
+for(let i=0;i<60;i++)stars.push({x:(i*173+35)%W,y:(i*71+20)%230,ph:i,s:i%5===0?3:2});
+for(let i=0;i<4;i++)clouds.push({x:i*260+rnd(0,80),y:30+rnd(0,90),w:70+rnd(0,60),sp:6+rnd(0,8)});
+for(let i=0;i<34;i++)amb.push({x:rnd(0,W),y:rnd(0,H),r:rnd(2,3.6),s:rnd(14,40),ph:rnd(0,6)});
+function updateAmbient(dt){
+  amb.forEach(a=>{a.y-=a.s*.5*dt;a.x+=Math.sin(animationTime*.0012+a.ph)*14*dt;if(a.y<-4){a.y=H+4;a.x=rnd(0,W);}});
+  clouds.forEach(c=>{c.x+=c.sp*dt;if(c.x>W+20)c.x=-c.w-20;});
+}
+function drawBackground(){
+  ctx.drawImage(bgC,0,0);
+  stars.forEach(s=>{ctx.globalAlpha=.45+Math.sin(animationTime*.002+s.ph)*.4;ctx.fillStyle=TH.star;ctx.fillRect(s.x,s.y,s.s,s.s);});
+  ctx.globalAlpha=.22;ctx.fillStyle="#c9b8ff";
+  clouds.forEach(c=>{ctx.fillRect(c.x,c.y,c.w,12);ctx.fillRect(c.x+12,c.y-10,c.w*.5,10);ctx.fillRect(c.x+c.w*.3,c.y+12,c.w*.5,8);});
+  ctx.globalAlpha=1;
+  crystals.forEach(c=>{
+    const p=.55+Math.sin(animationTime*.003+c.ph)*.25,by=c.y+Math.sin(animationTime*.002+c.ph)*3;
+    {const gr=ctx.createRadialGradient(c.x,by,2,c.x,by,42);gr.addColorStop(0,"rgba(255,109,225,"+(p*.45)+")");gr.addColorStop(1,"rgba(255,109,225,0)");ctx.fillStyle=gr;ctx.fillRect(c.x-44,by-44,88,88);}
+    ctx.fillStyle="#ff6de1";ctx.fillRect(c.x-4,by-12,8,24);ctx.fillRect(c.x-8,by-6,16,12);ctx.fillStyle="#ffd0f6";ctx.fillRect(c.x-3,by-8,3,10);
+  });
+  [34,866].forEach((x,i)=>{
+    const f=Math.sin(animationTime*.02+i)*1.5;
+    {const gr=ctx.createRadialGradient(x,GROUND-42,2,x,GROUND-42,46+f*2);gr.addColorStop(0,"rgba(255,170,60,.38)");gr.addColorStop(1,"rgba(255,170,60,0)");ctx.fillStyle=gr;ctx.fillRect(x-50,GROUND-92,100,100);}
+    ctx.fillStyle="#ff8a1f";ctx.fillRect(x-4,GROUND-46,8,10+f);ctx.fillStyle="#ffd34d";ctx.fillRect(x-2,GROUND-44,4,7);
+  });
+  amb.forEach((a,i)=>{ctx.globalAlpha=.55;ctx.fillStyle=i%3?"#ff9bea":"#b57cff";ctx.fillRect(a.x,a.y,a.r,a.r);});
+  ctx.globalAlpha=1;
+}
+
+/* ---------- dibujo principal ---------- */
+function panel(x,y,w,h){ctx.fillStyle="#10091cdd";ctx.fillRect(x,y,w,h);ctx.strokeStyle=TH.acc;ctx.lineWidth=1.5;ctx.strokeRect(x,y,w,h);}
+function drawOverlay(){
+  const cx=W/2;ctx.textAlign="center";
+  if(mode==="play"&&!(mode==="paused"))return;
+  ctx.fillStyle="#09070edd";ctx.fillRect(0,0,W,H);
+  if(mode==="win"){
+    ctx.fillStyle=TH.acc;ctx.font="bold 46px Arial";ctx.fillText("¡VICTORIA!",cx,110);
+    ctx.fillStyle="#fff";ctx.font="bold 20px Arial";ctx.fillText("HAS DERROTADO AL ENDER DRAGON",cx,150);
+    ctx.font="16px Arial";ctx.fillText("Kaizora Origins ha sido conquistado.",cx,184);
+    ctx.fillText("Eliminaciones: "+runKills+" · Monedas: "+moneyFormat(player.money)+" · Tiempo: "+fmtTime(elapsed),cx,214);
+    if(newRecord){ctx.fillStyle="#ffd66e";ctx.font="bold 16px Arial";ctx.fillText("★ ¡NUEVO RÉCORD! ★",cx,246);}
+    ctx.fillStyle=TH.acc;ctx.font="bold 15px Arial";ctx.fillText("Toca aquí o pulsa REINICIAR para volver a jugar",cx,300);
+  }else if(mode==="over"){
+    ctx.fillStyle="#ff557a";ctx.font="bold 44px Arial";ctx.fillText("HAS CAÍDO",cx,120);
+    ctx.fillStyle="#fff";ctx.font="17px Arial";ctx.fillText("El mundo de Kaizora aún te espera.",cx,162);
+    ctx.fillText("Eliminaciones: "+runKills+" · Tiempo: "+fmtTime(elapsed)+" · Monedas: "+moneyShort(player.money),cx,196);
+    if(newRecord){ctx.fillStyle="#ffd66e";ctx.font="bold 16px Arial";ctx.fillText("★ ¡Nuevo récord personal! ★",cx,228);}
+    ctx.fillStyle="#ddd";ctx.font="15px Arial";ctx.fillText("Récord: "+best.kills+" eliminaciones · "+fmtTime(best.time),cx,262);
+    ctx.fillStyle=TH.acc;ctx.font="bold 15px Arial";ctx.fillText("Toca aquí o pulsa REINICIAR para intentarlo de nuevo",cx,308);
+  }else if(mode==="paused"){
+    if(pauseReason==="count"){
+      ctx.fillStyle=TH.acc;ctx.font="bold 40px Arial";ctx.fillText("La batalla continúa en",cx,160);
+      ctx.fillStyle="#fff";ctx.font="bold 90px Arial";ctx.fillText(Math.max(1,Math.ceil(cdTimer)),cx,260);
+    }else{
+      ctx.fillStyle=TH.acc;ctx.font="bold 44px Arial";ctx.fillText("PAUSA",cx,170);
+      ctx.fillStyle="#fff";ctx.font="17px Arial";
+      ctx.fillText(pauseReason==="shop"?"Tienda abierta · la partida está en pausa.":"Pulsa P, el botón de pausa o toca aquí para continuar.",cx,215);
+    }
+  }else{
+    ctx.fillStyle=TH.acc;ctx.font="bold 40px 'Pixelify Sans',Arial";ctx.fillText(TH.title,cx,92);
+    ctx.fillStyle="#fff";ctx.font="18px Arial";ctx.fillText(TH.sub,cx,128);
+    ctx.fillStyle="#d6c8e8";ctx.font="15px Arial";
+    ctx.fillText("A / D mover · ESPACIO saltar (doble salto) · F disparar · E comer · P pausa",cx,172);
+    ctx.fillText("Recoge los regalos que sueltan los enemigos: ♥ vida · ⚡ disparo rápido · 🛡 escudo · $ monedas x2",cx,198);
+    ctx.fillText("Encadena eliminaciones para subir el COMBO y ganar más monedas.",cx,224);
+    ctx.fillStyle="#ffd66e";ctx.font="bold 15px Arial";
+    ctx.fillText(best.kills||best.time?"Récord: "+best.kills+" eliminaciones · mejor tiempo "+fmtTime(best.time)+(best.wins?" · victorias: "+best.wins:""):"¡Aún no tienes récord! Es tu primera partida.",cx,268);
+    ctx.fillStyle="#fff";ctx.font="bold 18px Arial";
+    ctx.fillText("Toca aquí o pulsa COMENZAR",cx,318);
+  }
+}
+function drawHudOnCanvas(){
+  ctx.imageSmoothingEnabled=false;
+  for(let i=0;i<player.maxHealth;i++){
+    const x=12+i*16,y=10;
+    ctx.drawImage(HEART_E,x,y,15,13);
+    if(player.health>=i+1)ctx.drawImage(HEART,x,y,15,13);
+    else if(player.health>=i+.5){ctx.save();ctx.beginPath();ctx.rect(x,y,7.5,13);ctx.clip();ctx.drawImage(HEART,x,y,15,13);ctx.restore();}
+  }
+  for(let i=0;i<10;i++){
+    const x=12+i*16,y=30;
+    ctx.drawImage(DRUM_E,x,y,14,14);
+    if(player.hunger>=(i+1)*10)ctx.drawImage(DRUM,x,y,14,14);
+    else if(player.hunger>=i*10+5){ctx.save();ctx.beginPath();ctx.rect(x,y,7,14);ctx.clip();ctx.drawImage(DRUM,x,y,14,14);ctx.restore();}
+  }
+  let x=12;ctx.textAlign="left";
+  [["rapid","#ffd24d"],["shield","#4db8ff"],["coins","#ffd66e"]].forEach(b=>{
+    if(buffs[b[0]]>0){
+      ctx.fillStyle="#000000bb";ctx.fillRect(x,52,74,26);ctx.strokeStyle=b[1];ctx.lineWidth=2;ctx.strokeRect(x+1,53,72,24);
+      ctx.drawImage(ITEMS[b[0]],x+6,56,15,18);
+      ctx.fillStyle="#fff";ctx.font="bold 14px 'Pixelify Sans',Arial";ctx.fillText(Math.ceil(buffs[b[0]])+"s",x+28,72);x+=80;
+    }
+  });
+  if(combo.count>=3){
+    const mult=Math.min(3,1+Math.floor(combo.count/4)*.5);
+    ctx.textAlign="right";ctx.fillStyle=TH.acc;ctx.font="bold 22px 'Pixelify Sans',Arial";
+    ctx.fillText("COMBO x"+combo.count,W-14,30);
+    ctx.fillStyle="#ffd66e";ctx.font="bold 14px 'Pixelify Sans',Arial";ctx.fillText("monedas x"+mult.toFixed(1),W-14,50);
+    ctx.fillStyle="#000";ctx.fillRect(W-116,56,104,7);ctx.fillStyle=TH.acc;ctx.fillRect(W-114,58,100*clamp(combo.timer/2.6,0,1),3);
+  }
+}
 function draw(){
-    ctx.save();
-
-    if(shake>0){
-        ctx.translate(
-            (Math.random()-.5)*shake,
-            (Math.random()-.5)*shake
-        );
+  ctx.save();ctx.imageSmoothingEnabled=false;
+  if(shake>0)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+  drawBackground();
+  drops.forEach(drawDrop);
+  playerArrows.forEach(a=>{
+    const hc=["#cfd4d8","#e0e6ea","#9fe8ff","#d0a8ff","#ff9be9"][a.lvl||0];
+    ctx.fillStyle="#c9a26a";ctx.fillRect(a.x-20,a.y-1,20,2);
+    ctx.fillStyle=hc;ctx.beginPath();ctx.moveTo(a.x-1,a.y-4);ctx.lineTo(a.x+8,a.y);ctx.lineTo(a.x-1,a.y+4);ctx.fill();
+    ctx.fillStyle="#fff";ctx.fillRect(a.x-21,a.y-3,6,2);ctx.fillRect(a.x-21,a.y+1,6,2);
+    if(a.lvl>=3){ctx.globalAlpha=.4;ctx.fillStyle=hc;ctx.fillRect(a.x-44,a.y-1,24,2);ctx.globalAlpha=1;}
+  });
+  enemyProjectiles.forEach(p=>{
+    if(p.arrow){
+      ctx.fillStyle="#d8c9a0";ctx.fillRect(p.x,p.y-1,22,2);ctx.fillStyle="#cfd4d8";ctx.beginPath();ctx.moveTo(p.x+1,p.y-4);ctx.lineTo(p.x-7,p.y);ctx.lineTo(p.x+1,p.y+4);ctx.fill();
+      ctx.fillStyle="#fff";ctx.fillRect(p.x+18,p.y-3,5,2);ctx.fillRect(p.x+18,p.y+1,5,2);return;
     }
-
-    drawBackground();
-
-    playerArrows.forEach(a=>{
-        ctx.strokeStyle="#e4c8ff";
-        ctx.lineWidth=3;
-        ctx.beginPath();
-        ctx.moveTo(a.x,a.y);
-        ctx.lineTo(a.x-17,a.y);
-        ctx.stroke();
-
-        ctx.fillStyle="#ff6de1";
-        ctx.fillRect(a.x-2,a.y-2,4,4);
-    });
-
-    enemyProjectiles.forEach(p=>{
-        ctx.fillStyle=p.color;
-        ctx.shadowColor=p.color;
-        ctx.shadowBlur=12;
-
-        ctx.beginPath();
-        ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
-        ctx.fill();
-
-        ctx.shadowBlur=0;
-    });
-
-    enemies.forEach(drawEnemy);
-
-    particles.forEach(p=>{
-        ctx.globalAlpha=Math.max(0,p.life);
-        ctx.fillStyle=p.color;
-
-        if(p.explosion){
-            ctx.beginPath();
-            ctx.arc(
-                p.x,
-                p.y,
-                p.explosion*(1-p.life),
-                0,
-                Math.PI*2
-            );
-            ctx.strokeStyle=p.color;
-            ctx.lineWidth=5;
-            ctx.stroke();
-        }else{
-            ctx.fillRect(p.x,p.y,5,5);
-        }
-    });
-
-    ctx.globalAlpha=1;
-
-    floatingTexts.forEach(t=>{
-        ctx.globalAlpha=Math.max(0,t.life);
-        ctx.fillStyle="#ffe58d";
-        ctx.font="bold 13px Arial";
-        ctx.textAlign="center";
-        ctx.fillText(t.text,t.x,t.y);
-    });
-
-    ctx.globalAlpha=1;
-
-    if(invulnerable>0 && Math.floor(animationTime/80)%2===0){
-        ctx.globalAlpha=.35;
-    }
-
-    drawPenguin();
-    ctx.globalAlpha=1;
-
-    if(announcementTimer>0){
-        ctx.fillStyle="#10091cdd";
-        ctx.fillRect(170,35,560,48);
-
-        ctx.strokeStyle="#ff6de1";
-        ctx.strokeRect(170,35,560,48);
-
-        ctx.fillStyle="#ff8be9";
-        ctx.font="bold 20px Arial";
-        ctx.textAlign="center";
-        ctx.fillText("⚠ "+bossAnnouncement+" ⚠",450,66);
-    }
-
-    if(paused || gameOver || victory || !running){
-        ctx.fillStyle="#09070edb";
-        ctx.fillRect(0,0,W,H);
-
-        ctx.textAlign="center";
-
-        if(victory){
-            ctx.fillStyle="#ff6de1";
-            ctx.font="bold 43px Arial";
-            ctx.fillText("¡VICTORIA!",W/2,150);
-
-            ctx.fillStyle="#fff";
-            ctx.font="bold 19px Arial";
-            ctx.fillText("HAS DERROTADO AL ENDER DRAGON",W/2,190);
-
-            ctx.font="15px Arial";
-            ctx.fillText("Kaizora Origins ha sido conquistado.",W/2,225);
-            ctx.fillText(
-                "Eliminaciones: "+player.kills+" · Monedas: "+moneyFormat(player.money),
-                W/2,255
-            );
-
-            ctx.fillStyle="#ff6de1";
-            ctx.font="bold 14px Arial";
-            ctx.fillText("PULSA REINICIAR PARA VOLVER A JUGAR",W/2,300);
-
-        }else if(gameOver){
-            ctx.fillStyle="#ff557a";
-            ctx.font="bold 42px Arial";
-            ctx.fillText("HAS CAÍDO",W/2,165);
-
-            ctx.fillStyle="#fff";
-            ctx.font="16px Arial";
-            ctx.fillText("El mundo de Kaizora aún te espera.",W/2,205);
-            ctx.fillText("Eliminaciones: "+player.kills,W/2,240);
-            ctx.fillText("Pulsa REINICIAR para intentarlo de nuevo.",W/2,280);
-
-        }else if(paused){
-            ctx.fillStyle="#ff6de1";
-            ctx.font="bold 42px Arial";
-            ctx.fillText("PAUSA",W/2,190);
-
-            ctx.fillStyle="#fff";
-            ctx.font="16px Arial";
-            ctx.fillText("Pulsa P o el botón de pausa para continuar.",W/2,230);
-
-        }else{
-            ctx.fillStyle="#ff6de1";
-            ctx.font="bold 34px Arial";
-            ctx.fillText("KAIZORA SURVIVAL",W/2,170);
-
-            ctx.fillStyle="#fff";
-            ctx.font="17px Arial";
-            ctx.fillText("Prepárate para la aventura.",W/2,210);
-            ctx.fillText("Pulsa COMENZAR para jugar.",W/2,245);
-        }
-    }
-
-    ctx.restore();
+    const r=p.radius,k=Math.floor(animationTime/90)%2;
+    ctx.shadowColor=p.color;ctx.shadowBlur=14;ctx.fillStyle=p.color;ctx.fillRect(p.x-r,p.y-r,r*2,r*2);ctx.shadowBlur=0;
+    ctx.fillStyle="rgba(255,255,255,.75)";ctx.fillRect(p.x-r*.55,p.y-r*.55,r*1.1,r*1.1);
+    ctx.fillStyle="rgba(0,0,0,.35)";ctx.fillRect(p.x-r,p.y+(k?0:r*.4),r*2,r*.6);
+  });
+  enemies.forEach(drawEnemy);
+  particles.forEach(p=>{
+    const k=Math.max(0,p.life/(p.max||.5));ctx.globalAlpha=k;
+    if(p.explosion){ctx.strokeStyle=p.color;ctx.lineWidth=5;ctx.beginPath();ctx.arc(p.x,p.y,p.explosion*(1-k),0,7);ctx.stroke();}
+    else{ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,5,5);}
+  });
+  ctx.globalAlpha=1;
+  floatingTexts.forEach(t=>{ctx.globalAlpha=Math.max(0,t.life);ctx.fillStyle=t.color;ctx.font="bold 14px Arial";ctx.textAlign="center";ctx.fillText(t.text,t.x,t.y);});
+  ctx.globalAlpha=1;
+  if(invulnerable>0&&Math.floor(animationTime/80)%2===0)ctx.globalAlpha=.35;
+  drawSteve();ctx.globalAlpha=1;
+  drawHudOnCanvas();
+  if(announcementTimer>0&&mode==="play"){
+    panel(170,60,560,48);ctx.fillStyle=TH.acc;ctx.font="bold 21px Arial";ctx.textAlign="center";
+    ctx.fillText("⚠ "+bossAnnouncement+" ⚠",450,92);
+  }
+  drawOverlay();
+  ctx.restore();
 }
 
-/* FINAL Y REINICIO */
-
+/* ---------- control de partida ---------- */
+function finishRecord(won){
+  newRecord=false;
+  if(runKills>best.kills){best.kills=runKills;newRecord=true;}
+  if(elapsed>best.time){best.time=Math.floor(elapsed);newRecord=true;}
+  if(player.money>best.money)best.money=player.money;
+  if(won)best.wins++;
+  saveBest();
+}
 function endGame(){
-    gameOver=true;
-    running=false;
-    paused=false;
-    showMessage("Has sido derrotado. Puedes volver a intentarlo.");
-    draw();
+  mode="over";keys.left=keys.right=keys.fire=false;finishRecord(false);sfx("lose");
+  showMessage("Has sido derrotado. Puedes volver a intentarlo.");$("diffSel").disabled=false;
 }
-
 function winGame(){
-    victory=true;
-    gameOver=false;
-    running=false;
-    paused=false;
-    bossAnnouncement="";
-    announcementTimer=0;
-    enemies=[];
-    enemyProjectiles=[];
-    playerArrows=[];
-    showMessage("¡VICTORIA! Has derrotado al Ender Dragon.");
-    updateHUD();
-    draw();
+  mode="win";keys.left=keys.right=keys.fire=false;enemies=[];enemyProjectiles=[];playerArrows=[];
+  finishRecord(true);sfx("win");showMessage("¡VICTORIA! Has derrotado al Ender Dragon.");$("diffSel").disabled=false;updateHUD();
 }
-
 function resetGame(){
-    running=false;
-    paused=false;
-    gameOver=false;
-    victory=false;
-    elapsed=0;
-    spawnTimer=1;
-    bossStage=0;
-    bossWaiting=false;
-    bossAnnouncement="";
-    announcementTimer=0;
-    animationTime=0;
-    lastFrame=0;
-
-    enemies=[];
-    playerArrows=[];
-    enemyProjectiles=[];
-    particles=[];
-    floatingTexts=[];
-
-    player.x=115;
-    player.y=GROUND-player.h;
-    player.vx=0;
-    player.vy=0;
-    player.grounded=true;
-    player.facing=1;
-    player.health=10;
-    player.maxHealth=10;
-    player.hunger=100;
-    player.money=0;
-    player.kills=0;
-    player.armor=0;
-    player.armorName="Ninguna";
-    player.bow=0;
-    player.arrowDamage=1;
-    player.food=0;
-    player.attackCooldown=0;
-    player.hurtCooldown=0;
-
-    keys.left=false;
-    keys.right=false;
-
-    document.querySelectorAll(".shop-status").forEach(el=>{
-        el.textContent="";
-    });
-
-    updateHUD();
-
-    showMessage(
-        "A / D para moverte · ESPACIO saltar · F disparar · E comer · P pausar."
-    );
-
-    draw();
+  elapsed=0;spawnTimer=1;bossStage=0;bossWaiting=false;bossAnnouncement="";announcementTimer=0;
+  enemies=[];playerArrows=[];enemyProjectiles=[];particles=[];floatingTexts=[];drops=[];
+  buffs={rapid:0,shield:0,coins:0};combo={count:0,timer:0};invulnerable=0;shake=0;runKills=0;newRecord=false;
+  Object.assign(player,{x:115,y:GROUND-80,vx:0,vy:0,knock:0,grounded:true,jumps:0,health:10,maxHealth:10,hunger:100,money:0,kills:0,
+    armor:0,armorName:"Ninguna",bow:0,arrowDamage:1,hearts:0,food:[0,0,0,0,0,0],attackCooldown:0,regen:0});
+  keys.left=keys.right=keys.fire=false;resumeAfterShop=false;
+  document.querySelectorAll(".shop-status").forEach(el=>el.textContent="");
+  updateHUD();showMessage(HINT);
 }
-
 function startGame(){
-    if(gameOver || victory)resetGame();
-
-    if(paused){
-        paused=false;
-        running=true;
-        lastFrame=0;
-        requestAnimationFrame(loop);
-        return;
-    }
-
-    if(!running){
-        running=true;
-        paused=false;
-        lastFrame=0;
-        requestAnimationFrame(loop);
-    }
+  initAudio();
+  if(mode==="paused"&&pauseReason==="user"){mode="play";return;}
+  if(mode==="play"||mode==="paused")return;
+  diff=DIFFS[$("diffSel").value]||DIFFS.normal;
+  resetGame();mode="play";$("diffSel").disabled=true;sfx("power");
 }
-
+function restartGame(){
+  initAudio();diff=DIFFS[$("diffSel").value]||DIFFS.normal;resetGame();mode="play";$("diffSel").disabled=true;sfx("power");
+}
 function togglePause(){
-    if(gameOver || victory)return;
-    if(!running)return;
+  if(mode==="play"){mode="paused";pauseReason="user";keys.left=keys.right=keys.fire=false;}
+  else if(mode==="paused"&&(pauseReason==="user")){mode="play";}
+}
+function startCountdown(){mode="paused";pauseReason="count";cdTimer=3;showMessage("Regresando al combate...");}
 
-    paused=!paused;
-
-    if(!paused){
-        lastFrame=0;
-        requestAnimationFrame(loop);
-    }
-
-    draw();
+let lastTs=0;
+function loop(ts){
+  const dt=Math.min((ts-(lastTs||ts))/1000,.04);lastTs=ts;
+  animationTime+=dt*1000;
+  updateAmbient(dt);
+  if(mode==="play")update(dt);
+  else if(mode==="paused"&&pauseReason==="count"){cdTimer-=dt;if(cdTimer<=0){mode="play";showMessage("¡La batalla continúa!");}}
+  else{shake=Math.max(0,shake-dt*25);particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;});particles=particles.filter(p=>p.life>0);}
+  if(canvasVisible)draw();
+  requestAnimationFrame(loop);
 }
 
-function loop(timestamp){
-    if(!running || paused || gameOver || victory)return;
-
-    if(!lastFrame)lastFrame=timestamp;
-
-    const dt=Math.min((timestamp-lastFrame)/1000,.04);
-    lastFrame=timestamp;
-
-    update(dt);
-    draw();
-
-    if(running && !paused && !gameOver && !victory){
-        frameId=requestAnimationFrame(loop);
-    }
-}
-
-/* CONTROLES DE TECLADO */
-
-window.addEventListener("keydown",event=>{
-    const key=event.key.toLowerCase();
-
-    if([" ","arrowleft","arrowright","arrowup"].includes(key)){
-        event.preventDefault();
-    }
-
-    if(key==="a" || key==="arrowleft")keys.left=true;
-    if(key==="d" || key==="arrowright")keys.right=true;
-
-    if(key===" " || key==="w" || key==="arrowup")jump();
-    if(key==="f")shoot();
-    if(key==="e")eat();
-    if(key==="p")togglePause();
-
-    if(key==="enter" && !running && !gameOver && !victory){
-        startGame();
-    }
+/* ---------- controles ---------- */
+window.addEventListener("keydown",ev=>{
+  const k=ev.key.toLowerCase(),tag=(ev.target.tagName||"").toLowerCase();
+  if(tag==="select"||tag==="input")return;
+  if([" ","arrowleft","arrowright","arrowup","arrowdown"].includes(k)&&(mode==="play"||mode==="paused"))ev.preventDefault();
+  if(k==="a"||k==="arrowleft")keys.left=true;
+  if(k==="d"||k==="arrowright")keys.right=true;
+  if(k===" "||k==="w"||k==="arrowup")jump();
+  if(k==="f"){keys.fire=true;shoot();}
+  if(k==="e")eat();
+  if(k==="p")togglePause();
+  if(k==="enter"&&(mode==="intro")){startGame();}
 });
-
-window.addEventListener("keyup",event=>{
-    const key=event.key.toLowerCase();
-
-    if(key==="a" || key==="arrowleft")keys.left=false;
-    if(key==="d" || key==="arrowright")keys.right=false;
+window.addEventListener("keyup",ev=>{
+  const k=ev.key.toLowerCase();
+  if(k===" "&&(mode==="play"||mode==="paused"))ev.preventDefault();
+  if(k==="a"||k==="arrowleft")keys.left=false;
+  if(k==="d"||k==="arrowright")keys.right=false;
+  if(k==="f")keys.fire=false;
 });
+window.addEventListener("blur",()=>{keys.left=keys.right=keys.fire=false;});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&mode==="play"){mode="paused";pauseReason="user";keys.left=keys.right=keys.fire=false;}});
 
-window.addEventListener("blur",()=>{
-    keys.left=false;
-    keys.right=false;
+document.querySelectorAll("[data-hold]").forEach(b=>{
+  const d=b.dataset.hold;
+  const press=e=>{e.preventDefault();initAudio();if(mode!=="play")return;keys[d]=true;if(d==="fire")shoot();};
+  const rel=e=>{e.preventDefault();keys[d]=false;};
+  b.addEventListener("pointerdown",press);b.addEventListener("pointerup",rel);b.addEventListener("pointercancel",rel);b.addEventListener("pointerleave",rel);
 });
+document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("pointerdown",e=>{
+  e.preventDefault();initAudio();
+  const a=b.dataset.action;if(a==="jump")jump();if(a==="eat")eat();if(a==="pause")togglePause();
+}));
+window.addEventListener("contextmenu",e=>{if(e.target.closest(".controls"))e.preventDefault();});
 
-/* CONTROLES TÁCTILES */
-
-document.querySelectorAll("[data-hold]").forEach(button=>{
-    const direction=button.dataset.hold;
-
-    const press=e=>{
-        e.preventDefault();
-        if(!running || paused)return;
-        keys[direction]=true;
-    };
-
-    const release=e=>{
-        e.preventDefault();
-        keys[direction]=false;
-    };
-
-    button.addEventListener("pointerdown",press);
-    button.addEventListener("pointerup",release);
-    button.addEventListener("pointercancel",release);
-    button.addEventListener("pointerleave",release);
+canvas.addEventListener("pointerdown",()=>{
+  initAudio();
+  if(mode==="intro")startGame();
+  else if(mode==="over"||mode==="win")restartGame();
+  else if(mode==="paused"&&pauseReason==="user")mode="play";
 });
+$("startBtn").addEventListener("click",e=>{startGame();e.target.blur();});
+$("restartBtn").addEventListener("click",e=>{restartGame();e.target.blur();});
+$("diffSel").addEventListener("change",()=>{diff=DIFFS[$("diffSel").value]||DIFFS.normal;});
+function paintMute(){$("muteBtn").textContent=muted?"🔇 Silencio":"🔊 Sonido";}
+$("muteBtn").addEventListener("click",e=>{muted=!muted;try{localStorage.setItem("kzSurvMute",muted?"1":"0");}catch(er){}initAudio();paintMute();sfx("coin");e.target.blur();});
+paintMute();
 
-document.querySelectorAll("[data-action]").forEach(button=>{
-    button.addEventListener("pointerdown",e=>{
-        e.preventDefault();
-
-        const action=button.dataset.action;
-
-        if(action==="jump")jump();
-        if(action==="shoot")shoot();
-        if(action==="eat")eat();
-        if(action==="pause")togglePause();
-    });
-});
-
-window.addEventListener("contextmenu",e=>{
-    if(e.target.closest(".controls"))e.preventDefault();
-});
-
-/* PAUSA AUTOMÁTICA AL ABRIR LA TIENDA */
-
-let wasRunningBeforeShop=false;
-
+/* pausa automática al abrir la tienda */
 if("IntersectionObserver" in window){
-    const observer=new IntersectionObserver(entries=>{
-        entries.forEach(entry=>{
-            if(entry.isIntersecting && running && !paused){
-                wasRunningBeforeShop=true;
-                paused=true;
-                keys.left=false;
-                keys.right=false;
-                draw();
-
-            }else if(!entry.isIntersecting && wasRunningBeforeShop){
-                wasRunningBeforeShop=false;
-
-                if(!gameOver && !victory){
-                    showMessage("Regresando al combate...");
-                    startCountdown();
-                }
-            }
-        });
-    },{threshold:.12});
-
-    observer.observe(document.getElementById("shopSection"));
+  new IntersectionObserver(es=>es.forEach(en=>{
+    if(en.isIntersecting&&mode==="play"){mode="paused";pauseReason="shop";resumeAfterShop=true;keys.left=keys.right=keys.fire=false;}
+    else if(!en.isIntersecting&&resumeAfterShop){resumeAfterShop=false;if(mode==="paused"&&pauseReason==="shop")startCountdown();}
+  }),{threshold:.12}).observe($("shopSection"));
+  new IntersectionObserver(es=>{canvasVisible=es[0].isIntersecting;},{threshold:0}).observe(canvas);
 }
 
-function startCountdown(){
-    if(countdownTimer)clearInterval(countdownTimer);
-
-    countdown=3;
-    const message=document.getElementById("gameMessage");
-
-    message.textContent="La batalla continúa en "+countdown+"...";
-
-    countdownTimer=setInterval(()=>{
-        countdown--;
-
-        if(countdown>0){
-            message.textContent="La batalla continúa en "+countdown+"...";
-        }else{
-            clearInterval(countdownTimer);
-            countdownTimer=null;
-
-            if(!gameOver && !victory){
-                paused=false;
-                running=true;
-                lastFrame=0;
-                requestAnimationFrame(loop);
-                showMessage("¡La batalla continúa!");
-            }
-        }
-    },1000);
-}
-
-/* INICIO */
-
-resetGame();
-
-const startButton=document.createElement("button");
-startButton.className="control";
-startButton.textContent="▶ COMENZAR";
-startButton.style.width="100%";
-startButton.style.marginTop="10px";
-startButton.style.borderColor="#a85ee0";
-
-startButton.addEventListener("click",()=>{
-    if(gameOver || victory){
-        resetGame();
-    }
-    startGame();
-});
-
-document.querySelector(".controls").after(startButton);
-
-const restartButton=document.createElement("button");
-restartButton.className="control";
-restartButton.textContent="↻ REINICIAR PARTIDA";
-restartButton.style.width="100%";
-restartButton.style.marginTop="8px";
-
-restartButton.addEventListener("click",()=>{
-    if(countdownTimer){
-        clearInterval(countdownTimer);
-        countdownTimer=null;
-    }
-
-    resetGame();
-    startGame();
-});
-
-startButton.after(restartButton);
-
-draw();
+/* inicio */
+buildShop();resetGame();
+requestAnimationFrame(loop);
 </script>
 </body>
 </html>
