@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b17">
+<meta name="description" content="Kaizora Origins — servidor Minecraft Java y Bedrock. Navidad en Kaizora: tu historia, tus reglas.">
+<title>Kaizora Origins | Navidad 2026</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffd0f6%22/%3E%3Cstop offset=%221%22 stop-color=%22%23b77cf0%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points=%2224%2C2.500 43.500%2C13.500 43.500%2C34.500 24%2C45.500 4.500%2C34.500 4.500%2C13.500%22 fill=%22%231d1026%22 stroke=%22%23ff6de1%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M18 14v20M18 24.500l9.500-10.500M19.500 24l9.500 10.500%22 fill=%22none%22 stroke=%22url%28%23g%29%22 stroke-width=%224.200%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Press+Start+2P&display=swap');
+:root{
+  --bg:#100b17; --bg2:#170f21; --panel:#1c1226; --panel2:#251836; --line:#3b2754;
+  --pink:#ff6de1; --pink2:#ff9bea; --purple:#9b5de5;
+  --red:#e8394a; --red2:#a3182b; --green:#3ddc84; --green2:#16874d; --gold:#ffd34d; --ice:#bfe8ff;
+  --snow:#f6fbff; --snow2:#dbe8f4; --white:#fff; --muted:#c0b5c8;
+  --px:'Press Start 2P','Courier New',monospace; --sans:Inter,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:var(--sans);color:var(--white);line-height:1.65;overflow-x:hidden;position:relative;
+  background:radial-gradient(ellipse at 50% -10%,rgba(255,109,225,.2),transparent 45%),radial-gradient(ellipse at 0% 45%,rgba(155,93,229,.12),transparent 38%),linear-gradient(145deg,#100b17,#17101f 50%,#100b17)}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+svg{max-width:100%}
+.container{width:min(1160px,calc(100% - 38px));margin:auto}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+#scrollBar{position:fixed;top:0;left:0;height:6px;width:0;z-index:100;background:repeating-linear-gradient(90deg,var(--red) 0 12px,var(--snow) 12px 24px)}
+
+/* luces */
+.lights{position:absolute;top:0;left:0;right:0;height:40px;z-index:70;pointer-events:none;overflow:hidden}
+.lights::before{content:"";position:absolute;left:0;right:0;top:6px;height:4px;background:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 12px)}
+.lights i{position:absolute;width:12px;height:16px;background:var(--b);box-shadow:0 0 14px 4px var(--b),inset -3px -3px 0 rgba(0,0,0,.25),inset 3px 3px 0 rgba(255,255,255,.45);animation:tw 1.6s steps(2) infinite;animation-delay:var(--d)}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* botones y paneles estilo Minecraft */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 22px;font-family:var(--px);font-size:.66rem;line-height:1.4;letter-spacing:.02em;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.45);border:4px solid #000;cursor:pointer;border-radius:0;
+  background:var(--bc,#8b8b8b);box-shadow:inset -5px -5px 0 rgba(0,0,0,.35),inset 5px 5px 0 rgba(255,255,255,.35);transition:transform .08s,filter .15s}
+.btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.btn:active{transform:translateY(2px);box-shadow:inset 5px 5px 0 rgba(0,0,0,.35),inset -5px -5px 0 rgba(255,255,255,.25)}
+.btn-red{--bc:#d93246}.btn-green{--bc:#1f9d58}.btn-gold{--bc:#d9a21c;color:#2a1800;text-shadow:1px 1px 0 rgba(255,255,255,.4)}.btn-stone{--bc:#6f6a78}.btn-pink{--bc:#d84cb9}
+.panel{background:var(--panel);border:4px solid #000;box-shadow:inset 0 0 0 3px var(--line),8px 8px 0 rgba(0,0,0,.5)}
+
+/* nav */
+header{position:sticky;top:-30px;z-index:80;padding-top:38px;pointer-events:none}
+.nav{pointer-events:auto;width:min(1160px,calc(100% - 24px));margin:0 auto;background:var(--panel);border:4px solid #000;box-shadow:inset 0 0 0 3px var(--line),0 8px 0 rgba(0,0,0,.45);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative}
+.nav::after{content:"";position:absolute;left:-4px;right:-4px;bottom:-4px;height:6px;background:repeating-linear-gradient(90deg,var(--red) 0 12px,var(--snow) 12px 24px)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--px);font-size:.78rem;white-space:nowrap;text-shadow:2px 2px 0 #000}
+.brand svg{width:34px;height:34px}
+.brand span{color:var(--pink)}
+.links{display:flex;align-items:center;gap:2px}
+.links>a{padding:8px 11px;font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:#e8dcef;border:3px solid transparent;transition:.15s}
+.links>a:hover{background:var(--panel2);border-color:var(--pink);color:#fff}
+.drop{position:relative;margin-left:6px}
+.drop-btn{font-family:var(--px);font-size:.6rem;padding:12px 14px;color:#fff;border:4px solid #000;background:#d84cb9;box-shadow:inset -4px -4px 0 rgba(0,0,0,.3),inset 4px 4px 0 rgba(255,255,255,.3);cursor:pointer;text-shadow:2px 2px 0 rgba(0,0,0,.4)}
+.drop-btn:hover{filter:brightness(1.12)}
+.drop-menu{display:none;position:absolute;right:0;top:calc(100% + 12px);width:240px;background:var(--panel);border:4px solid #000;box-shadow:inset 0 0 0 3px var(--line),8px 8px 0 rgba(0,0,0,.5);padding:8px;max-height:70vh;overflow:auto}
+.drop.open .drop-menu{display:block}
+.drop-menu a{display:flex;align-items:center;gap:10px;padding:8px 10px;font-weight:700;font-size:.9rem;border:3px solid transparent}
+.drop-menu a:hover{background:var(--panel2);border-color:var(--c)}
+.drop-menu i{width:12px;height:12px;background:var(--c);box-shadow:inset -3px -3px 0 rgba(0,0,0,.35)}
+.burger{display:none;font-size:1.2rem;width:44px;height:42px;color:#fff;background:#d84cb9;border:4px solid #000;box-shadow:inset -4px -4px 0 rgba(0,0,0,.3),inset 4px 4px 0 rgba(255,255,255,.3);cursor:pointer}
+
+/* hero */
+.hero{position:relative;margin-top:-92px;padding-top:150px;overflow:hidden;background:radial-gradient(900px 480px at 80% 30%,rgba(255,109,225,.2),transparent 62%),radial-gradient(700px 400px at 5% 60%,rgba(155,93,229,.18),transparent 62%),linear-gradient(180deg,#07040d 0%,#140a22 65%,#241238 100%)}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:4px;height:4px;background:#fff;animation:tw 2.6s steps(2) infinite;animation-delay:var(--d)}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:end}
+.hero-text{padding-bottom:56px}
+.season{display:inline-block;font-family:var(--px);font-size:.6rem;line-height:1.6;color:#fff;background:var(--red);border:4px solid #000;box-shadow:inset -4px -4px 0 rgba(0,0,0,.3),inset 4px 4px 0 rgba(255,255,255,.3);padding:9px 12px;text-shadow:2px 2px 0 rgba(0,0,0,.4)}
+.status{display:flex;align-items:center;gap:10px;margin:16px 0 4px;font-family:var(--px);font-size:.56rem;color:var(--pink2)}
+.status i{width:10px;height:10px;background:var(--green);box-shadow:0 0 10px var(--green);animation:tw 1.2s steps(2) infinite}
+.hero h1{font-family:var(--px);font-weight:400;font-size:clamp(1.4rem,3.9vw,2.7rem);line-height:1.35;margin:14px 0 18px;text-shadow:4px 4px 0 #000}
+.hero h1 span{display:block;color:var(--pink);text-shadow:4px 4px 0 #5a1a4f}
+.hero p.lead{max-width:540px;color:var(--muted);font-size:1.05rem}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:rgba(28,17,38,.85);border:3px solid #000;box-shadow:inset 0 0 0 2px var(--line);padding:9px 12px}
+.chip strong{display:block;font-family:var(--px);font-size:.54rem;color:var(--gold);line-height:1.6}
+.chip span{font-size:.8rem;color:var(--muted)}
+.scene{position:relative;height:250px;width:min(480px,100%);margin-inline:auto}
+.scene canvas,.sleigh{image-rendering:pixelated;image-rendering:crisp-edges;position:absolute;bottom:0}
+.scene #cSnowman{left:0}.scene #cTree{left:50%;transform:translateX(-50%)}.scene #cCreeper{right:0}.scene #cGifts{left:50%;transform:translateX(-50%);z-index:2}
+.scene canvas{filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
+.moon{position:absolute;right:7%;top:112px;image-rendering:pixelated;filter:drop-shadow(0 0 26px rgba(255,240,170,.45))}
+.sleigh{bottom:auto;top:128px;left:0;z-index:1;animation:fly 24s linear infinite;pointer-events:none}
+@keyframes fly{0%{transform:translateX(-280px) translateY(0)}50%{transform:translateX(48vw) translateY(-26px)}100%{transform:translateX(calc(100vw + 40px)) translateY(8px)}}
+
+/* terreno de bloques */
+.terrain{height:48px;position:relative;z-index:4;background:linear-gradient(90deg,var(--snow) 50%,var(--snow2) 50%) 0 0/32px 16px repeat-x,conic-gradient(#7b5333 25%,#6a4427 0 50%,#7b5333 0 75%,#6a4427 0) 0 16px/32px 32px repeat-x;border-top:0;box-shadow:0 -4px 0 #000}
+.terrain.alt{background:linear-gradient(90deg,var(--snow2) 50%,var(--snow) 50%) 0 0/32px 16px repeat-x,conic-gradient(#6a4427 25%,#7b5333 0 50%,#6a4427 0 75%,#7b5333 0) 0 16px/32px 32px repeat-x}
+.terrain.thin{height:32px}
+
+.ticker{overflow:hidden;background:var(--panel);border-block:4px solid #000;box-shadow:inset 0 0 0 3px var(--line);padding:12px 0;position:relative;z-index:3}
+.ticker-track{display:flex;gap:40px;width:max-content;animation:tick 46s linear infinite}
+.ticker-track span{font-family:var(--px);font-size:.7rem;color:var(--c);white-space:nowrap;text-shadow:2px 2px 0 #000}
+.ticker-track span::before{content:"■";margin-right:40px;color:var(--red)}
+.ticker-track span:nth-child(even)::before{color:var(--green)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* secciones */
+.section{padding:90px 0;position:relative}
+.heading{text-align:center;max-width:780px;margin:0 auto 50px}
+.eyebrow{display:inline-block;font-family:var(--px);font-size:.6rem;color:var(--green);margin-bottom:14px;line-height:1.6;text-shadow:2px 2px 0 #000}
+.eyebrow::before{content:"> ";color:var(--pink)}
+.heading h2{font-family:var(--px);font-weight:400;font-size:clamp(1.05rem,2.8vw,1.75rem);line-height:1.5;text-shadow:3px 3px 0 #000}
+.heading h2 span{color:var(--pink);text-shadow:3px 3px 0 #5a1a4f}
+.heading p{color:var(--muted);margin-top:16px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+.alt-bg{background:linear-gradient(180deg,rgba(255,109,225,.05),transparent 40%),var(--bg2)}
+
+/* servidor */
+.srv{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;padding:34px}
+.srv h3{font-family:var(--px);font-weight:400;font-size:clamp(1rem,2.4vw,1.5rem);line-height:1.6;margin:8px 0 14px;text-shadow:3px 3px 0 #000}
+.srv h3 span{color:var(--pink)}
+.srv p{color:var(--muted)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.pills span{font-family:var(--px);font-size:.55rem;padding:8px 10px;background:var(--panel2);border:3px solid #000;color:var(--gold)}
+.sign{position:relative;background:repeating-linear-gradient(0deg,#a0703c 0 14px,#946532 14px 16px);border:6px solid #3d2713;box-shadow:inset 0 0 0 3px #c18a4d,8px 8px 0 rgba(0,0,0,.5);padding:26px 22px 20px;color:#1c0f05}
+.sign::after{content:"";position:absolute;left:50%;bottom:-40px;width:14px;height:34px;transform:translateX(-50%);background:#6b4521;border:3px solid #3d2713;z-index:-1}
+.sign .row{padding:12px 0;border-bottom:4px dotted rgba(60,35,10,.55)}
+.sign .row:last-of-type{border:0}
+.sign .lbl{font-family:var(--px);font-size:.52rem;color:#3d1a05;line-height:1.7}
+.sign .val{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:1.05rem;margin:6px 0 10px;word-break:break-all}
+.copy{font-family:var(--px);font-size:.52rem;line-height:1.5;color:#fff;background:#d93246;border:4px solid #000;padding:11px 12px;cursor:pointer;text-shadow:2px 2px 0 rgba(0,0,0,.45);box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.35)}
+.copy:hover{filter:brightness(1.15)}.copy:active{transform:translateY(2px)}
+.sign .note{font-size:.82rem;color:#3d2410;font-weight:600;margin-top:12px}
+.modes-title{display:flex;align-items:center;gap:16px;margin:54px 0 28px;font-family:var(--px);font-size:.85rem;text-shadow:3px 3px 0 #000}
+.modes-title::after{content:"";flex:1;height:8px;background:repeating-linear-gradient(90deg,var(--pink) 0 8px,transparent 8px 16px);opacity:.6}
+.bauble-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:22px}
+.bauble{position:relative;display:block;padding:22px 20px 20px;background:var(--panel);border:4px solid #000;box-shadow:inset 0 0 0 3px var(--line),6px 6px 0 rgba(0,0,0,.5);transition:transform .12s,box-shadow .12s}
+.bauble::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--c)}
+.bauble:hover{transform:translate(-3px,-3px);box-shadow:inset 0 0 0 3px var(--c),9px 9px 0 rgba(0,0,0,.5)}
+.bauble-ball{width:56px;height:56px;margin:8px 0 14px;display:grid;place-items:center;color:#fff;background:var(--c);border:4px solid #000;box-shadow:inset -5px -5px 0 rgba(0,0,0,.35),inset 5px 5px 0 rgba(255,255,255,.4)}
+.bauble-ball svg{width:28px;height:28px;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.4))}
+.bauble h3{font-family:var(--px);font-weight:400;font-size:.8rem;line-height:1.5;margin-bottom:8px;text-shadow:2px 2px 0 #000}
+.bauble p{color:var(--muted);font-size:.9rem}
+.bauble .more{display:inline-block;margin-top:14px;font-family:var(--px);font-size:.5rem;color:var(--c);filter:brightness(1.3)}
+
+/* rangos */
+.stairs{list-style:none;display:flex;align-items:flex-end;gap:4px;height:150px;max-width:780px;margin:0 auto 54px;padding-top:30px}
+.stairs li{flex:1;height:var(--h);position:relative}
+.stairs li b{position:absolute;inset:0;background:var(--c);border:3px solid #000;box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.4)}
+.stairs li span{position:absolute;left:50%;bottom:calc(100% + 8px);font-family:var(--px);font-size:.44rem;color:var(--c);transform:rotate(-55deg);transform-origin:left bottom;white-space:nowrap;text-shadow:1px 1px 0 #000}
+.gift-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:44px 24px}
+.gift{position:relative;display:flex;flex-direction:column;background:var(--panel);border:4px solid #000;box-shadow:inset 0 0 0 4px var(--c),8px 8px 0 rgba(0,0,0,.5);padding:42px 22px 22px;transition:transform .12s}
+.gift::before{content:"";position:absolute;left:calc(50% - 18px);top:0;width:36px;height:100%;background:linear-gradient(90deg,transparent,transparent);pointer-events:none}
+.gift::after{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:repeating-linear-gradient(90deg,var(--c) 0 16px,color-mix(in srgb,var(--c) 70%,#fff) 16px 32px);border-bottom:4px solid #000}
+.gift:hover{transform:translate(-3px,-5px)}
+.bow{position:absolute;left:50%;top:-16px;width:12px;height:12px;background:var(--c);box-shadow:-12px -12px 0 var(--c),-24px -12px 0 var(--c),-24px 0 0 var(--c),12px -12px 0 var(--c),24px -12px 0 var(--c),24px 0 0 var(--c),-12px 12px 0 color-mix(in srgb,var(--c) 70%,#000),12px 12px 0 color-mix(in srgb,var(--c) 70%,#000),0 -12px 0 #fff;z-index:2;transform:translateX(-6px) translateY(-4px)}
+.bow i,.bow b{display:none}
+.gift-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:26px;margin:6px 0}
+.rank-index{font-family:var(--px);font-size:.5rem;color:var(--muted)}
+.rank-tag{font-family:var(--px);font-size:.44rem;line-height:1.5;background:var(--red);color:#fff;padding:5px 7px;border:3px solid #000;text-align:center}
+.gift-emblem{width:52px;height:52px;display:grid;place-items:center;color:#fff;background:var(--c);border:4px solid #000;box-shadow:inset -5px -5px 0 rgba(0,0,0,.35),inset 5px 5px 0 rgba(255,255,255,.4);margin:8px 0 12px}
+.gift-emblem svg{width:26px;height:26px;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.4))}
+.gift h3{font-family:var(--px);font-weight:400;font-size:1rem;line-height:1.4;color:var(--c);filter:brightness(1.25);text-shadow:2px 2px 0 #000}
+.gift-desc{font-size:.88rem;color:var(--muted);margin:10px 0 14px;min-height:3.9em}
+.gift-perks{list-style:none;background:#120a1b;border:3px solid #000;padding:4px 10px;margin-bottom:16px}
+.gift-perks li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:2px dashed var(--line);font-size:.82rem}
+.gift-perks li:last-child{border:0}
+.gift-perks span{color:var(--muted);font-weight:600}
+.gift-perks b{text-align:right;font-weight:800;color:#fff}
+.gift-price{margin-top:auto;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin-bottom:14px}
+.gift-price .old{text-decoration:line-through;color:#8f819b;font-weight:700;font-size:.9rem}
+.gift-price .old em{font-style:normal;text-decoration:none;display:inline-block;margin-left:6px;background:var(--green2);color:#fff;font-family:var(--px);font-size:.46rem;padding:4px 5px;border:2px solid #000}
+.gift-price strong{font-family:var(--px);font-weight:400;font-size:1.35rem;color:var(--gold);text-shadow:3px 3px 0 #000}
+.gift-price small{color:var(--muted);font-size:.78rem;font-weight:600;flex-basis:100%}
+.gift-actions{display:grid;grid-template-columns:1.2fr 1fr;gap:10px}
+.gift-actions a{text-align:center;padding:12px 6px;font-family:var(--px);font-size:.52rem;line-height:1.5;color:#fff;border:4px solid #000;text-shadow:2px 2px 0 rgba(0,0,0,.45);box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.35);transition:.1s}
+.gift-actions a:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.b-buy{background:#d93246}.b-info{background:#1f9d58}
+.gift-temp{display:block;text-align:center;margin-top:12px;font-size:.78rem;font-weight:700;color:var(--pink2);text-decoration:underline;text-decoration-style:dotted}
+.gift-temp:hover{color:#fff}
+.how{margin-top:74px;padding:38px 30px;text-align:center}
+.how h3{font-family:var(--px);font-weight:400;font-size:clamp(.9rem,2.2vw,1.3rem);line-height:1.6;margin-bottom:28px;text-shadow:3px 3px 0 #000}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.how-step .num{width:52px;height:52px;margin:0 auto 12px;display:grid;place-items:center;font-family:var(--px);font-size:1.1rem;color:#2a1800;background:var(--gold);border:4px solid #000;box-shadow:inset -5px -5px 0 rgba(0,0,0,.25),inset 5px 5px 0 rgba(255,255,255,.5)}
+.how-step h4{font-family:var(--px);font-weight:400;font-size:.72rem;line-height:1.6;margin-bottom:6px}
+.how-step p{color:var(--muted);font-size:.92rem}
+.how-step strong{color:var(--gold)}
+.how-cta{margin-top:28px}
+.streamer{display:flex;align-items:center;gap:18px;margin-top:30px;padding:18px 22px;background:linear-gradient(100deg,#3a0f46,#241238);border:4px solid #000;box-shadow:inset 0 0 0 3px var(--pink),8px 8px 0 rgba(0,0,0,.5);transition:transform .12s}
+.streamer:hover{transform:translate(-3px,-3px)}
+.sb-icon{width:54px;height:54px;display:grid;place-items:center;flex:none;background:var(--pink);color:#2a0a25;border:4px solid #000;box-shadow:inset -5px -5px 0 rgba(0,0,0,.25),inset 5px 5px 0 rgba(255,255,255,.4)}
+.sb-text{flex:1;display:flex;flex-direction:column;gap:2px}
+.sb-text small{font-family:var(--px);font-size:.5rem;color:var(--pink2)}
+.sb-text strong{font-family:var(--px);font-weight:400;font-size:.78rem;line-height:1.6}
+.sb-text em{font-style:normal;color:var(--muted);font-size:.88rem}
+.sb-go{font-family:var(--px);font-size:.55rem;color:var(--gold);white-space:nowrap}
+.rank-note{text-align:center;color:var(--muted);font-size:.9rem;margin:26px auto 0;max-width:760px}
+
+/* tienda */
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:920px;margin:0 auto}
+.present{position:relative;padding:38px 28px 30px;text-align:center;border:4px solid #000;overflow:hidden}
+.present.p1{background:linear-gradient(90deg,transparent calc(50% - 20px),var(--gold) calc(50% - 20px) calc(50% + 20px),transparent calc(50% + 20px)),var(--red2);box-shadow:inset 0 0 0 4px var(--red),8px 8px 0 rgba(0,0,0,.5)}
+.present.p2{background:linear-gradient(90deg,transparent calc(50% - 20px),var(--gold) calc(50% - 20px) calc(50% + 20px),transparent calc(50% + 20px)),#0e6a3a;box-shadow:inset 0 0 0 4px var(--green),8px 8px 0 rgba(0,0,0,.5)}
+.present>*{position:relative}
+.present .ico{width:62px;height:62px;margin:0 auto 14px;display:grid;place-items:center;font-size:1.6rem;background:var(--panel);color:var(--gold);border:4px solid #000;box-shadow:inset -5px -5px 0 rgba(0,0,0,.4),inset 5px 5px 0 rgba(255,255,255,.2)}
+.present h3{font-family:var(--px);font-weight:400;font-size:.85rem;line-height:1.6;display:inline-block;background:var(--panel);border:4px solid #000;padding:8px 12px;margin-bottom:14px}
+.present p{background:rgba(16,11,23,.85);border:3px solid #000;padding:12px 14px;margin-bottom:20px;font-size:.93rem}
+
+/* evento */
+#evento{background:radial-gradient(700px 360px at 50% 0,rgba(232,57,74,.22),transparent 70%),var(--bg2);padding:90px 0}
+.event{max-width:880px;margin:0 auto;text-align:center;padding:46px 28px;background:linear-gradient(180deg,#2a1230,#1a0e24);box-shadow:inset 0 0 0 4px var(--red),inset 0 0 0 8px #000,10px 10px 0 rgba(0,0,0,.5)}
+.event h2{font-family:var(--px);font-weight:400;font-size:clamp(1rem,2.8vw,1.7rem);line-height:1.6;margin:8px 0 18px;text-shadow:3px 3px 0 #000}
+.event h2 span{color:var(--pink)}
+.event .desc{max-width:620px;margin:0 auto;color:#e6d9ee}
+.edate{display:inline-block;margin:24px 0 22px;font-family:var(--px);font-size:.62rem;line-height:1.6;color:#fff;background:var(--red);border:4px solid #000;padding:10px 14px;box-shadow:inset -4px -4px 0 rgba(0,0,0,.3),inset 4px 4px 0 rgba(255,255,255,.3);text-shadow:2px 2px 0 rgba(0,0,0,.4)}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:560px;margin:0 auto 24px}
+.cd{background:#8b8b8b;border:4px solid #000;box-shadow:inset 4px 4px 0 #373737,inset -4px -4px 0 #fff;padding:14px 4px 10px;text-align:center}
+.cd strong{display:block;font-family:var(--px);font-weight:400;font-size:clamp(1.1rem,4.6vw,2rem);color:#fff;text-shadow:3px 3px 0 #3f3f3f;line-height:1.3;font-variant-numeric:tabular-nums}
+.cd span{font-family:var(--px);font-size:.46rem;color:#2b2b2b}
+.prize{margin:6px 0 26px}
+.prize span{color:var(--muted);font-size:.9rem}
+.prize strong{display:block;font-family:var(--px);font-weight:400;font-size:1.05rem;color:var(--gold);margin-top:8px;text-shadow:3px 3px 0 #000}
+.event .foot{margin-top:22px;font-size:.86rem;color:var(--muted)}
+
+/* adviento */
+.adv-bar{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.pill{font-family:var(--px);font-size:.5rem;line-height:1.6;background:var(--panel);border:3px solid #000;box-shadow:inset 0 0 0 2px var(--line);padding:9px 12px;color:var(--muted)}
+.pill strong{color:var(--gold);font-weight:400}
+.adv-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;max-width:860px;margin:0 auto}
+.door{--bx:#d93246;--rb:#ffd34d;position:relative;aspect-ratio:1;border:4px solid #000;cursor:pointer;color:#fff;display:grid;place-items:center;
+  background:linear-gradient(90deg,transparent 41%,var(--rb) 41% 59%,transparent 59%),linear-gradient(0deg,transparent 41%,var(--rb) 41% 59%,transparent 59%),var(--bx);
+  box-shadow:inset -5px -5px 0 rgba(0,0,0,.35),inset 5px 5px 0 rgba(255,255,255,.35),5px 5px 0 rgba(0,0,0,.5);transition:transform .1s}
+.door:nth-child(even){--bx:#1f9d58}
+.door:nth-child(3n){--bx:#3b6fd6}
+.door .n{position:relative;z-index:1;font-family:var(--px);font-size:1rem;background:#120a1b;border:3px solid #000;padding:8px 8px 6px;color:#fff;line-height:1}
+.door .i{position:absolute;right:4px;bottom:2px;font-size:.9rem;z-index:2}
+.door:not(:disabled):hover{transform:translate(-2px,-4px)}
+.door:disabled{cursor:not-allowed;background:conic-gradient(#6c6c6c 25%,#5b5b5b 0 50%,#6c6c6c 0 75%,#5b5b5b 0) 0 0/16px 16px;filter:brightness(.7)}
+.door:disabled .n{background:#2a2a2a;color:#999}
+.door.today{outline:4px solid var(--gold);outline-offset:3px;animation:pl 1.2s steps(2) infinite}
+@keyframes pl{50%{outline-color:var(--pink)}}
+.door.opened{background:conic-gradient(#3a2a4d 25%,#2f2140 0 50%,#3a2a4d 0 75%,#2f2140 0) 0 0/16px 16px;opacity:.9}
+.adv-note{max-width:640px;margin:30px auto 0;text-align:center;padding:16px 20px;background:var(--panel);border:4px solid #000;box-shadow:inset 0 0 0 3px var(--line);color:var(--muted)}
+.adv-note strong{color:var(--gold)}
+.adv-foot{text-align:center;color:#8f819b;font-size:.8rem;margin-top:16px}
+.modal{position:fixed;inset:0;z-index:200;background:rgba(6,3,12,.82);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.modal-card{position:relative;max-width:420px;width:100%;padding:34px 26px 26px;text-align:center;background:var(--panel);border:4px solid #000;box-shadow:inset 0 0 0 4px var(--pink),10px 10px 0 rgba(0,0,0,.6)}
+.modal-card .big{font-size:3rem;line-height:1.2}
+.modal-card h3{font-family:var(--px);font-weight:400;font-size:.95rem;line-height:1.6;margin:10px 0;text-shadow:3px 3px 0 #000}
+.modal-card p{color:var(--muted)}
+.modal-card .x{position:absolute;right:12px;top:8px;border:0;background:none;color:#fff;font-size:1.8rem;cursor:pointer}
+
+/* video */
+.video-wrap{max-width:880px;margin:0 auto}
+.tv{padding:14px;background:repeating-linear-gradient(0deg,#9a6a38 0 8px,#8a5c2e 8px 16px);border:4px solid #000;box-shadow:inset 0 0 0 4px #c18a4d,10px 10px 0 rgba(0,0,0,.5)}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:4px solid #000;overflow:hidden}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-more{text-align:center;margin-top:30px}
+.yt-premiere{position:absolute;inset:0;display:flex;align-items:flex-end;background-size:cover;background-position:center;background-color:#14101a;color:#fff}
+.yt-premiere::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,11,23,.1) 20%,rgba(16,11,23,.93) 100%)}
+.yt-badge{position:absolute;top:14px;left:14px;z-index:1;background:var(--red);color:#fff;font-family:var(--px);font-size:.55rem;padding:7px 10px;border:3px solid #000}
+.yt-info{position:relative;z-index:1;width:100%;padding:22px}
+.yt-title{font-weight:800;font-size:clamp(1rem,2.4vw,1.5rem);line-height:1.25;text-shadow:2px 2px 0 #000}
+.yt-date{color:var(--muted);font-size:.9rem;margin:4px 0 14px;text-transform:capitalize}
+.yt-count{display:flex;gap:10px}
+.yt-count div{background:#8b8b8b;border:3px solid #000;box-shadow:inset 3px 3px 0 #373737,inset -3px -3px 0 #fff;padding:8px 10px;min-width:64px;text-align:center}
+.yt-count b{display:block;font-family:var(--px);font-weight:400;font-size:clamp(.9rem,3vw,1.4rem);color:#fff;text-shadow:2px 2px 0 #3f3f3f}
+.yt-count i{font-style:normal;font-family:var(--px);font-size:.42rem;color:#2b2b2b;text-transform:uppercase}
+@media(max-width:560px){.yt-badge{top:8px;left:8px;font-size:.45rem;padding:4px 6px}.yt-info{padding:10px 12px}.yt-title{font-size:.88rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.yt-date{font-size:.72rem;margin:2px 0 8px}.yt-count{gap:6px}.yt-count div{padding:4px 5px;min-width:46px}.yt-count b{font-size:.8rem}.yt-count i{font-size:.36rem}}
+
+/* redes */
+.social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.social{position:relative;display:flex;flex-direction:column;padding:24px 22px 22px;background:var(--panel);border:4px solid #000;box-shadow:inset 0 0 0 3px var(--line),6px 6px 0 rgba(0,0,0,.5);transition:transform .12s}
+.social::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(90deg,var(--red) 0 16px,var(--snow) 16px 32px)}
+.social:hover{transform:translate(-3px,-3px)}
+.social-top{display:flex;align-items:center;gap:14px;margin:6px 0 12px}
+.sym{width:54px;height:54px;display:grid;place-items:center;flex:none;font-family:var(--px);font-size:.8rem;color:#fff;background:var(--pink);border:4px solid #000;box-shadow:inset -5px -5px 0 rgba(0,0,0,.3),inset 5px 5px 0 rgba(255,255,255,.4);text-shadow:2px 2px 0 rgba(0,0,0,.4)}
+.social:nth-child(2) .sym{background:#3ddc84}.social:nth-child(3) .sym{background:#2bd7f5}.social:nth-child(4) .sym{background:#ff9d3d}
+.sname{font-family:var(--px);font-size:.8rem;line-height:1.5}
+.shandle{font-size:.8rem;color:var(--muted);word-break:break-all}
+.social p{color:var(--muted);font-size:.92rem;margin-bottom:18px;flex:1}
+.follow{display:block;text-align:center;font-family:var(--px);font-size:.5rem;line-height:1.6;padding:13px 8px;color:#fff;background:#6f6a78;border:4px solid #000;text-shadow:2px 2px 0 rgba(0,0,0,.45);box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.35)}
+.follow:hover{filter:brightness(1.2)}
+
+/* comunidad + footer */
+.community{padding:76px 0;background:linear-gradient(180deg,var(--bg2),#2a1238)}
+.community-card{display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap;padding:34px 36px;background:linear-gradient(100deg,#4a1a52,#2a1238);box-shadow:inset 0 0 0 4px var(--pink),inset 0 0 0 8px #000,10px 10px 0 rgba(0,0,0,.5);border:4px solid #000}
+.community-card h3{font-family:var(--px);font-weight:400;font-size:clamp(.9rem,2.4vw,1.3rem);line-height:1.7;text-shadow:3px 3px 0 #000;margin-bottom:6px}
+.community-card p{color:#ddd0e6}
+.credit{text-align:center;padding:18px 20px;background:#0a0610;color:var(--muted);font-size:.86rem}
+.credit strong{color:var(--pink2)}
+footer{background:#07040d;padding:34px 0 40px}
+.fin{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.fbrand{font-family:var(--px);font-size:.85rem}
+.fbrand span{color:var(--pink)}
+.fcopy{color:#8f819b;font-size:.84rem}
+.flinks{display:flex;gap:18px;font-family:var(--px);font-size:.55rem}
+.flinks a:hover{color:var(--pink)}
+#toTop{position:fixed;right:18px;bottom:18px;z-index:90;width:50px;height:50px;font-family:var(--px);font-size:1rem;color:#fff;background:#d93246;border:4px solid #000;cursor:pointer;box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.35);opacity:0;pointer-events:none;transition:.2s}
+#toTop.on{opacity:1;pointer-events:auto}
+
+@media(max-width:980px){
+  .burger{display:block}
+  .links{display:none;position:absolute;left:-4px;right:-4px;top:calc(100% + 10px);flex-direction:column;align-items:stretch;gap:0;background:var(--panel);border:4px solid #000;box-shadow:inset 0 0 0 3px var(--line),8px 8px 0 rgba(0,0,0,.5);padding:10px}
+  .links.open{display:flex}
+  .drop{margin:8px 0 0}.drop-btn{width:100%}
+  .drop-menu{position:static;width:100%;box-shadow:none;margin-top:8px;max-height:260px}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-text{padding-bottom:20px;text-align:center}
+  .hero p.lead{margin-inline:auto}.hero-btns,.chips{justify-content:center}.status{justify-content:center}
+  .srv{grid-template-columns:1fr;padding:24px 18px}
+  .shop,.how-grid{grid-template-columns:1fr}
+  .adv-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:560px){
+  .section{padding:68px 0}
+  .stairs span{display:none}.stairs{height:90px;padding-top:0}
+  .adv-grid{grid-template-columns:repeat(3,1fr);gap:10px}
+  .event{padding:34px 14px}.countdown{gap:8px}
+  .streamer{flex-wrap:wrap}.sb-go{width:100%}
+  .brand{font-size:.62rem}.brand svg{width:28px;height:28px}
+  .moon{top:104px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* ===== extras v3 ===== */
+.panel{position:relative}
+.aurora{position:absolute;left:0;right:0;top:0;height:62%;pointer-events:none;opacity:.55;
+  background:repeating-linear-gradient(90deg,rgba(61,220,132,.30) 0 28px,rgba(255,109,225,.26) 28px 64px,rgba(77,157,255,.24) 64px 96px,transparent 96px 120px);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 35%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 35%,transparent 100%);
+  filter:blur(6px);animation:aur 14s ease-in-out infinite alternate}
+@keyframes aur{0%{transform:translateX(-4%) skewX(-10deg);opacity:.35}100%{transform:translateX(4%) skewX(10deg);opacity:.7}}
+.bauble::after,.social::after,.panel::after{content:"";position:absolute;left:-4px;right:-4px;top:-14px;height:14px;pointer-events:none;z-index:3;
+  background:linear-gradient(90deg,var(--snow) 70%,transparent 0) 0 0/44px 8px repeat-x,linear-gradient(90deg,transparent 15%,var(--snow2) 15% 60%,transparent 0) 0 8px/44px 6px repeat-x}
+.social::before{z-index:1}
+.dgift{position:absolute;width:14px;height:14px;z-index:1;pointer-events:none;border:2px solid #000;
+  background:linear-gradient(90deg,transparent 40%,#ffd34d 40% 60%,transparent 60%),linear-gradient(0deg,transparent 40%,#ffd34d 40% 60%,transparent 60%),var(--g,#d93246)}
+.scene #cCreeper{cursor:pointer}
+.scene canvas.hiss{animation:hiss .65s steps(2) 1}
+@keyframes hiss{0%,100%{transform:translateX(0);filter:brightness(1)}25%{transform:translateX(-3px) scale(1.08);filter:brightness(2.2)}50%{transform:translateX(3px) scale(1.16);filter:brightness(1)}75%{transform:translateX(-3px) scale(1.24);filter:brightness(2.6)}}
+.bubble{position:fixed;z-index:150;font-family:var(--px);font-size:.7rem;line-height:1.5;color:#fff;background:var(--red);border:4px solid #000;padding:10px 12px;pointer-events:none;text-shadow:2px 2px 0 rgba(0,0,0,.45);box-shadow:inset -4px -4px 0 rgba(0,0,0,.3),inset 4px 4px 0 rgba(255,255,255,.3);white-space:nowrap}
+.conf{position:fixed;z-index:150;pointer-events:none}
+#sndBtn{position:fixed;left:18px;bottom:18px;z-index:90;width:50px;height:50px;font-size:1.2rem;color:#fff;background:#6f6a78;border:4px solid #000;cursor:pointer;box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.35)}
+#sndBtn[aria-pressed="true"]{background:#1f9d58}
+.xcount{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:640px;margin:34px auto 0}
+.xc{background:var(--panel);border:4px solid #000;box-shadow:inset 0 0 0 3px var(--line),5px 5px 0 rgba(0,0,0,.5);padding:14px 8px;text-align:center}
+.xc span{display:block;font-family:var(--px);font-size:.5rem;color:var(--pink2);line-height:1.6}
+.xc b{display:block;font-family:var(--px);font-weight:400;font-size:clamp(.8rem,2.6vw,1.2rem);color:var(--gold);margin-top:8px;text-shadow:3px 3px 0 #000}
+.game{max-width:820px;margin:0 auto;padding:22px}
+.hud{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--px);font-size:.6rem;color:var(--muted);margin-bottom:14px}
+.hud b{font-weight:400;color:var(--gold);margin-left:6px}
+.hud #gLives{color:var(--red);letter-spacing:.1em}
+.gwrap{position:relative;border:4px solid #000;background:#000}
+#gCanvas{display:block;width:100%;height:auto;aspect-ratio:320/200;image-rendering:pixelated;touch-action:none;cursor:crosshair}
+.gover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;background:rgba(10,6,16,.82);font-family:var(--px);font-size:.75rem;line-height:1.8;padding:16px}
+.ghelp{text-align:center;color:var(--muted);font-size:.82rem;margin-top:14px}
+@media(max-width:560px){.xcount{gap:8px}.xc span{font-size:.42rem}#sndBtn{width:44px;height:44px}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="scrollBar"></div>
+<div class="lights" id="lights" aria-hidden="true"></div>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#inicio" aria-label="Kaizora Origins">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd0f6"/><stop offset="1" stop-color="#b77cf0"/></linearGradient></defs><polygon points="24,2.5 43.5,13.5 43.5,34.5 24,45.5 4.5,34.5 4.5,13.5" fill="#1d1026" stroke="#ff6de1" stroke-width="3" stroke-linejoin="round"/><path d="M18 14v20M18 24.5l9.5-10.5M19.5 24l9.5 10.5" fill="none" stroke="url(#kg)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 12l9-9 9 9z" fill="#e8394a" stroke="#000" stroke-width="1.5" transform="translate(0,-2) scale(1)" opacity="0"/></svg>
+      KAIZORA <span>ORIGINS</span>
+    </a>
+    <button class="burger" id="menuToggle" type="button" aria-expanded="false" aria-label="Abrir menú" aria-controls="navLinks">☰</button>
+    <nav class="links" id="navLinks">
+      <a href="#inicio">Inicio</a>
+      <a href="#servidor">Servidor</a>
+      <a href="#rangos">Rangos</a>
+      <a href="#tienda">Tienda</a>
+      <a href="#evento">Evento</a>
+      <a href="#adviento">Adviento</a>
+      <a href="#video">Video</a>
+      <a href="#redes">Redes</a>
+      <div class="drop" id="navDrop">
+        <button class="drop-btn" id="dropBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dropMenu">MODALIDADES ▾</button>
+        <div class="drop-menu" id="dropMenu" role="menu"><a href="survivalop.html" role="menuitem"><i style="--c:#ff6de1"></i>SurvivalOP</a><a href="gens.html" role="menuitem"><i style="--c:#42dc82"></i>Farming / Gens</a><a href="oneblock.html" role="menuitem"><i style="--c:#ffd34d"></i>OneBlock</a><a href="practice.html" role="menuitem"><i style="--c:#2bd7f5"></i>Practice</a><a href="duels.html" role="menuitem"><i style="--c:#4d8dff"></i>Duels</a><a href="bedwars.html" role="menuitem"><i style="--c:#ff5363"></i>BedWars</a><a href="skywars.html" role="menuitem"><i style="--c:#45D6C5"></i>SkyWars</a><a href="parkour.html" role="menuitem"><i style="--c:#2bd7f5"></i>Parkour</a><a href="robamob.html" role="menuitem"><i style="--c:#d75aff"></i>Steal A Mob</a><a href="habilidades.html" role="menuitem"><i style="--c:#FF7800"></i>Habilidades</a><a href="boxpvp.html" role="menuitem"><i style="--c:#ff3d81"></i>BoxPvP</a><a href="creativo.html" role="menuitem"><i style="--c:#a3e635"></i>Creativo</a><a href="among.html" role="menuitem"><i style="--c:#e53935"></i>Among Us</a></div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <canvas class="moon" id="cMoon" aria-hidden="true"></canvas>
+  <canvas class="sleigh" id="cSleigh" aria-hidden="true"></canvas>
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <span class="season">★ NAVIDAD 2026 · EDICIÓN ESPECIAL</span>
+      <div class="status"><i></i> TU PRÓXIMA AVENTURA COMIENZA AQUÍ</div>
+      <h1>TU HISTORIA.<span>TUS REGLAS.</span></h1>
+      <p class="lead">Un mundo donde cada jugador escribe su propia historia. Construye tu legado, progresa, compite y demuestra de qué estás hecho. Bienvenido a Kaizora Origins.</p>
+      <div class="hero-btns">
+        <a href="#servidor" class="btn btn-red">JUGAR AHORA →</a>
+        <a href="https://discord.gg/sHvWgW7AE4" target="_blank" rel="noopener noreferrer" class="btn btn-pink">UNIRME A DISCORD ↗</a>
+      </div>
+      <div class="chips">
+        <div class="chip"><strong>JAVA + BEDROCK</strong><span>Juega desde tu plataforma</span></div>
+                <div class="chip"><strong>KAIZORA ORIGINS</strong><span>Construye tu propio legado</span></div>
+      </div>
+    </div>
+    <div class="scene" id="scene" aria-hidden="true">
+      <canvas id="cSnowman"></canvas><canvas id="cTree"></canvas><canvas id="cCreeper"></canvas><canvas id="cGifts"></canvas>
+    </div>
+  </div>
+  <div class="terrain" aria-hidden="true"></div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span style="--c:#ffffff">ORIGIN</span><span style="--c:#45D6C5">ASCENDENTE</span><span style="--c:#4d8dff">ELITE</span><span style="--c:#2bd7f5">CELESTIAL</span><span style="--c:#9B5DE5">ASTRAL</span><span style="--c:#ffd34d">MAJESTAD</span><span style="--c:#42dc82">GUARDIAN</span><span style="--c:#d75aff">SEMIDIOS</span><span style="--c:#ff5363">DIOS</span><span style="--c:#FF7800">ETERNO</span><span style="--c:#9a5fe0">PRIMORDIAL</span><span style="--c:#ff6de1">KAIZORA</span><span style="--c:#ffffff">ORIGIN</span><span style="--c:#45D6C5">ASCENDENTE</span><span style="--c:#4d8dff">ELITE</span><span style="--c:#2bd7f5">CELESTIAL</span><span style="--c:#9B5DE5">ASTRAL</span><span style="--c:#ffd34d">MAJESTAD</span><span style="--c:#42dc82">GUARDIAN</span><span style="--c:#d75aff">SEMIDIOS</span><span style="--c:#ff5363">DIOS</span><span style="--c:#FF7800">ETERNO</span><span style="--c:#9a5fe0">PRIMORDIAL</span><span style="--c:#ff6de1">KAIZORA</span></div></div>
+
+<section class="section" id="servidor">
+  <div class="container">
+    <div class="heading reveal">
+      <span class="eyebrow">Entra al mundo</span>
+      <h2>Tu aventura <span>empieza aquí.</span></h2>
+      <p>Conéctate al servidor y comparte la aventura con jugadores de Java y Bedrock.</p>
+    </div>
+    <div class="srv panel reveal">
+      <div>
+        <span class="eyebrow" style="margin-bottom:0">Kaizora Origins</span>
+        <h3>Entra. Progresa.<br><span>Deja tu marca.</span></h3>
+        <p>Consigue recursos, mejora tu equipo, crea tu economía y conviértete en una referencia dentro del servidor. Tu progreso depende de ti.</p>
+        <div class="pills"><span>JAVA</span><span>BEDROCK</span><span>COMUNIDAD</span></div>
+      </div>
+      <div class="sign">
+        <div class="row">
+          <div class="lbl">MINECRAFT JAVA · IP</div>
+          <div class="val" id="javaAddress">kaizora.server-mc.net</div>
+          <button class="copy" data-copy="java" type="button">COPIAR IP DE JAVA</button>
+        </div>
+        <div class="row">
+          <div class="lbl">MINECRAFT BEDROCK · IP + PUERTO</div>
+          <div class="val" id="bedrockAddress">kaizoraorg.server-mc.net:50457</div>
+          <button class="copy" data-copy="bedrock" type="button">COPIAR IP + PUERTO DE BEDROCK</button>
+        </div>
+        <p class="note">En Bedrock, introduce la dirección y el puerto tal como aparecen arriba. En Java, utiliza la dirección indicada.</p>
+      </div>
+    </div>
+    <div class="modes-title"><span>MODALIDADES</span></div>
+    <div class="bauble-grid">
+<a class="bauble reveal" href="survivalop.html" style="--c:#ff6de1">
+  <div class="bauble-ball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4l6 6-9.5 9.5H4.5v-6z" fill="currentColor" fill-opacity=".18"/><path d="M12.5 5.5l6 6"/></svg></div>
+  <h3>SurvivalOP</h3><p>El mundo principal: economía, rangos, crates, minas y progresión.</p><span class="more">Ver SurvivalOP ↗</span>
+</a>
+<a class="bauble reveal" href="gens.html" style="--c:#42dc82">
+  <div class="bauble-ball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="currentColor" fill-opacity=".15"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div>
+  <h3>Farming / Gens</h3><p>Genera recursos, mejora tus generadores y farmea para crecer más rápido.</p><span class="more">Ver Farming / Gens ↗</span>
+</a>
+<a class="bauble reveal" href="oneblock.html" style="--c:#ffd34d">
+  <div class="bauble-ball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="currentColor" fill-opacity=".18"/><path d="M12 3v18M4 7.5l16 9M20 7.5l-16 9" stroke-opacity=".5"/></svg></div>
+  <h3>OneBlock</h3><p>Empiezas con un solo bloque: rómpelo y aparece otro. Tu isla es solo tuya.</p><span class="more">Ver OneBlock ↗</span>
+</a>
+<a class="bauble reveal" href="practice.html" style="--c:#2bd7f5">
+  <div class="bauble-ball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></div>
+  <h3>Practice</h3><p>Entrena y mejora tu combate con calma, sin presión.</p><span class="more">Ver Practice ↗</span>
+</a>
+<a class="bauble reveal" href="duels.html" style="--c:#4d8dff">
+  <div class="bauble-ball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L18 6M18 6h-4M18 6v4M19 19L6 6M6 6h4M6 6v4"/></svg></div>
+  <h3>Duels</h3><p>Desafía a otro jugador a un duelo.</p><span class="more">Ver Duels ↗</span>
+</a>
+<a class="bauble reveal" href="bedwars.html" style="--c:#ff5363">
+  <div class="bauble-ball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 00-3-3h-7v5" fill="currentColor" fill-opacity=".15"/><circle cx="7" cy="11" r="1.6"/></svg></div>
+  <h3>BedWars</h3><p>Defiende tu cama y destruye las de los demás.</p><span class="more">Ver BedWars ↗</span>
+</a>
+<a class="bauble reveal" href="skywars.html" style="--c:#45D6C5">
+  <div class="bauble-ball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h8l-2 4M13 15h8" /><path d="M7 15V9l5-5 5 5v6" fill="currentColor" fill-opacity=".15"/></svg></div>
+  <h3>SkyWars</h3><p>Islas en el cielo: cofres, combate y un solo ganador.</p><span class="more">Ver SkyWars ↗</span>
+</a>
+<a class="bauble reveal" href="parkour.html" style="--c:#2bd7f5">
+  <div class="bauble-ball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h5v-4h5v-4h5V8h3" /><path d="M16 4l2 3 3-1" stroke-opacity=".6"/></svg></div>
+  <h3>Parkour</h3><p>Recorridos de saltos: mejora tu tiempo.</p><span class="more">Ver Parkour ↗</span>
+</a>
+<a class="bauble reveal" href="robamob.html" style="--c:#d75aff">
+  <div class="bauble-ball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12c0-4 3.5-7 8-7s8 3 8 7v7H4z" fill="currentColor" fill-opacity=".15"/><circle cx="9" cy="11" r="1.3"/><circle cx="15" cy="11" r="1.3"/><path d="M9 15.5h6"/></svg></div>
+  <h3>Steal A Mob</h3><p>Roba mobs a otros jugadores y protege los tuyos.</p><span class="more">Ver Steal A Mob ↗</span>
+</a>
+<a class="bauble reveal" href="habilidades.html" style="--c:#FF7800">
+  <div class="bauble-ball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13h6l-1 8 8-10h-6z" fill="currentColor" fill-opacity=".18"/></svg></div>
+  <h3>Habilidades</h3><p>Retos en solitario para mejorar en Minecraft: puentes, torres, caídas y más.</p><span class="more">Ver Habilidades ↗</span>
+</a>
+<a class="bauble reveal" href="boxpvp.html" style="--c:#ff3d81">
+  <div class="bauble-ball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V8a7 7 0 0114 0v13" fill="currentColor" fill-opacity=".12"/><path d="M9 9v12M12 9v12M15 9v12"/></svg></div>
+  <h3>BoxPvP</h3><p>Prisión de minas: mina, sube de tier, abre crates y pelea por el control.</p><span class="more">Ver BoxPvP ↗</span>
+</a>
+<a class="bauble reveal" href="creativo.html" style="--c:#a3e635">
+  <div class="bauble-ball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-5 1-9 5-10 9l3 3c4-1 8-5 9-10z" fill="currentColor" fill-opacity=".18"/><path d="M9 14c-3 0-4 2-4 4 0 1-1 2-2 2 4 1 8 0 8-4"/></svg></div>
+  <h3>Creativo</h3><p>Tu propia parcela de 50×50 para construir sin límites en modo creativo.</p><span class="more">Ver Creativo ↗</span>
+</a>
+<a class="bauble reveal" href="among.html" style="--c:#e53935">
+  <div class="bauble-ball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c3 2.5 4.5 6 4.5 10v4h-9v-4c0-4 1.5-7.500 4.500-10z" fill="currentColor" fill-opacity=".15"/><circle cx="12" cy="10" r="1.800"/><path d="M7.500 14l-3 3.500v2.500l3-1.500M16.500 14l3 3.500v2.500l-3-1.500M10 20l2 2 2-2"/></svg></div>
+  <h3>Among Us</h3><p>Nave de 2 pisos para 4 a 16 jugadores: tareas, impostores, reuniones y votación.</p><span class="more">Ver Among Us ↗</span>
+</a></div>
+  </div>
+</section>
+
+<div class="terrain alt" aria-hidden="true"></div>
+<section class="section alt-bg" id="rangos">
+  <div class="container">
+    <div class="heading reveal">
+      <span class="eyebrow">Sube de nivel</span>
+      <h2>Encuentra tu <span>rango.</span></h2>
+      <p>Doce rangos, ordenados por nivel. Encuentra el que encaja contigo y continúa tu historia.</p>
+    </div>
+    <ol class="stairs reveal" aria-label="Progresión de rangos"><li style="--c:#e8ecf7;--h:22%"><b></b><span>Origin</span></li><li style="--c:#45D6C5;--h:29%"><b></b><span>Ascendente</span></li><li style="--c:#4d8dff;--h:36%"><b></b><span>Elite</span></li><li style="--c:#2bd7f5;--h:43%"><b></b><span>Celestial</span></li><li style="--c:#9B5DE5;--h:50%"><b></b><span>Astral</span></li><li style="--c:#ffd34d;--h:57%"><b></b><span>Majestad</span></li><li style="--c:#42dc82;--h:64%"><b></b><span>Guardian</span></li><li style="--c:#d75aff;--h:71%"><b></b><span>SemiDios</span></li><li style="--c:#ff5363;--h:78%"><b></b><span>Dios</span></li><li style="--c:#FF7800;--h:85%"><b></b><span>Eterno</span></li><li style="--c:#9a5fe0;--h:92%"><b></b><span>Primordial</span></li><li style="--c:#ff6de1;--h:99%"><b></b><span>Kaizora</span></li></ol>
+    <div class="gift-grid">
+<article class="gift reveal" style="--c:#aab4cc">
+  <div class="bow" aria-hidden="true"><i></i><i></i><b></b></div>
+  <div class="gift-top"><span class="rank-index">RANGO 01</span></div>
+  <div class="gift-emblem"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6" fill="currentColor" fill-opacity=".35"/></svg></div>
+  <h3>Origin</h3>
+  <p class="gift-desc">El comienzo de tu historia dentro de Kaizora.</p>
+  <ul class="gift-perks"><li><span>Netherite</span><b>VI</b></li><li><span>Protección</span><b>20×20</b></li><li><span>Dinero</span><b>+4M</b></li><li><span>Comandos</span><b>/me · /recipe · /depth</b></li></ul>
+  <div class="gift-price"><span class="old">$7.99<em>-25%</em></span><strong>$5.99</strong><small>Pago único</small></div>
+  <div class="gift-actions"><a class="b-buy" href="https://discord.gg/sHvWgW7AE4" target="_blank" rel="noopener noreferrer">COMPRAR ↗</a><a class="b-info" href="rango-origin.html">VER INFO</a></div>
+  <a class="gift-temp" href="temporal-origin.html">⏱ Probar 7, 14, 21 o 30 días · desde $3.49</a>
+</article>
+<article class="gift reveal" style="--c:#45D6C5">
+  <div class="bow" aria-hidden="true"><i></i><i></i><b></b></div>
+  <div class="gift-top"><span class="rank-index">RANGO 02</span><span class="rank-tag">NUEVO</span></div>
+  <div class="gift-emblem"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18l7-7 7 7"/><path d="M5 12l7-7 7 7" stroke-opacity=".6"/></svg></div>
+  <h3>Ascendente</h3>
+  <p class="gift-desc">Eleva tu aventura, destaca entre los demás y demuestra hasta dónde puedes llegar en Kaizora Origins.</p>
+  <ul class="gift-perks"><li><span>Netherite</span><b>VI-VII</b></li><li><span>Protección</span><b>20×20</b></li><li><span>Dinero</span><b>+7M</b></li><li><span>Comandos</span><b>/hat · /ptime</b></li></ul>
+  <div class="gift-price"><span class="old">$9.99<em>-20%</em></span><strong>$7.99</strong><small>Pago único</small></div>
+  <div class="gift-actions"><a class="b-buy" href="https://discord.gg/sHvWgW7AE4" target="_blank" rel="noopener noreferrer">COMPRAR ↗</a><a class="b-info" href="rango-ascendente.html">VER INFO</a></div>
+  <a class="gift-temp" href="temporal-ascendente.html">⏱ Probar 7, 14, 21 o 30 días · desde $4.49</a>
+</article>
+<article class="gift reveal" style="--c:#4d8dff">
+  <div class="bow" aria-hidden="true"><i></i><i></i><b></b></div>
+  <div class="gift-top"><span class="rank-index">RANGO 03</span></div>
+  <div class="gift-emblem"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 6-8 12L4 9z" fill="currentColor" fill-opacity=".18"/><path d="M4 9h16M9 9l3 12 3-12M9 9l3-6 3 6"/></svg></div>
+  <h3>Elite</h3>
+  <p class="gift-desc">Da el siguiente paso y destaca en tu aventura.</p>
+  <ul class="gift-perks"><li><span>Netherite</span><b>VII</b></li><li><span>Protección</span><b>30×30</b></li><li><span>Dinero</span><b>+10M</b></li><li><span>Comandos</span><b>/extinguish · /itemname</b></li></ul>
+  <div class="gift-price"><span class="old">$14.99<em>-13%</em></span><strong>$12.99</strong><small>Pago único</small></div>
+  <div class="gift-actions"><a class="b-buy" href="https://discord.gg/sHvWgW7AE4" target="_blank" rel="noopener noreferrer">COMPRAR ↗</a><a class="b-info" href="rango-elite.html">VER INFO</a></div>
+  <a class="gift-temp" href="temporal-elite.html">⏱ Probar 7, 14, 21 o 30 días · desde $7.49</a>
+</article>
+<article class="gift reveal" style="--c:#2bd7f5">
+  <div class="bow" aria-hidden="true"><i></i><i></i><b></b></div>
+  <div class="gift-top"><span class="rank-index">RANGO 04</span><span class="rank-tag">PREMIO DEL EVENTO</span></div>
+  <div class="gift-emblem"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14.5A8 8 0 019.5 5a8 8 0 109.5 9.5z" fill="currentColor" fill-opacity=".18"/><path d="M17 4v4M15 6h4" /></svg></div>
+  <h3>Celestial</h3>
+  <p class="gift-desc">Continúa creciendo y lleva tu progreso más lejos.</p>
+  <ul class="gift-perks"><li><span>Netherite</span><b>VII-VIII</b></li><li><span>Protección</span><b>30×30</b></li><li><span>Dinero</span><b>+13M</b></li><li><span>Comandos</span><b>/craft</b></li></ul>
+  <div class="gift-price"><span class="old">$19.99<em>-15%</em></span><strong>$16.99</strong><small>Pago único</small></div>
+  <div class="gift-actions"><a class="b-buy" href="https://discord.gg/sHvWgW7AE4" target="_blank" rel="noopener noreferrer">COMPRAR ↗</a><a class="b-info" href="rango-celestial.html">VER INFO</a></div>
+  <a class="gift-temp" href="temporal-celestial.html">⏱ Probar 7, 14, 21 o 30 días · desde $11.49</a>
+</article>
+<article class="gift reveal" style="--c:#9B5DE5">
+  <div class="bow" aria-hidden="true"><i></i><i></i><b></b></div>
+  <div class="gift-top"><span class="rank-index">RANGO 05</span><span class="rank-tag">NUEVO</span></div>
+  <div class="gift-emblem"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z" fill="currentColor" fill-opacity=".2"/><circle cx="19" cy="18" r="1.2"/><circle cx="5" cy="5" r="1"/></svg></div>
+  <h3>Astral</h3>
+  <p class="gift-desc">Desata tu potencial, alcanza un nuevo nivel y deja tu huella entre las estrellas de Kaizora.</p>
+  <ul class="gift-perks"><li><span>Netherite</span><b>VIII</b></li><li><span>Protección</span><b>30×30</b></li><li><span>Dinero</span><b>+16M</b></li><li><span>Comandos</span><b>/anvil · /pweather</b></li></ul>
+  <div class="gift-price"><span class="old">$24.99<em>-8%</em></span><strong>$22.99</strong><small>Pago único</small></div>
+  <div class="gift-actions"><a class="b-buy" href="https://discord.gg/sHvWgW7AE4" target="_blank" rel="noopener noreferrer">COMPRAR ↗</a><a class="b-info" href="rango-astral.html">VER INFO</a></div>
+  <a class="gift-temp" href="temporal-astral.html">⏱ Probar 7, 14, 21 o 30 días · desde $14.99</a>
+</article>
+<article class="gift reveal" style="--c:#ffd34d">
+  <div class="bow" aria-hidden="true"><i></i><i></i><b></b></div>
+  <div class="gift-top"><span class="rank-index">RANGO 06</span><span class="rank-tag">★ RECOMENDADO</span></div>
+  <div class="gift-emblem"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16M4 18L3 7l5 4 4-6 4 6 5-4-1 11z" fill="currentColor" fill-opacity=".2"/></svg></div>
+  <h3>Majestad</h3>
+  <p class="gift-desc">Una elección destacada para dar un gran salto.</p>
+  <ul class="gift-perks"><li><span>Netherite</span><b>VIII-IX</b></li><li><span>Protección</span><b>30×30</b></li><li><span>Dinero</span><b>+20M</b></li><li><span>Comandos</span><b>/ec</b></li></ul>
+  <div class="gift-price"><span class="old">$29.99<em>-13%</em></span><strong>$25.99</strong><small>Pago único</small></div>
+  <div class="gift-actions"><a class="b-buy" href="https://discord.gg/sHvWgW7AE4" target="_blank" rel="noopener noreferrer">COMPRAR ↗</a><a class="b-info" href="rango-majestad.html">VER INFO</a></div>
+  <a class="gift-temp" href="temporal-majestad.html">⏱ Probar 7, 14, 21 o 30 días · desde $16.99</a>
+</article>
+<article class="gift reveal" style="--c:#42dc82">
+  <div class="bow" aria-hidden="true"><i></i><i></i><b></b></div>
+  <div class="gift-top"><span class="rank-index">RANGO 07</span></div>
+  <div class="gift-emblem"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" fill="currentColor" fill-opacity=".18"/><path d="M12 8v8M8.5 11.5L12 8l3.5 3.5" stroke-opacity=".7"/></svg></div>
+  <h3>Guardian</h3>
+  <p class="gift-desc">Refuerza tu presencia y sigue construyendo tu legado.</p>
+  <ul class="gift-perks"><li><span>Netherite</span><b>IX</b></li><li><span>Protección</span><b>40×40</b></li><li><span>Dinero</span><b>+24M</b></li><li><span>Comandos</span><b>/condense · /skull</b></li></ul>
+  <div class="gift-price"><span class="old">$34.99<em>-6%</em></span><strong>$32.99</strong><small>Pago único</small></div>
+  <div class="gift-actions"><a class="b-buy" href="https://discord.gg/sHvWgW7AE4" target="_blank" rel="noopener noreferrer">COMPRAR ↗</a><a class="b-info" href="rango-guardian.html">VER INFO</a></div>
+  <a class="gift-temp" href="temporal-guardian.html">⏱ Probar 7, 14, 21 o 30 días · desde $21.49</a>
+</article>
+<article class="gift reveal" style="--c:#d75aff">
+  <div class="bow" aria-hidden="true"><i></i><i></i><b></b></div>
+  <div class="gift-top"><span class="rank-index">RANGO 08</span></div>
+  <div class="gift-emblem"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity=".25"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg></div>
+  <h3>SemiDios</h3>
+  <p class="gift-desc">Acércate a los niveles más altos de Kaizora.</p>
+  <ul class="gift-perks"><li><span>Netherite</span><b>IX-X</b></li><li><span>Protección</span><b>40×40</b></li><li><span>Dinero</span><b>+28M</b></li><li><span>Comandos</span><b>/near · /tpahere</b></li></ul>
+  <div class="gift-price"><span class="old">$44.99<em>-16%</em></span><strong>$37.99</strong><small>Pago único</small></div>
+  <div class="gift-actions"><a class="b-buy" href="https://discord.gg/sHvWgW7AE4" target="_blank" rel="noopener noreferrer">COMPRAR ↗</a><a class="b-info" href="rango-semidios.html">VER INFO</a></div>
+  <a class="gift-temp" href="temporal-semidios.html">⏱ Probar 7, 14, 21 o 30 días · desde $24.99</a>
+</article>
+<article class="gift reveal" style="--c:#ff5363">
+  <div class="bow" aria-hidden="true"><i></i><i></i><b></b></div>
+  <div class="gift-top"><span class="rank-index">RANGO 09</span></div>
+  <div class="gift-emblem"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 15H3z" fill="currentColor" fill-opacity=".15"/><path d="M6.5 12.5C9 9.5 15 9.5 17.5 12.5 15 15.5 9 15.5 6.5 12.5z"/><circle cx="12" cy="12.5" r="1.4" fill="currentColor"/></svg></div>
+  <h3>Dios</h3>
+  <p class="gift-desc">Un rango de alto nivel para jugadores ambiciosos.</p>
+  <ul class="gift-perks"><li><span>Netherite</span><b>X</b></li><li><span>Protección</span><b>50×50</b></li><li><span>Dinero</span><b>+32M</b></li><li><span>Comandos</span><b>/fly</b></li></ul>
+  <div class="gift-price"><span class="old">$49.99<em>-14%</em></span><strong>$42.99</strong><small>Pago único</small></div>
+  <div class="gift-actions"><a class="b-buy" href="https://discord.gg/sHvWgW7AE4" target="_blank" rel="noopener noreferrer">COMPRAR ↗</a><a class="b-info" href="rango-dios.html">VER INFO</a></div>
+  <a class="gift-temp" href="temporal-dios.html">⏱ Probar 7, 14, 21 o 30 días · desde $27.99</a>
+</article>
+<article class="gift reveal" style="--c:#FF7800">
+  <div class="bow" aria-hidden="true"><i></i><i></i><b></b></div>
+  <div class="gift-top"><span class="rank-index">RANGO 10</span><span class="rank-tag">NUEVO</span></div>
+  <div class="gift-emblem"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c-2-3-3.5-4-5.5-4a4 4 0 000 8c2 0 3.5-1 5.5-4zm0 0c2 3 3.5 4 5.5 4a4 4 0 000-8c-2 0-3.5 1-5.5 4z" fill="currentColor" fill-opacity=".12"/></svg></div>
+  <h3>Eterno</h3>
+  <p class="gift-desc">Un rango para quienes superan todos los límites y construyen un legado que perdura.</p>
+  <ul class="gift-perks"><li><span>Netherite</span><b>X-XI</b></li><li><span>Protección</span><b>50×50</b></li><li><span>Dinero</span><b>+35M</b></li><li><span>Comandos</span><b>/nick · /itemlore</b></li></ul>
+  <div class="gift-price"><span class="old">$54.99<em>-11%</em></span><strong>$48.99</strong><small>Pago único</small></div>
+  <div class="gift-actions"><a class="b-buy" href="https://discord.gg/sHvWgW7AE4" target="_blank" rel="noopener noreferrer">COMPRAR ↗</a><a class="b-info" href="rango-eterno.html">VER INFO</a></div>
+  <a class="gift-temp" href="temporal-eterno.html">⏱ Probar 7, 14, 21 o 30 días · desde $31.99</a>
+</article>
+<article class="gift reveal" style="--c:#9a5fe0">
+  <div class="bow" aria-hidden="true"><i></i><i></i><b></b></div>
+  <div class="gift-top"><span class="rank-index">RANGO 11</span><span class="rank-tag">NUEVO</span></div>
+  <div class="gift-emblem"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c1 4 5.5 6 5.5 11a5.5 5.5 0 01-11 0c0-2 1-3.5 2-4.5.2 1.5 1 2.5 2 2.5 0-3-.5-5.5 1.5-9z" fill="currentColor" fill-opacity=".2"/></svg></div>
+  <h3>Primordial</h3>
+  <p class="gift-desc">Representa el poder del origen y alcanza uno de los niveles más exclusivos de Kaizora Origins.</p>
+  <ul class="gift-perks"><li><span>Netherite</span><b>XI</b></li><li><span>Protección</span><b>60×60</b></li><li><span>Dinero</span><b>+38M</b></li><li><span>Comandos</span><b>/grindstone · /smithingtable</b></li></ul>
+  <div class="gift-price"><span class="old">$64.99<em>-15%</em></span><strong>$54.99</strong><small>Pago único</small></div>
+  <div class="gift-actions"><a class="b-buy" href="https://discord.gg/sHvWgW7AE4" target="_blank" rel="noopener noreferrer">COMPRAR ↗</a><a class="b-info" href="rango-primordial.html">VER INFO</a></div>
+  <a class="gift-temp" href="temporal-primordial.html">⏱ Probar 7, 14, 21 o 30 días · desde $35.99</a>
+</article>
+<article class="gift reveal" style="--c:#ff6de1">
+  <div class="bow" aria-hidden="true"><i></i><i></i><b></b></div>
+  <div class="gift-top"><span class="rank-index">RANGO 12</span><span class="rank-tag">RANGO SUPREMO</span></div>
+  <div class="gift-emblem"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8.5 5v9l-8.5 5-8.5-5v-9z" fill="currentColor" fill-opacity=".12"/><path d="M3.5 7.5L12 12.5l8.5-5M12 12.5v9" stroke-opacity=".5"/><path d="M10 8.5v7M10 12l3.5-3.5M10.8 11.5l3.7 4" /></svg></div>
+  <h3>Kaizora</h3>
+  <p class="gift-desc">El rango definitivo de la colección. Alcanza la cima.</p>
+  <ul class="gift-perks"><li><span>Netherite</span><b>XI-XII</b></li><li><span>Protección</span><b>70×70</b></li><li><span>Dinero</span><b>+45M</b></li><li><span>Comandos</span><b>/repair</b></li></ul>
+  <div class="gift-price"><span class="old">$79.99<em>-19%</em></span><strong>$64.99</strong><small>Pago único</small></div>
+  <div class="gift-actions"><a class="b-buy" href="https://discord.gg/sHvWgW7AE4" target="_blank" rel="noopener noreferrer">COMPRAR ↗</a><a class="b-info" href="rango-kaizora.html">VER INFO</a></div>
+  <a class="gift-temp" href="temporal-kaizora.html">⏱ Probar 7, 14, 21 o 30 días · desde $42.49</a>
+</article></div>
+
+    <div class="how panel reveal">
+      <h3>Cómo conseguir tu rango</h3>
+      <div class="how-grid">
+        <div class="how-step"><div class="num">1</div><h4>Entra al Discord</h4><p>Únete al Discord oficial y dinos qué rango quieres.</p></div>
+        <div class="how-step"><div class="num">2</div><h4>Paga por PayPal</h4><p>El pago se realiza por PayPal. Es un pago único, sin suscripciones.</p></div>
+        <div class="how-step"><div class="num">3</div><h4>Recibe tu rango</h4><p>Reclama tu kit con <strong>/kit</strong> dentro del servidor y empieza a disfrutarlo.</p></div>
+      </div>
+      <div class="how-cta"><a href="https://discord.gg/sHvWgW7AE4" target="_blank" rel="noopener noreferrer" class="btn btn-gold">COMPRAR POR DISCORD ↗</a></div>
+    </div>
+
+    <a class="streamer reveal" href="rango-streamer.html">
+      <span class="sb-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2.5" fill="currentColor" fill-opacity=".15"/><path d="M10 9.5l4.5 2.5-4.5 2.5z" fill="currentColor"/><path d="M8 21h8M12 17v4"/></svg></span>
+      <span class="sb-text"><small>RANGO ESPECIAL</small><strong>¿Creas contenido? Consigue el rango Streamer</strong><em>Mismos beneficios que ELITE para los creadores de la comunidad.</em></span>
+      <span class="sb-go">VER RANGO →</span>
+    </a>
+    <p class="rank-note reveal">Pulsa «VER INFO» en cada rango para ver el kit completo, los encantamientos y los comandos. ¿No quieres pagar el permanente? Cada rango tiene también opción temporal de 7, 14, 21 o 30 días.</p>
+  </div>
+</section>
+
+<div class="terrain" aria-hidden="true"></div>
+<section class="section" id="tienda">
+  <div class="container">
+    <div class="heading reveal">
+      <span class="eyebrow">Personaliza tu experiencia</span>
+      <h2>Tu aventura, <span>tu manera.</span></h2>
+      <p>Descubre artículos que te permitan darle tu propio estilo a la aventura.</p>
+    </div>
+    <div class="shop">
+      <article class="present p1 reveal">
+        <div class="ico">✦</div>
+        <h3>Items personalizados</h3>
+        <p>Explora objetos personalizados, consulta los artículos disponibles y encuentra algo que encaje contigo.</p>
+        <a href="items-personalizados.html" class="btn btn-gold">EXPLORAR ITEMS →</a>
+      </article>
+      <article class="present p2 reveal">
+        <div class="ico">◆</div>
+        <h3>Items exclusivos</h3>
+        <p>Descubre artículos especiales de Kaizora Origins y encuentra nuevas opciones para tu aventura.</p>
+        <a href="objetos-exclusivos.html" class="btn btn-gold">VER ITEMS EXCLUSIVOS →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="terrain alt" aria-hidden="true"></div>
+<section id="evento">
+  <div class="container">
+    <div class="event reveal">
+      <span class="eyebrow">Evento especial de la comunidad</span>
+      <h2>Una sorpresa te espera<br>en <span>Kaizora Origins.</span></h2>
+      <p class="desc">El 11 de diciembre tendremos un evento especial en stream. Habrá una ruleta para sortear un rango Celestial entre los participantes y podría sumarse un mini-evento extra. ¡Prepárate para participar!</p>
+      <div class="edate">VIERNES 11 DE DICIEMBRE DE 2026</div>
+      <div class="countdown" id="countdown" aria-label="Cuenta atrás del evento">
+        <div class="cd"><strong id="days">00</strong><span>DÍAS</span></div>
+        <div class="cd"><strong id="hours">00</strong><span>HORAS</span></div>
+        <div class="cd"><strong id="minutes">00</strong><span>MIN</span></div>
+        <div class="cd"><strong id="seconds">00</strong><span>SEG</span></div>
+      </div>
+      <div class="prize"><span>Premio principal:</span><strong>RANGO CELESTIAL</strong></div>
+      <div class="hero-btns" style="justify-content:center;margin:0">
+        <a href="https://kick.com/yosoyanthonyyy" target="_blank" rel="noopener noreferrer" class="btn btn-green">VER STREAM EN KICK ↗</a>
+        <a href="https://discord.gg/sHvWgW7AE4" target="_blank" rel="noopener noreferrer" class="btn btn-pink">UNIRME A DISCORD ↗</a>
+      </div>
+      <p class="foot">Los detalles y las instrucciones de participación se anunciarán en el stream y en Discord.</p>
+    </div>
+  </div>
+</section>
+
+<div class="terrain" aria-hidden="true"></div>
+<section class="section alt-bg" id="adviento">
+  <div class="container">
+    <div class="heading reveal">
+      <span class="eyebrow">Navidad 2026</span>
+      <h2>24 días de <span>magia.</span></h2>
+      <p>Cada día de diciembre se abre una casilla nueva con un mensaje navideño. Vuelve a diario y completa tu calendario antes de Navidad.</p>
+    </div>
+    <div class="adv-bar reveal">
+      <span class="pill">DESCUBIERTOS: <strong id="advCount">0 / 24</strong></span>
+      <span class="pill" id="advStatus">Se abre el 1 de diciembre</span>
+    </div>
+    <div class="adv-grid reveal" id="advGrid" aria-label="Calendario de adviento de Kaizora Origins"></div>
+    <div class="adv-note" id="advNote" aria-live="polite"><strong>El calendario te espera.</strong> Elige una casilla disponible para descubrir su mensaje.</div>
+    <p class="adv-foot">Es una experiencia de la página web: sus casillas no son códigos, descuentos ni premios canjeables en el servidor.</p>
+    <div class="xcount reveal" aria-label="Días que faltan">
+      <div class="xc" data-d="2026-12-24"><span>NOCHEBUENA</span><b>--</b></div>
+      <div class="xc" data-d="2026-12-25"><span>NAVIDAD</span><b>--</b></div>
+      <div class="xc" data-d="2027-01-01"><span>AÑO NUEVO</span><b>--</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="terrain alt" aria-hidden="true"></div>
+<section class="section" id="juego">
+  <div class="container">
+    <div class="heading reveal">
+      <span class="eyebrow">Minijuego</span>
+      <h2>Atrapa los <span>regalos.</span></h2>
+      <p>Mueve al creeper con el mouse, el dedo o las flechas. Atrapa los regalos y esquiva el carbón.</p>
+    </div>
+    <div class="game panel reveal">
+      <div class="hud"><span>PUNTOS<b id="gScore">0</b></span><span>VIDAS<b id="gLives">♥♥♥♥♥</b></span><span>RÉCORD<b id="gBest">0</b></span></div>
+      <div class="gwrap">
+        <canvas id="gCanvas" aria-label="Minijuego: atrapa los regalos"></canvas>
+        <div class="gover" id="gOver"><div id="gMsg">¿Cuántos regalos puedes atrapar?</div><button class="btn btn-red" id="gStart" type="button">JUGAR</button></div>
+      </div>
+      <p class="ghelp">Pierdes una vida si el carbón te toca o si se cae un regalo. Es solo un juego de la página: no da premios en el servidor.</p>
+    </div>
+  </div>
+</section>
+
+<div class="terrain" aria-hidden="true"></div>
+<section class="section" id="video">
+  <div class="container">
+    <div class="heading reveal">
+      <span class="eyebrow">Lo último</span>
+      <h2>Último <span>vídeo.</span></h2>
+      <p>Siempre el vídeo más reciente del canal, se actualiza solo.</p>
+    </div>
+    <div class="video-wrap reveal">
+      <div class="tv"><div class="video-frame" id="ytFrame">
+        <iframe src="https://www.youtube.com/embed?listType=playlist&amp;list=UUQYr-sDFBeRW1IucnZWdlIg" title="Último vídeo de YoSoyAnthony" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div></div>
+      <div class="video-more"><a class="btn btn-red" href="https://www.youtube.com/@YonoSoyAnthony" target="_blank" rel="noopener noreferrer">VER EL CANAL ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="terrain" aria-hidden="true"></div>
+<section class="section alt-bg" id="redes">
+  <div class="container">
+    <div class="heading reveal">
+      <span class="eyebrow">Fuera del juego</span>
+      <h2>Sigue a <span>Kaizora.</span></h2>
+      <p>Novedades, directos, contenido y más. Encuéntranos en nuestras redes.</p>
+    </div>
+    <div class="social-grid reveal">
+      <article class="social"><div class="social-top"><span class="sym">YT</span><div><div class="sname">YouTube</div><div class="shandle">@KaizoraOrigins.off_mc</div></div></div><p>Vídeos, contenido de Minecraft y novedades de la comunidad.</p><a class="follow" href="https://www.youtube.com/@KaizoraOrigins.off_mc" target="_blank" rel="noopener noreferrer">SEGUIR EN YOUTUBE ↗</a></article>
+      <article class="social"><div class="social-top"><span class="sym">K</span><div><div class="sname">Kick</div><div class="shandle">YoSoyAnthonyyy</div></div></div><p>Directos, eventos y momentos especiales en vivo.</p><a class="follow" href="https://kick.com/yosoyanthonyyy" target="_blank" rel="noopener noreferrer">SEGUIR EN KICK ↗</a></article>
+      <article class="social"><div class="social-top"><span class="sym">TT</span><div><div class="sname">TikTok</div><div class="shandle">@kaizoraoriginsoff</div></div></div><p>Clips, momentos destacados y contenido corto.</p><a class="follow" href="https://www.tiktok.com/@kaizoraoriginsoff" target="_blank" rel="noopener noreferrer">SEGUIR EN TIKTOK ↗</a></article>
+      <article class="social"><div class="social-top"><span class="sym">IG</span><div><div class="sname">Instagram</div><div class="shandle">@kaizoraorigins.oficial.mc</div></div></div><p>Actualizaciones y novedades de la comunidad.</p><a class="follow" href="https://www.instagram.com/kaizoraorigins.oficial.mc/" target="_blank" rel="noopener noreferrer">SEGUIR EN INSTAGRAM ↗</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="community">
+  <div class="container">
+    <div class="community-card reveal">
+      <div><h3>Tu comunidad te está esperando.</h3><p>Únete al Discord oficial para conocer las novedades y participar en los eventos.</p></div>
+      <a href="https://discord.gg/sHvWgW7AE4" target="_blank" rel="noopener noreferrer" class="btn btn-pink">ENTRAR AL DISCORD ↗</a>
+    </div>
+  </div>
+</section>
+
+<div class="credit">Creado y desarrollado por <strong>YoSoyAnthonyyy</strong> · Creador oficial de la página y del servidor Kaizora Origins.</div>
+</main>
+
+<div class="terrain thin" aria-hidden="true"></div>
+<footer>
+  <div class="container fin">
+    <div class="fbrand">KAIZORA <span>ORIGINS</span></div>
+    <p class="fcopy">© <span id="year"></span> Kaizora Origins. Todos los derechos reservados.</p>
+    <div class="flinks"><a href="#inicio">INICIO</a><a href="#rangos">RANGOS</a><a href="https://discord.gg/sHvWgW7AE4" target="_blank" rel="noopener noreferrer">DISCORD</a></div>
+  </div>
+</footer>
+<button id="sndBtn" type="button" aria-pressed="false" aria-label="Activar sonidos" title="Sonidos">🔇</button>
+<button id="toTop" type="button" aria-label="Volver arriba">↑</button>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(q){return document.querySelector(q)}
+
+  /* menú móvil */
+  var mt=$('#menuToggle'), nl=$('#navLinks');
+  mt.addEventListener('click',function(){var o=nl.classList.toggle('open');mt.setAttribute('aria-expanded',String(o));mt.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');mt.textContent=o?'✕':'☰';});
+  nl.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nl.classList.remove('open');mt.setAttribute('aria-expanded','false');mt.textContent='☰';});});
+
+  /* menú modalidades */
+  var d=$('#navDrop'), b=$('#dropBtn');
+  function set(o){d.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}
+  b.addEventListener('click',function(e){e.stopPropagation();set(!d.classList.contains('open'));});
+  document.addEventListener('click',function(e){if(!d.contains(e.target))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+  d.querySelectorAll('.drop-menu a').forEach(function(a){a.addEventListener('click',function(){set(false);nl.classList.remove('open');mt.textContent='☰';});});
+
+  /* copiar direcciones */
+  document.querySelectorAll('[data-copy]').forEach(function(button){
+    button.addEventListener('click',async function(){
+      var value=button.dataset.copy==='java'?'kaizora.server-mc.net':'kaizoraorg.server-mc.net:50457';
+      var orig=button.textContent;
+      try{
+        if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);}
+        else{var i=document.createElement('textarea');i.value=value;i.style.cssText='position:fixed;opacity:0';document.body.appendChild(i);i.select();var ok=document.execCommand('copy');i.remove();if(!ok)throw new Error('x');}
+        button.textContent='✓ COPIADO';setTimeout(function(){button.textContent=orig},2000);
+      }catch(err){button.textContent='COPIA LA DIRECCIÓN MANUALMENTE';setTimeout(function(){button.textContent=orig},2500);}
+    });
+  });
+
+  /* aparición suave */
+  var rv=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var ob=new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');o.unobserve(e.target);}});},{threshold:.06});
+    rv.forEach(function(e){ob.observe(e)});
+  }else rv.forEach(function(e){e.classList.add('visible')});
+
+  $('#year').textContent=new Date().getFullYear();
+
+  /* luces y estrellas */
+  var cols=['#ff3b4e','#ffd34d','#3ddc84','#4d9dff','#ff6de1'];
+  var L=$('#lights'), n=Math.ceil(innerWidth/44);
+  for(var i=0;i<n;i++){var e=document.createElement('i');e.style.left=((i+.5)/n*100)+'%';e.style.top=(10+(i%2)*4)+'px';e.style.setProperty('--b',cols[i%cols.length]);e.style.setProperty('--d',(i%5)*.3+'s');L.appendChild(e);}
+  var S=$('#stars');for(var j=0;j<70;j++){var s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*72+'%';s.style.setProperty('--d',(Math.random()*3).toFixed(2)+'s');S.appendChild(s);}
+
+  /* PIXEL ART (cada sprite se dibuja con rectángulos en un canvas pequeño y se escala sin suavizar) */
+  function sprite(id,w,h,scale,fn,flip){
+    var c=document.getElementById(id); if(!c) return; c.width=w; c.height=h; c.style.width=(w*scale)+'px'; c.style.height=(h*scale)+'px';
+    var x=c.getContext('2d'); x.imageSmoothingEnabled=false; if(flip){x.translate(w,0);x.scale(-1,1);}
+    fn(function(col,px,py,pw,ph){x.fillStyle=col;x.fillRect(px,py,pw||1,ph||1);});
+  }
+  function drawAll(){
+    var k=innerWidth<600?.66:1;
+    sprite('cTree',19,26,Math.round(9*k),function(R){
+      var oc=['#e8394a','#ffd34d','#4d9dff','#ff6de1'],cx=9,oi=0;
+      for(var y=3;y<=23;y++){
+        var hw= y<=8? Math.floor((y-3)/2)+1 : y<=15? Math.floor((y-9)/2)+3 : Math.floor((y-16)/2)+5;
+        for(var x=cx-hw;x<=cx+hw;x++){
+          var col=((x+y)%5===0)?'#2fb862':'#1f8a4c';
+          if(x===cx-hw||x===cx+hw) col='#0f5a2e';
+          if((x*7+y*13)%11===0 && x>cx-hw && x<cx+hw){col=oc[oi++%4];}
+          R(col,x,y);
+        }
+        if(y===8||y===15) for(var xx=cx-hw;xx<=cx+hw;xx++) if(xx%2===0) R('#f6fbff',xx,y);
+      }
+      R('#ffd34d',9,0);R('#ffd34d',8,1,3,1);R('#fff3b0',9,1);R('#ffd34d',9,2);
+      R('#7a4a2a',8,24,3,2);R('#5a3418',8,24,1,2);
+    });
+    sprite('cCreeper',16,21,Math.round(7*k),function(R){
+      var g1='#4fbf4f',g2='#3a9c3a',g3='#2f7f2f';
+      for(var y=5;y<21;y++)for(var x=0;x<16;x++){R(((x*5+y*3)%7<2)?g2:((x+y)%6===0?g3:g1),x,y);}
+      R('#111',2,8,4,4);R('#111',10,8,4,4);R('#111',6,12,4,2);R('#111',4,14,8,5);R('#4fbf4f',6,16,4,3);R('#111',4,19,2,0);
+      R('#2f7f2f',6,16,4,3);
+      R('#fff',0,4,16,2);R('#d93246',1,2,14,2);R('#d93246',3,1,11,1);R('#d93246',6,0,8,1);
+      R('#fff',12,0,4,3);R('#f2f2f2',14,3,2,2);R('#cfcfcf',12,2,4,1);
+    });
+    sprite('cSnowman',14,26,Math.round(7*k),function(R){
+      function disc(cx,cy,r){for(var y=0;y<26;y++)for(var x=0;x<14;x++){var dx=x+.5-cx,dy=y+.5-cy;if(dx*dx+dy*dy<=r*r)R((dx+dy>r*.7)?'#cfdceb':'#f6fbff',x,y);}}
+      disc(7,21,4.8);disc(7,14,3.9);disc(7,7.5,3.1);
+      R('#111',6,6);R('#111',8,6);R('#ff8a1f',7,7,3,1);
+      R('#e8394a',4,10,6,2);R('#e8394a',9,12,2,3);
+      R('#111',7,14);R('#111',7,17);R('#111',7,20);
+      R('#8b5a2b',1,12,3,1);R('#8b5a2b',10,15,3,1);
+      R('#111',5,0,5,3);R('#e8394a',5,2,5,1);R('#111',4,3,7,1);
+    });
+    sprite('cGifts',34,10,Math.round(6*k),function(R){
+      function box(x,y,w,h,c,rb){R(c,x,y,w,h);R('rgba(0,0,0,.25)',x+w-1,y,1,h);R(rb,x+Math.floor(w/2)-1,y,2,h);R(rb,x,y+Math.floor(h/2)-1,w,2);R(rb,x+Math.floor(w/2)-2,y-1,4,1);}
+      box(0,2,9,8,'#d93246','#ffd34d');box(11,0,10,10,'#3b6fd6','#fff');box(23,3,11,7,'#1f9d58','#ffd34d');
+    });
+    sprite('cMoon',14,14,innerWidth<600?4:6,function(R){
+      for(var y=0;y<14;y++)for(var x=0;x<14;x++){var dx=x+.5-7,dy=y+.5-7;if(dx*dx+dy*dy<=45)R('#fff4c2',x,y);}
+      R('#e6d58f',4,4,2,2);R('#e6d58f',8,8,3,2);R('#e6d58f',9,3,1,1);
+    });
+    sprite('cSleigh',46,16,innerWidth<600?4:6,function(R){
+      function deer(x){R('#8a5632',x+6,6,8,4);R('#8a5632',x+2,3,4,4);R('#e8394a',x,5,2,2);R('#c9b27a',x+2,0,1,3);R('#c9b27a',x+5,0,1,3);R('#c9b27a',x+1,1,1,1);R('#c9b27a',x+6,1,1,1);R('#5a3418',x+7,10,1,3);R('#5a3418',x+12,10,1,3);R('#111',x+3,4);}
+      deer(0);deer(15);
+      R('#3a2410',14,7,14,1);
+      R('#d93246',28,6,16,6);R('#ff6b78',28,5,16,1);R('#a3182b',28,11,16,1);R('#ffd34d',27,13,18,1);R('#ffd34d',44,10,2,3);
+      R('#f6cfa8',34,3,3,3);R('#d93246',33,1,5,2);R('#fff',38,1,1,1);R('#fff',33,5,4,1);R('#d93246',33,6,4,2);
+      R('#3b6fd6',39,3,4,4);R('#ffd34d',40,3,1,4);
+    },true);
+  }
+  drawAll();
+
+  /* nieve de píxeles */
+  var cv=$('#snow'),cx=cv.getContext('2d'),fl=[],W=0,H=0,raf=0;
+  function setup(){var dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);var c=Math.min(110,Math.floor(W/11));fl=[];for(var i=0;i<c;i++){var s=[2,3,4,6][Math.floor(Math.random()*4)];fl.push({x:Math.random()*W,y:Math.random()*H,r:s,s:s*.22+.3,dx:(Math.random()-.5)*.5,o:Math.random()*.4+.55});}}
+  function draw(){cx.clearRect(0,0,W,H);for(var i=0;i<fl.length;i++){var f=fl[i];cx.fillStyle='rgba(255,255,255,'+f.o+')';cx.fillRect(Math.round(f.x),Math.round(f.y),f.r,f.r);if(!reduce){f.y+=f.s;f.x+=f.dx;if(f.y>H+6){f.y=-6;f.x=Math.random()*W}if(f.x<-6)f.x=W+6;if(f.x>W+6)f.x=-6;}}if(!reduce)raf=requestAnimationFrame(draw);}
+  function start(){cancelAnimationFrame(raf);setup();if(reduce)draw();else raf=requestAnimationFrame(draw);}
+  start();addEventListener('resize',function(){start();drawAll();});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)cancelAnimationFrame(raf);else if(!reduce){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);}});
+
+  /* barra de progreso y botón subir */
+  var bar=$('#scrollBar'),tt=$('#toTop');
+  function sc(){var h=document.documentElement,mx=h.scrollHeight-h.clientHeight;bar.style.width=(mx>0?h.scrollTop/mx*100:0)+'%';tt.classList.toggle('on',h.scrollTop>700);}
+  addEventListener('scroll',sc,{passive:true});sc();
+  tt.addEventListener('click',function(){scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+})();
+
+/* cuenta atrás del 11 de diciembre de 2026 */
+var eventStart=new Date(2026,11,11,0,0,0), eventEnd=new Date(2026,11,12,0,0,0);
+var countdown=document.getElementById('countdown');
+var countdownTimer;
+function updateCountdown(){
+  var now=new Date();
+  if(now>=eventStart&&now<eventEnd){countdown.innerHTML='<div style="grid-column:1/-1;padding:18px;color:#ffd34d;font-family:\'Press Start 2P\',monospace;font-size:.8rem;line-height:1.7">¡HOY ES EL EVENTO! NOS VEMOS EN EL STREAM</div>';return;}
+  if(now>=eventEnd){countdown.innerHTML='<div style="grid-column:1/-1;padding:18px;color:#ffd34d;font-family:\'Press Start 2P\',monospace;font-size:.7rem;line-height:1.7">EL EVENTO DEL 11 DE DICIEMBRE HA FINALIZADO</div>';clearInterval(countdownTimer);return;}
+  var df=eventStart.getTime()-now.getTime();
+  document.getElementById('days').textContent=String(Math.floor(df/86400000)).padStart(2,'0');
+  document.getElementById('hours').textContent=String(Math.floor((df/3600000)%24)).padStart(2,'0');
+  document.getElementById('minutes').textContent=String(Math.floor((df/60000)%60)).padStart(2,'0');
+  document.getElementById('seconds').textContent=String(Math.floor((df/1000)%60)).padStart(2,'0');
+}
+updateCountdown();countdownTimer=setInterval(updateCountdown,1000);
+</script>
+
+<script>
+/* CALENDARIO DE ADVIENTO: la casilla N se abre desde el N de diciembre de 2026 (?preview abre todas para probar) */
+(function(){
+  var G=[["❄", "El primer copo", "Todo gran invierno comienza con un solo copo. Bienvenido a la Navidad de Kaizora."], ["✦", "Luz entre la nieve", "Incluso en la noche más larga, una pequeña luz puede guiar el camino."], ["🎄", "El árbol de Kaizora", "Las mejores aventuras se recuerdan por las personas con quienes las compartimos."], ["❅", "Huella en la nieve", "Cada paso que das deja una historia. ¿Qué historia escribirás en Kaizora?"], ["✧", "Cristal invernal", "El hielo refleja la luz, pero tu imaginación es la que ilumina el mundo."], ["☾", "Noche estrellada", "Mira hacia el cielo: incluso la noche más oscura tiene sus estrellas."], ["❄", "Bosque congelado", "Explora nuevos caminos, encuentra nuevos lugares y construye algo que sea tuyo."], ["✦", "Una chispa", "Un pequeño comienzo puede convertirse en una aventura extraordinaria."], ["🎁", "Regalo de amistad", "El mejor regalo de un servidor es la comunidad que construyes en él."], ["❅", "La montaña blanca", "Cada cima parece imposible hasta que decides comenzar a subir."], ["✧", "Magia de invierno", "La magia de Kaizora no está en la nieve: está en las historias de sus jugadores."], ["☃", "El guardián de nieve", "Hasta el guardián más frío necesita compañeros para vivir una gran aventura."], ["✦", "Medianoche", "Cuando todo parece en silencio, un nuevo capítulo está a punto de comenzar."], ["❄", "Cristales de hielo", "Cada detalle cuenta. Cada bloque que colocas forma parte de tu legado."], ["🎄", "Luces del árbol", "Haz que tu rincón de Kaizora brille con tu estilo y tu imaginación."], ["✧", "Deseo de invierno", "Pide un deseo para esta temporada y conviértelo en un nuevo objetivo."], ["❅", "Un nuevo camino", "No necesitas conocer todo el mapa para dar el primer paso."], ["✦", "El brillo de la amistad", "Invita a tus amigos, forma equipo y crea recuerdos que duren más que el invierno."], ["🎁", "Sorpresa escondida", "La mejor sorpresa a veces es descubrir algo que no estabas buscando."], ["☾", "Cielo violeta", "Las auroras iluminan el cielo; tus ideas pueden iluminar todo un mundo."], ["❄", "Nieve eterna", "Los mundos cambian, las temporadas pasan, pero las historias permanecen."], ["✧", "Últimas estrellas", "Ya casi llegas al final del calendario. Todavía queda magia por descubrir."], ["🎄", "Víspera especial", "Prepara tu aventura, comparte alegría y disfruta de la temporada con tu comunidad."], ["✦", "Feliz Navidad", "Gracias por formar parte de Kaizora Origins. Que la próxima historia sea la mejor de todas."]];
+  var grid=document.getElementById('advGrid'); if(!grid) return;
+  var count=document.getElementById('advCount'), note=document.getElementById('advNote'), status=document.getElementById('advStatus');
+  var now=new Date(), y=now.getFullYear(), m=now.getMonth(), dd=now.getDate(), KEY='kzAdvent2026', opened={};
+  try{opened=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){opened={};}
+  var hoy=(y===2026&&m===11)?dd:(y>2026)?99:0;
+  if(/[?&]preview/.test(location.search)) hoy=99;
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(opened));}catch(e){}}
+  function paint(){count.textContent=Object.keys(opened).length+' / 24';status.textContent=hoy===0?'Se abre el 1 de diciembre':(hoy>=24?'Calendario completo disponible':'Hoy se abre la casilla '+hoy);}
+  var md=document.createElement('div');md.className='modal';md.setAttribute('role','dialog');md.setAttribute('aria-modal','true');
+  md.innerHTML='<div class="modal-card"><button class="x" type="button" aria-label="Cerrar">×</button><div class="big"></div><h3></h3><p></p><button class="btn btn-red" type="button" style="margin-top:20px">CONTINUAR</button></div>';
+  document.body.appendChild(md);
+  function close(){md.classList.remove('on');}
+  md.querySelector('.x').addEventListener('click',close);md.querySelector('.btn').addEventListener('click',close);
+  md.addEventListener('click',function(e){if(e.target===md)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  G.forEach(function(g,i){
+    var day=i+1,b=document.createElement('button');b.type='button';b.className='door';
+    var libre=day<=hoy;b.disabled=!libre;
+    if(day===hoy&&hoy<=24)b.className+=' today';
+    if(opened[day])b.className+=' opened';
+    b.setAttribute('aria-label',libre?'Abrir casilla '+day:'Casilla '+day+' todavía bloqueada');
+    b.innerHTML='<span class="n">'+day+'</span><span class="i">'+(libre?g[0]:'🔒')+'</span>';
+    b.addEventListener('click',function(){
+      if(window.kzSfx)kzSfx('ding');opened[day]=1;save();b.classList.add('opened');b.classList.remove('today');paint();
+      note.innerHTML='<strong></strong> ';note.firstChild.textContent=g[1]+'.';note.appendChild(document.createTextNode(g[2]));
+      md.querySelector('.big').textContent=g[0];md.querySelector('h3').textContent=g[1];md.querySelector('p').textContent=g[2];md.classList.add('on');md.querySelector('.x').focus();
+    });
+    grid.appendChild(b);
+  });
+  paint();
+})();
+</script>
+
+<script>
+/* EXTRAS: sonido opcional, regalos de Santa, creeper explosivo, días para Navidad y minijuego */
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(q){return document.querySelector(q)}
+
+  /* sonido (apagado por defecto) */
+  var AC=null,on=false; try{on=localStorage.getItem('kzSnd')==='1';}catch(e){}
+  function ctx(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C();}return AC;}
+  function tone(f,t0,d,type,vol){var a=ctx();if(!a)return;var o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;o.type=type||'square';o.frequency.value=f;g.gain.setValueAtTime(vol||.04,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02);}
+  window.kzSfx=function(k){
+    if(!on)return;
+    if(k==='ding'){tone(880,0,.12);tone(1320,.1,.22);}
+    else if(k==='catch'){tone(660,0,.07);tone(990,.06,.09);}
+    else if(k==='bad'){tone(140,0,.22,'sawtooth',.06);}
+    else if(k==='hiss'){for(var i=0;i<9;i++)tone(320-i*22,i*.07,.08,'sawtooth',.03);}
+    else if(k==='boom'){tone(90,0,.3,'sawtooth',.08);tone(60,.05,.35,'square',.06);}
+  };
+  var sb=$('#sndBtn');
+  function paintSnd(){sb.textContent=on?'🔔':'🔇';sb.setAttribute('aria-pressed',String(on));sb.setAttribute('aria-label',on?'Silenciar sonidos':'Activar sonidos');}
+  sb.addEventListener('click',function(){on=!on;try{localStorage.setItem('kzSnd',on?'1':'0');}catch(e){} paintSnd(); if(on){ctx();kzSfx('ding');}});
+  paintSnd();
+
+  /* Santa suelta regalos al pasar */
+  var hero=$('#inicio'),sl=$('#cSleigh'),gc=['#d93246','#3b6fd6','#1f9d58','#ff6de1'];
+  function drop(){
+    if(reduce||document.hidden||!hero||!sl||!hero.animate)return;
+    var r=sl.getBoundingClientRect(),h=hero.getBoundingClientRect();
+    if(r.right<90||r.left>innerWidth-90||h.bottom<0||h.top>innerHeight)return;
+    var g=document.createElement('i');g.className='dgift';g.style.setProperty('--g',gc[Math.floor(Math.random()*4)]);
+    g.style.left=(r.left+r.width*.4-h.left)+'px';g.style.top=(r.bottom-h.top-24)+'px';hero.appendChild(g);
+    var dist=Math.max(60,h.height-(r.bottom-h.top)-64);
+    var a=g.animate([{transform:'translateY(0) rotate(0deg)',opacity:1},{transform:'translateY('+dist+'px) rotate(180deg)',opacity:1,offset:.8},{transform:'translateY('+dist+'px) rotate(180deg)',opacity:0}],{duration:2600,easing:'ease-in'});
+    a.onfinish=function(){g.remove();};
+  }
+  setInterval(drop,3600);
+
+  /* creeper: ¡SSSS! + confeti */
+  var cc=$('#cCreeper');
+  function boom(){
+    var r=cc.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,pal=['#e8394a','#ffd34d','#3ddc84','#4d9dff','#ff6de1','#fff'];
+    kzSfx('boom');
+    var b=document.createElement('div');b.className='bubble';b.textContent='¡FELIZ NAVIDAD!';document.body.appendChild(b);
+    b.style.left=Math.max(8,Math.min(innerWidth-230,x-105))+'px';b.style.top=Math.max(80,y-r.height/2-70)+'px';
+    setTimeout(function(){b.remove();},1800);
+    if(reduce||!document.body.animate)return;
+    for(var i=0;i<46;i++){
+      var p=document.createElement('i');p.className='conf';var s=5+Math.floor(Math.random()*7);
+      p.style.cssText='width:'+s+'px;height:'+s+'px;left:'+x+'px;top:'+y+'px;background:'+pal[i%pal.length];
+      document.body.appendChild(p);
+      var dx=(Math.random()-.5)*520,dy=-120-Math.random()*260;
+      (function(p,dx,dy){p.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+dx*.6+'px,'+dy+'px) rotate(200deg)',opacity:1,offset:.45},{transform:'translate('+dx+'px,'+(dy+520)+'px) rotate(520deg)',opacity:0}],{duration:1500+Math.random()*700,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=function(){p.remove();};})(p,dx,dy);
+    }
+  }
+  var busy=false;
+  if(cc)cc.addEventListener('click',function(){
+    if(busy)return;busy=true;cc.classList.remove('hiss');void cc.offsetWidth;cc.classList.add('hiss');kzSfx('hiss');
+    setTimeout(function(){boom();busy=false;},650);
+  });
+
+  /* días para Nochebuena / Navidad / Año Nuevo */
+  function days(){
+    var n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime();
+    document.querySelectorAll('.xc').forEach(function(el){
+      var p=el.dataset.d.split('-'),t=new Date(+p[0],+p[1]-1,+p[2]).getTime(),d=Math.round((t-t0)/86400000),b=el.querySelector('b');
+      b.textContent=d>1?d+' DÍAS':d===1?'MAÑANA':d===0?'¡HOY!':'¡YA PASÓ!';
+    });
+  }
+  days();setInterval(days,60000);
+
+  /* MINIJUEGO */
+  var cv=$('#gCanvas'); if(!cv)return;
+  var W=320,H=200,g2=cv.getContext('2d'); cv.width=W;cv.height=H;
+  var over=$('#gOver'),msg=$('#gMsg'),btn=$('#gStart'),scE=$('#gScore'),lvE=$('#gLives'),bsE=$('#gBest');
+  var best=0;try{best=+localStorage.getItem('kzGameBest')||0;}catch(e){} bsE.textContent=best;
+  var run=false,vis=true,score=0,lives=5,items=[],px=W/2,fr=0,raf=0,keys={};
+  function hearts(){lvE.textContent=lives>0?new Array(lives+1).join('♥'):'—';}
+  function spawn(){var coal=Math.random()<Math.min(.34,.14+score*.004);items.push({x:10+Math.random()*(W-20),y:-10,c:coal,col:gc[Math.floor(Math.random()*4)]});}
+  function draw(){
+    g2.fillStyle='#140a22';g2.fillRect(0,0,W,H);
+    g2.fillStyle='#fff';for(var i=0;i<28;i++)g2.fillRect((i*53)%W,(i*37)%(H-50),1,1);
+    g2.fillStyle='#f6fbff';g2.fillRect(0,H-12,W,4);g2.fillStyle='#7b5333';g2.fillRect(0,H-8,W,8);
+    for(var j=0;j<items.length;j++){var it=items[j],x=Math.round(it.x),y=Math.round(it.y);
+      if(it.c){g2.fillStyle='#111';g2.fillRect(x-5,y,10,10);g2.fillStyle='#555';g2.fillRect(x-3,y+2,2,2);g2.fillRect(x+1,y+5,3,2);}
+      else{g2.fillStyle=it.col;g2.fillRect(x-5,y,10,10);g2.fillStyle='#ffd34d';g2.fillRect(x-1,y,2,10);g2.fillRect(x-5,y+4,10,2);g2.fillRect(x-3,y-2,6,2);}
+    }
+    var p=Math.round(px);
+    g2.fillStyle='#4fbf4f';g2.fillRect(p-7,H-26,14,14);g2.fillStyle='#3a9c3a';g2.fillRect(p-7,H-20,3,3);g2.fillRect(p+3,H-24,3,3);
+    g2.fillStyle='#111';g2.fillRect(p-5,H-23,3,3);g2.fillRect(p+2,H-23,3,3);g2.fillRect(p-2,H-19,4,2);g2.fillRect(p-3,H-17,6,3);
+    g2.fillStyle='#d93246';g2.fillRect(p-7,H-30,14,5);g2.fillStyle='#fff';g2.fillRect(p-8,H-27,16,2);g2.fillRect(p+5,H-34,4,4);
+  }
+  function end(){
+    run=false;over.style.display='flex';
+    var rec=score>best&&score>0; if(rec){best=score;bsE.textContent=best;try{localStorage.setItem('kzGameBest',String(best));}catch(e){}}
+    msg.innerHTML='¡FIN DEL JUEGO!<br>'+score+' regalos'+(rec?'<br>¡NUEVO RÉCORD!':'');btn.textContent='JUGAR OTRA VEZ';
+  }
+  function loop(){
+    if(!run||!vis)return; fr++;
+    if(fr%Math.max(16,46-Math.floor(score*.9))===0)spawn();
+    var sp=.9+Math.min(2.2,score*.035);
+    if(keys.ArrowLeft||keys.a)px-=3.4; if(keys.ArrowRight||keys.d)px+=3.4; px=Math.max(10,Math.min(W-10,px));
+    for(var i=items.length-1;i>=0;i--){
+      var it=items[i];it.y+=sp;
+      if(it.y>=H-34&&it.y<=H-14&&Math.abs(it.x-px)<13){items.splice(i,1);if(it.c){lives--;kzSfx('bad');hearts();}else{score++;scE.textContent=score;kzSfx('catch');}continue;}
+      if(it.y>H-8){items.splice(i,1);if(!it.c){lives--;hearts();}}
+    }
+    draw();
+    if(lives<=0){end();return;}
+    raf=requestAnimationFrame(loop);
+  }
+  function start(){score=0;lives=5;items=[];fr=0;px=W/2;scE.textContent='0';hearts();run=true;over.style.display='none';cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
+  btn.addEventListener('click',start);
+  function mv(e){var r=cv.getBoundingClientRect();px=Math.max(10,Math.min(W-10,(e.clientX-r.left)/r.width*W));}
+  cv.addEventListener('pointermove',mv);cv.addEventListener('pointerdown',mv);
+  document.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowLeft'||k==='ArrowRight'||k==='a'||k==='d'){if(run){keys[k]=true;if(k.charAt(0)==='A')e.preventDefault();}}});
+  document.addEventListener('keyup',function(e){keys[e.key]=false;});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(!vis)cancelAnimationFrame(raf);else if(run){cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}},{threshold:.1}).observe(cv);}
+  document.addEventListener('visibilitychange',function(){if(document.hidden)cancelAnimationFrame(raf);else if(run&&vis){cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}});
+  draw();
+})();
+</script>
+<script>
+/* Último vídeo / próximo estreno de YouTube.
+   Pega tu llave de API en YT_API_KEY (ver instrucciones). Si queda vacía, se queda el reproductor simple de la lista de subidas. */
+(function () {
+  var YT_API_KEY = 'AIzaSyBEAJXScwrSgzpvC5jPiNYLQ3jp5MU3Tpo';                                  // <- AQUÍ tu llave de la YouTube Data API v3
+  var UPLOADS = 'UUQYr-sDFBeRW1IucnZWdlIg';             // lista de subidas del canal
+  var box = document.getElementById('ytFrame');
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function cuenta(ms) {
+    var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    return { d: d, h: pad(h), m: pad(m), s: pad(s % 60) };
+  }
+  function elegir(items, ahora) {   // primero un estreno futuro (el más cercano); si no hay, el más reciente
+    var prox = null;
+    items.forEach(function (v) {
+      var l = v.liveStreamingDetails; if (!l || !l.scheduledStartTime || l.actualStartTime) return;
+      var t = Date.parse(l.scheduledStartTime); if (t > ahora && (!prox || t < prox.t)) prox = { v: v, t: t };
+    });
+    return prox ? { tipo: 'estreno', v: prox.v, t: prox.t } : (items[0] ? { tipo: 'video', v: items[0] } : null);
+  }
+  function embed(id) {
+    box.innerHTML = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(id) + '" title="Último vídeo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+  }
+  function tarjeta(v, t) {
+    var th = v.snippet.thumbnails || {}, img = (th.maxres || th.standard || th.high || th.medium || {}).url || '';
+    var fecha = new Date(t).toLocaleString('es', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' });
+    var a = document.createElement('a'); a.className = 'yt-premiere'; a.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id); a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.style.backgroundImage = img ? 'url("' + img + '")' : 'none';
+    a.innerHTML = '<span class="yt-badge">ESTRENO</span><div class="yt-info"><div class="yt-title"></div><div class="yt-date"></div><div class="yt-count" aria-live="off"></div></div>';
+    a.querySelector('.yt-title').textContent = v.snippet.title; a.querySelector('.yt-date').textContent = fecha;
+    box.innerHTML = ''; box.appendChild(a);
+    var out = a.querySelector('.yt-count');
+    function tick() {
+      var r = t - Date.now();
+      if (r <= 0) { clearInterval(iv); embed(v.id); return; }
+      var c = cuenta(r);
+      out.innerHTML = '<div><b>' + c.d + '</b><i>días</i></div><div><b>' + c.h + '</b><i>horas</i></div><div><b>' + c.m + '</b><i>min</i></div><div><b>' + c.s + '</b><i>seg</i></div>';
+    }
+    var iv = setInterval(tick, 1000); tick();
+  }
+  if (typeof module !== 'undefined') module.exports = { cuenta: cuenta, elegir: elegir };
+  if (!box || !YT_API_KEY) return;
+  function pedir(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  var base = 'https://www.googleapis.com/youtube/v3/';
+  pedir(base + 'playlistItems?part=contentDetails&maxResults=10&playlistId=' + UPLOADS + '&key=' + YT_API_KEY).then(function (j) {
+    var ids = (j.items || []).map(function (i) { return i.contentDetails.videoId; }).filter(Boolean);
+    if (!ids.length) return;
+    return pedir(base + 'videos?part=snippet,liveStreamingDetails,status&id=' + ids.join(',') + '&key=' + YT_API_KEY).then(function (r) {
+      var orden = {}; ids.forEach(function (id, i) { orden[id] = i; });
+      var items = (r.items || []).filter(function (v) { return v.status && v.status.privacyStatus === 'public'; }).sort(function (a, b) { return orden[a.id] - orden[b.id]; });
+      var e = elegir(items, Date.now()); if (!e) return;
+      if (e.tipo === 'estreno') tarjeta(e.v, e.t); else embed(e.v.id);
+    });
+  }).catch(function () { /* si falla, se queda el reproductor simple */ });
+})();
+</script>
+</body>
+</html>
+                                                                                                                                 
