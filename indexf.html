@@ -218,7 +218,7 @@ const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 const seeded=seed=>{let t=seed>>>0;return()=>{t+=0x6D2B79F5;let r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return((r^r>>>14)>>>0)/4294967296}};
 const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 
@@ -820,7 +820,8 @@ mount(box,g){
 reg({id:'bandera',t:'Adivina la Bandera',i:'🚩',cat:'Conocimiento',unit:'pts',rec:true,d:'Reconoce la bandera de las selecciones más famosas. ¡Cuanto más rápido, más puntos!',
 mount(box,g){
   const ROUNDS=12,TIME=10;let list,r,score,ok,tm,left,locked;
-  const emoji=code=>{if(code==='gb-eng')return'🏴󠁧󠁢󠁥󠁮󠁧󠁿';if(code==='gb-sct')return'🏴󠁧󠁢󠁳󠁣󠁴󠁿';if(code==='gb-wls')return'🏴󠁧󠁢󠁷󠁬󠁳󠁿';return String.fromCodePoint(...[...code.toUpperCase()].map(c=>127397+c.charCodeAt(0)))};
+  const tag=w=>String.fromCodePoint(0x1F3F4,...[...w].map(c=>0xE0000+c.charCodeAt(0)),0xE007F);
+  const emoji=code=>{if(code==='gb-eng')return tag('gbeng');if(code==='gb-sct')return tag('gbsct');if(code==='gb-wls')return tag('gbwls');return String.fromCodePoint(...[...code.toUpperCase()].map(c=>127397+c.charCodeAt(0)))};
   function round(){
     const f=list[r];const opts=shuffle([f,...shuffle(FLAGS.filter(x=>x!==f)).slice(0,3)]);left=TIME;locked=false;
     box.innerHTML=hudHTML([['sc','PUNTOS',score,'g'],['rd','BANDERA',(r+1)+'/'+ROUNDS],['tm','TIEMPO',TIME]])+`<div class="card center"><div class="bar" id="tb"><i style="width:100%"></i></div>
