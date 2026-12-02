@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="FOOTBALL GAMES Simulator: ruleta futbolera, trivia, penales, carrera de jugador, Mundial simulado y muchos juegos de fútbol más.">
+<meta name="theme-color" content="#050708">
+<title>⚽ FOOTBALL GAMES Simulator</title>
+<style>
+:root{--g:#42ff88;--g2:#22c55e;--bg:#050708;--pn:rgba(8,12,14,.88);--ln:rgba(255,255,255,.09);--mu:#8d9992;--gold:#ffd84a;--red:#ff4d5e;--blue:#4da3ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:#fff;min-height:100vh;overflow-x:hidden;line-height:1.45}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:linear-gradient(to bottom,rgba(0,0,0,.35),rgba(0,0,0,.78),#030506),url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=2000&q=80") center/cover no-repeat,#050708}
+body:after{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 50% 8%,rgba(66,255,136,.10),transparent 42%)}
+a{color:inherit}
+button{font-family:inherit;color:inherit}
+/* NAV */
+nav.top{position:fixed;top:0;left:0;right:0;height:64px;z-index:100;display:flex;align-items:center;gap:14px;padding:0 max(14px,4%);background:rgba(3,5,7,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.logo{font-weight:900;font-size:18px;text-decoration:none;white-space:nowrap;cursor:pointer}.logo span{color:var(--g)}
+.nav-links{display:flex;gap:4px;margin-left:10px;flex:1}
+.nl{background:none;border:0;padding:9px 12px;border-radius:8px;font-size:13px;font-weight:800;color:#cfd6d2;cursor:pointer;text-decoration:none}
+.nl:hover,.nl.on{color:var(--g);background:rgba(66,255,136,.07)}
+.xpbox{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:900;color:#cfd6d2;text-decoration:none;cursor:pointer}
+.lvl{background:var(--g);color:#061009;border-radius:7px;padding:4px 8px}
+.xpbar{width:90px;height:6px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}.xpbar i{display:block;height:100%;background:var(--g);width:0;transition:width .4s}
+.burger{display:none;background:none;border:1px solid var(--ln);border-radius:8px;padding:7px 11px;cursor:pointer;font-size:16px}
+#menu{position:fixed;top:64px;left:0;right:0;z-index:99;display:none;max-height:calc(100vh - 64px);overflow:auto;background:rgba(3,5,7,.97);border-bottom:1px solid var(--ln);padding:16px max(14px,4%)}
+#menu.open{display:block}
+#menu .mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+#menu a{display:flex;gap:9px;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid var(--ln);text-decoration:none;font-size:13px;font-weight:800;background:rgba(255,255,255,.03)}
+#menu a:hover{border-color:rgba(66,255,136,.45);color:var(--g)}
+/* LAYOUT */
+main{width:min(1150px,calc(100% - 28px));margin:auto;padding:92px 0 60px;min-height:80vh}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:20px;padding:26px;backdrop-filter:blur(14px);box-shadow:0 22px 70px rgba(0,0,0,.4);margin-bottom:16px}
+.center{text-align:center}
+.big{font-size:56px;line-height:1}
+h1{font-size:clamp(34px,6vw,64px);line-height:1;letter-spacing:-2px;font-weight:950}
+h2{font-size:26px;font-weight:900;margin:6px 0}
+h3{font-size:16px;font-weight:900}
+.g{color:var(--g)}.gold{color:var(--gold)}.red{color:var(--red)}.mut{color:var(--mu)}
+.sm{font-size:12px}
+.tag{display:inline-block;padding:6px 12px;border-radius:30px;background:rgba(66,255,136,.08);border:1px solid rgba(66,255,136,.3);color:var(--g);font-size:10px;font-weight:900;letter-spacing:1.8px;margin-bottom:12px}
+.btn{border:0;border-radius:10px;padding:13px 22px;font-weight:900;font-size:13px;cursor:pointer;transition:.2s;background:#161c1f;color:#e6ece8;border:1px solid var(--ln)}
+.btn:hover:not(:disabled){transform:translateY(-2px);border-color:rgba(66,255,136,.45)}
+.btn.pri{background:var(--g);color:#061009;border-color:var(--g);box-shadow:0 10px 30px rgba(66,255,136,.18)}
+.btn.red{background:rgba(255,77,94,.12);color:#ff8a95;border-color:rgba(255,77,94,.3)}
+.btn.sm{padding:8px 13px;font-size:11px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.c{justify-content:center}.row.sb{justify-content:space-between}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.rules{list-style:none;max-width:560px;margin:14px auto 20px;text-align:left}
+.rules li{padding:7px 0 7px 26px;position:relative;font-size:13px;color:#b9c3be;border-bottom:1px solid rgba(255,255,255,.05)}
+.rules li:before{content:"⚽";position:absolute;left:0;font-size:12px;top:9px}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.09);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),#a3ffbd);width:0;transition:width .3s}
+.bar.warn i{background:var(--gold)}.bar.low i{background:var(--red)}
+.hud{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:rgba(255,255,255,.04);border:1px solid var(--ln);border-radius:12px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:22px;font-weight:900}.kpi span{font-size:9px;font-weight:900;letter-spacing:1px;color:var(--mu)}
+.kpi b.g{color:var(--g)}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.opt{padding:15px;border-radius:11px;border:1px solid var(--ln);background:rgba(255,255,255,.04);font-weight:700;font-size:14px;text-align:left;cursor:pointer;transition:.18s}
+.opt:hover:not(:disabled){border-color:rgba(66,255,136,.5);background:rgba(66,255,136,.07);transform:translateY(-2px)}
+.opt.ok{background:rgba(66,255,136,.16);border-color:var(--g);color:var(--g)}
+.opt.no{background:rgba(255,77,94,.13);border-color:var(--red);color:#ff8791}
+.opt:disabled{cursor:default}
+.q{font-size:clamp(19px,2.7vw,26px);font-weight:800;line-height:1.3}
+.fb{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;font-size:13px;font-weight:700}
+.fb.show{display:block}.fb.good{background:rgba(66,255,136,.09);border:1px solid rgba(66,255,136,.25);color:#8dffb1}.fb.bad{background:rgba(255,80,80,.08);border:1px solid rgba(255,80,80,.22);color:#ffaaaa}
+input,select{width:100%;height:46px;border:1px solid var(--ln);border-radius:10px;background:#0d1214;color:#fff;padding:0 13px;font-size:14px;font-weight:700;outline:none;font-family:inherit}
+input:focus,select:focus{border-color:rgba(66,255,136,.55)}
+label.l{display:block;font-size:10px;font-weight:900;letter-spacing:1.2px;color:var(--mu);margin:0 0 6px}
+.chip{display:inline-block;padding:6px 11px;border-radius:30px;border:1px solid var(--ln);font-size:11px;font-weight:800;background:rgba(255,255,255,.04);cursor:pointer;color:#cfd6d2}
+.chip.on{background:var(--g);color:#061009;border-color:var(--g)}
+.ghead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ghead .back{color:var(--mu);text-decoration:none;font-size:12px;font-weight:800;margin-left:auto}.ghead .back:hover{color:var(--g)}
+.ghead b{font-size:20px}
+/* HOME */
+.hero{text-align:center;padding:30px 0 26px}
+.hero p{max-width:640px;margin:16px auto 0;color:#b4beb9;font-size:16px}
+.gcard{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:16px;border:1px solid var(--ln);background:linear-gradient(180deg,rgba(18,22,26,.55),rgba(4,6,8,.95));text-decoration:none;cursor:pointer;transition:.25s;overflow:hidden;min-height:170px}
+.gcard:before{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:rgba(66,255,136,.10);top:-80px;right:-50px;filter:blur(10px);transition:.4s}
+.gcard:hover{transform:translateY(-6px);border-color:rgba(66,255,136,.45)}.gcard:hover:before{transform:scale(1.4)}
+.gcard .ic{font-size:34px;position:relative}.gcard h3{position:relative;font-size:18px}.gcard p{position:relative;font-size:12.5px;color:#9aa5a0}
+.gcard .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:900;letter-spacing:.8px;position:relative;color:var(--g)}
+.gcard .ft small{color:var(--mu);font-size:10px}
+.gcard.daily{border-color:rgba(255,216,74,.4)}.gcard.daily .ft{color:var(--gold)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 20px}
+.sec{margin:30px 0 14px;font-size:20px;font-weight:900}
+.badge{display:flex;gap:11px;align-items:center;padding:12px;border-radius:12px;border:1px solid var(--ln);background:rgba(255,255,255,.03)}
+.badge .bi{font-size:26px;filter:grayscale(1);opacity:.35}.badge.on .bi{filter:none;opacity:1}.badge.on{border-color:rgba(255,216,74,.4)}
+.badge b{font-size:13px;display:block}.badge span{font-size:11px;color:var(--mu)}
+table.t{width:100%;border-collapse:collapse}.t th,.t td{text-align:left;padding:10px;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px}.t th{font-size:10px;color:var(--mu);letter-spacing:1px}
+/* RULETA */
+.wheelwrap{position:relative;width:min(340px,82vw);height:min(340px,82vw);margin:10px auto}
+.wheelwrap canvas{width:100%;height:100%;display:block}
+.pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:34px solid #fff;filter:drop-shadow(0 4px 5px rgba(0,0,0,.6));z-index:3}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4d47a,#d39b35 40%,#80520f);border:4px solid #e2bd6a;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:2}
+/* PENALES */
+.pitch{position:relative;width:100%;max-width:560px;aspect-ratio:16/10;margin:0 auto;border-radius:16px;overflow:hidden;background:linear-gradient(#173d24,#1f5a30 60%,#2a7a40);border:1px solid var(--ln)}
+.goal{position:absolute;left:14%;right:14%;top:12%;height:44%;border:5px solid #fff;border-bottom:0;border-radius:6px 6px 0 0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 2px,transparent 2px 14px),repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 2px,transparent 2px 14px)}
+.zone{position:absolute;width:33.33%;height:50%;border:1px dashed rgba(255,255,255,.0);background:transparent;cursor:pointer;transition:.15s;color:transparent;font-size:22px;display:flex;align-items:center;justify-content:center}
+.zone:hover{background:rgba(66,255,136,.2);color:#fff}
+.keeper{position:absolute;left:50%;top:30%;font-size:40px;transform:translate(-50%,-50%);transition:all .45s cubic-bezier(.2,.8,.3,1);z-index:2}
+.ball{position:absolute;left:50%;top:92%;font-size:28px;transform:translate(-50%,-50%);transition:all .5s cubic-bezier(.2,.7,.3,1);z-index:3}
+.dots{display:flex;gap:6px;justify-content:center;margin:6px 0}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--ln);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900}.dot.y{background:var(--g);border-color:var(--g);color:#061009}.dot.n{background:var(--red);border-color:var(--red)}
+/* CARDS / MEMORY etc */
+.mem{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:9px;max-width:560px;margin:14px auto}
+.mc{aspect-ratio:1;border-radius:12px;border:1px solid var(--ln);background:#0e1518;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:11px;font-weight:900;transition:transform .25s;text-align:center;padding:4px}
+.mc.f,.mc.m{background:#13201a;border-color:rgba(66,255,136,.4);cursor:default}.mc.m{background:rgba(66,255,136,.14)}
+.shield{width:38px;height:44px;border-radius:6px 6px 22px 22px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:950;border:2px solid rgba(255,255,255,.7)}
+.fcard{border-radius:16px;border:2px solid var(--gold);background:linear-gradient(160deg,#2a2308,#0d0f0a 60%);padding:14px;text-align:center}
+.fcard .rt{font-size:34px;font-weight:950;color:var(--gold);line-height:1}.fcard .nm{font-weight:900;font-size:15px;margin:4px 0}
+.st{display:flex;justify-content:space-between;padding:7px 10px;border-radius:8px;font-size:13px;font-weight:800;background:rgba(255,255,255,.05);margin-top:5px;cursor:default;border:1px solid transparent}
+.st.pick{cursor:pointer}.st.pick:hover{border-color:var(--g);background:rgba(66,255,136,.1)}.st.win{background:rgba(66,255,136,.2);border-color:var(--g)}.st.lose{background:rgba(255,77,94,.15)}
+.tl{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.tl .it{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:11px;border:1px solid var(--ln);background:rgba(255,255,255,.04);cursor:pointer;font-size:14px;font-weight:700}
+.tl .it.sel{border-color:var(--g);background:rgba(66,255,136,.1)}.tl .it .n{width:26px;height:26px;border-radius:50%;background:#161c1f;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.tl .it.ok{border-color:var(--g)}.tl .it.no{border-color:var(--red)}.tl .it .yr{margin-left:auto;font-size:12px;color:var(--gold);font-weight:900}
+.kb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:560px;margin:14px auto}
+.kb button{width:38px;height:42px;border-radius:8px;border:1px solid var(--ln);background:#12181b;font-weight:900;cursor:pointer}.kb button:hover:not(:disabled){border-color:var(--g)}.kb button.ok{background:rgba(66,255,136,.2);border-color:var(--g)}.kb button.no{background:rgba(255,77,94,.15);opacity:.5}
+.word{font-size:clamp(24px,5vw,38px);font-weight:950;letter-spacing:6px;text-align:center;margin:18px 0;word-break:break-word}
+.flag{width:min(240px,70%);aspect-ratio:3/2;object-fit:cover;border-radius:10px;border:1px solid var(--ln);display:block;margin:10px auto;background:#111}
+.teamrow{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid transparent;font-size:13px;font-weight:800;margin-bottom:6px}
+.teamrow.me{border-color:var(--g);background:rgba(66,255,136,.08)}.teamrow.out{opacity:.45}
+.match{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:9px;background:rgba(255,255,255,.04);font-size:13px;font-weight:800;margin-bottom:6px;border:1px solid transparent}.match.me{border-color:var(--g)}
+.stage{margin:14px 0 6px;font-size:11px;font-weight:900;letter-spacing:1.5px;color:var(--mu)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(30px);opacity:0;background:#0c1417;border:1px solid rgba(66,255,136,.5);color:#fff;padding:12px 20px;border-radius:12px;font-size:13px;font-weight:800;z-index:300;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:250}
+footer{text-align:center;padding:38px 20px 28px;background:rgba(0,0,0,.78);border-top:1px solid var(--ln);color:#777;font-size:12px}footer b{color:var(--g)}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}.nav-links{display:none}.burger{display:block;margin-left:auto}.xpbar{display:none}}
+@media(max-width:600px){.g2,.g3,.g4,.opts{grid-template-columns:1fr}.card{padding:18px}.hud{grid-template-columns:repeat(2,1fr)}.xpbox span.nm{display:none}}
+</style>
+</head>
+<body>
+<nav class="top">
+ <a class="logo" href="#/home">⚽ FOOTBALL <span>GAMES</span></a>
+ <div class="nav-links">
+  <a class="nl" href="#/home" data-r="home">Inicio</a>
+  <button class="nl" id="gmBtn">Juegos ▾</button>
+  <a class="nl" href="#/diario" data-r="diario">🗓️ Reto del día</a>
+  <a class="nl" href="#/perfil" data-r="perfil">🏅 Perfil</a>
+ </div>
+ <a class="xpbox" href="#/perfil" title="Tu nivel"><span class="lvl" id="lvlTxt">NIV 1</span><div class="xpbar"><i id="xpFill"></i></div><span id="xpTxt" class="nm">0 XP</span></a>
+ <button class="burger" id="burger" aria-label="Menú">☰</button>
+</nav>
+<div id="menu"></div>
+<main id="app"></main>
+<footer>⚽ <b>FOOTBALL GAMES Simulator</b><br><br>Una experiencia futbolística creada para los amantes del deporte.<div style="margin-top:14px;color:#999">© 2026 YoSoyAnthony. Todos los derechos reservados.</div></footer>
+<div class="toast" id="toast"></div>
+<canvas id="conf"></canvas>
+<script>
+'use strict';
+/* =========================================================
+   NÚCLEO: utilidades, guardado, XP, logros, sonido, router
+========================================================= */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const seeded=seed=>{let t=seed>>>0;return()=>{t+=0x6D2B79F5;let r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return((r^r>>>14)>>>0)/4294967296}};
+const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+/* ---------- Guardado ---------- */
+const KEY='fg_v2';
+const Store={
+  data:null,
+  load(){let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+    this.data=Object.assign({xp:0,games:{},badges:{},lb:{},flags:{},days:[],career:null,pred:null,sound:true},d||{});},
+  save(){try{localStorage.setItem(KEY,JSON.stringify(this.data))}catch(e){}}
+};
+Store.load();
+
+/* ---------- Timers (se limpian al cambiar de página) ---------- */
+const Timers=new Set();
+const T={
+  out(f,ms){const id=setTimeout(()=>{Timers.delete(id);f()},ms);Timers.add(id);return id},
+  every(f,ms){const id=setInterval(f,ms);Timers.add(id);return id},
+  stop(id){clearTimeout(id);clearInterval(id);Timers.delete(id)},
+  all(){Timers.forEach(i=>{clearTimeout(i);clearInterval(i)});Timers.clear()}
+};
+
+/* ---------- Toast, sonido, confeti ---------- */
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
+let AC=null;
+function beep(kind){
+  if(!Store.data.sound)return;
+  try{
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+    const seq={ok:[[523,.09],[659,.09],[784,.14]],no:[[220,.18],[150,.22]],tick:[[900,.025]],win:[[523,.1],[659,.1],[784,.1],[1046,.25]],kick:[[180,.07]],lose:[[300,.15],[220,.15],[160,.3]]}[kind]||[];
+    let t=AC.currentTime;
+    seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=kind==='no'||kind==='lose'?'sawtooth':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d});
+  }catch(e){}
+}
+function confetti(){
+  const c=$('#conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const P=Array.from({length:140},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,v:2+Math.random()*4,s:4+Math.random()*6,r:Math.random()*6,c:pick(['#42ff88','#ffd84a','#fff','#4da3ff','#ff4d5e'])}));
+  let n=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.r+=.05)*1.4;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.s,p.s*.6)});if(++n<170)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})();
+}
+
+/* ---------- XP, niveles y logros ---------- */
+const lvl=xp=>Math.floor(Math.sqrt(xp/40))+1;
+const lvlStart=l=>(l-1)*(l-1)*40;
+function renderXP(){
+  const xp=Store.data.xp,l=lvl(xp),a=lvlStart(l),b=lvlStart(l+1);
+  $('#lvlTxt').textContent='NIV '+l;$('#xpFill').style.width=Math.round((xp-a)/(b-a)*100)+'%';$('#xpTxt').textContent=xp+' XP';
+}
+function addXP(n){
+  const d=Store.data,before=lvl(d.xp);d.xp+=Math.max(0,Math.round(n));
+  if(lvl(d.xp)>before){toast('⭐ ¡Subes al nivel '+lvl(d.xp)+'!');confetti()}
+  Store.save();renderXP();checkBadges();
+}
+function flag(n){if(!Store.data.flags[n]){Store.data.flags[n]=1;Store.save();checkBadges()}}
+const GAMES=[];
+const reg=g=>GAMES.push(g);
+const BADGES=[
+ {id:'first',i:'🎮',n:'Debutante',d:'Termina tu primer juego',f:s=>Object.keys(s.games).length>=1},
+ {id:'six',i:'🧭',n:'Explorador',d:'Prueba 6 juegos distintos',f:s=>Object.keys(s.games).length>=6},
+ {id:'all',i:'🏟️',n:'Abonado de por vida',d:'Prueba todos los juegos con récord',f:s=>GAMES.filter(g=>g.rec).every(g=>s.games[g.id])},
+ {id:'l5',i:'⭐',n:'Titular',d:'Llega al nivel 5',f:s=>lvl(s.xp)>=5},
+ {id:'l10',i:'🌟',n:'Crack',d:'Llega al nivel 10',f:s=>lvl(s.xp)>=10},
+ {id:'ruleta',i:'🎡',n:'Rey de la ruleta',d:'45+ puntos en la ruleta',f:s=>(s.games.ruleta?.best||0)>=45},
+ {id:'trivia',i:'⏱️',n:'Relámpago',d:'20+ aciertos en Contrarreloj',f:s=>(s.games.trivia?.best||0)>=20},
+ {id:'mm',i:'📈',n:'Ojo clínico',d:'Racha de 10 en Más o Menos',f:s=>(s.games.masmenos?.best||0)>=10},
+ {id:'pen',i:'🥅',n:'Sangre fría',d:'Gana una tanda de penales',f:s=>!!s.flags.penWin},
+ {id:'pen5',i:'🎯',n:'Francotirador',d:'Marca 5 de 5 en los penales',f:s=>!!s.flags.pen5},
+ {id:'who',i:'🕵️',n:'Detective',d:'Adivina un jugador con la 1ª pista',f:s=>!!s.flags.who1},
+ {id:'hang',i:'🔤',n:'Letrado',d:'Gana el ahorcado sin fallar',f:s=>!!s.flags.hang0},
+ {id:'mem',i:'🧠',n:'Memoria de elefante',d:'Memoria en menos de 20 movimientos',f:s=>(s.games.memoria?.best||999)<=20&&!!s.games.memoria},
+ {id:'car',i:'👴',n:'Leyenda viva',d:'Retira a un jugador en Carrera',f:s=>!!s.flags.retired},
+ {id:'cup',i:'🏆',n:'Campeón del mundo',d:'Gana el Mundial simulado con tu equipo',f:s=>!!s.flags.cup},
+ {id:'day3',i:'🗓️',n:'Constante',d:'Juega 3 retos del día',f:s=>s.days.length>=3},
+ {id:'pred',i:'🔮',n:'Visionario',d:'Guarda una predicción de temporada',f:s=>!!s.flags.pred},
+ {id:'cards',i:'🃏',n:'Coleccionista',d:'Gana un duelo de cartas',f:s=>!!s.flags.cards}
+];
+function checkBadges(){
+  const s=Store.data;let n=0;
+  BADGES.forEach(b=>{if(!s.badges[b.id]&&b.f(s)){s.badges[b.id]=Date.now();n++;toast('🏅 Logro: '+b.n);}});
+  if(n)Store.save();
+}
+/* Guarda el resultado de un juego: récord, top 5 local y XP */
+function finish(id,score,o={}){
+  const s=Store.data,g=s.games[id]||(s.games[id]={played:0,best:null,total:0});
+  g.played++;g.total+=score;
+  const isBest=g.best===null||(o.low?score<g.best:score>g.best);
+  if(isBest)g.best=score;
+  const lb=s.lb[id]||(s.lb[id]=[]);lb.push({s:score,d:todayKey()});lb.sort((a,b)=>o.low?a.s-b.s:b.s-a.s);s.lb[id]=lb.slice(0,5);
+  const xp=o.xp??clamp(Math.round(6+score*(o.k||1)),5,70);
+  Store.save();addXP(xp);
+  if(isBest&&g.played>1)toast('🔥 ¡Nuevo récord!');
+  return{isBest,xp};
+}
+const gameById=id=>GAMES.find(g=>g.id===id);
+const bestOf=id=>{const b=Store.data.games[id]?.best;return b==null?'—':b};
+
+/* ---------- Pantallas comunes ---------- */
+function intro(box,g,rules,start,extra=''){
+  box.innerHTML=`<div class="card center"><div class="big">${g.i}</div><h2>${esc(g.t)}</h2><p class="mut">${esc(g.d)}</p>
+  <ul class="rules">${rules.map(r=>`<li>${r}</li>`).join('')}</ul>${extra}
+  <div class="row c"><button class="btn pri" id="goBtn">▶ JUGAR</button></div>
+  <p class="mut sm" style="margin-top:14px">Tu récord: <b class="g">${bestOf(g.id)}</b>${g.unit?' '+g.unit:''}</p></div>`;
+  $('#goBtn',box).onclick=()=>{beep('tick');start()};
+}
+function endScreen(box,g,o){
+  const r=o.noRecord?{xp:o.xp||10,isBest:false}:finish(g.id,o.score,{xp:o.xp,low:o.low,k:o.k});
+  if(o.win)confetti();
+  box.innerHTML=`<div class="card center"><div class="big">${o.icon||'🏁'}</div><h2>${esc(o.title)}</h2>
+  ${o.noRecord?'':`<div class="big g" style="font-size:54px;margin:8px 0">${esc(o.score)}${g.unit?`<small style="font-size:16px"> ${g.unit}</small>`:''}</div>`}
+  ${r.isBest&&!o.noRecord?'<p class="gold" style="font-weight:900">🔥 ¡NUEVO RÉCORD!</p>':''}
+  <p class="mut">${(o.lines||[]).map(esc).join('<br>')}</p>
+  <p class="g sm" style="margin-top:8px;font-weight:900">+${r.xp} XP</p>
+  <div class="row c" style="margin-top:18px"><button class="btn pri" id="againBtn">↻ Jugar otra vez</button><a class="btn" href="#/home" style="text-decoration:none">🏠 Inicio</a></div></div>`;
+  $('#againBtn',box).onclick=o.again;
+}
+const hudHTML=a=>`<div class="hud">${a.map(([id,l,v,c])=>`<div class="kpi"><b class="${c||''}" id="${id}">${v}</b><span>${l}</span></div>`).join('')}</div>`;
+
+/* ---------- Router ---------- */
+let cleanup=null;
+function route(){
+  const id=(location.hash.replace(/^#\/?/,'')||'home').split('?')[0];
+  T.all();if(cleanup){try{cleanup()}catch(e){}cleanup=null}
+  $('#menu').classList.remove('open');
+  const app=$('#app');app.innerHTML='';window.scrollTo(0,0);
+  const g=gameById(id);
+  try{
+    if(id==='perfil')Perfil(app);
+    else if(g){
+      app.innerHTML=`<div class="ghead"><span style="font-size:28px">${g.i}</span><b>${esc(g.t)}</b><a class="back" href="#/home">← Volver al inicio</a></div><div id="gbox"></div>`;
+      cleanup=g.mount($('#gbox'),g)||null;
+    }else Home(app);
+  }catch(e){console.error(e);app.innerHTML='<div class="card center"><h2>Ups…</h2><p class="mut">Algo falló al cargar esta sección. Vuelve al inicio.</p><a class="btn pri" href="#/home" style="text-decoration:none">Inicio</a></div>'}
+  $$('.nl[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===id||(id==='home'&&a.dataset.r==='home')));
+  document.title=(g?g.t+' | ':'')+'⚽ FOOTBALL GAMES Simulator';
+}
+/* =========================================================
+   DATOS: preguntas, rankings, jugadores, banderas, etc.
+   (La respuesta correcta va siempre primero; se mezcla al jugar.)
+========================================================= */
+const QB=[];
+const q=(l,c,t,a,b,d,e)=>QB.push({l,c,t,a:[a,b,d,e]});
+/* ---- 1 PUNTO ---- */
+q(1,'MUNDIALES','¿Qué selección ganó el Mundial de 2018?','Francia','Croacia','Alemania','Brasil');
+q(1,'REGLAS','¿Cuántos jugadores tiene un equipo en el campo?','11','9','10','12');
+q(1,'MUNDIALES','¿Qué país ganó el Mundial de 2022?','Argentina','Francia','Brasil','España');
+q(1,'CLUBES','¿Qué club juega en el Santiago Bernabéu?','Real Madrid','Barcelona','Sevilla','Valencia');
+q(1,'MUNDIALES','¿Qué selección ganó el Mundial de 2010?','España','Países Bajos','Alemania','Italia');
+q(1,'JUGADORES','¿Quién es conocido como "La Pulga"?','Lionel Messi','Cristiano Ronaldo','Neymar','Luis Suárez');
+q(1,'EUROCOPA','¿Qué país ganó la Eurocopa 2016?','Portugal','Francia','Alemania','España');
+q(1,'SUDAMÉRICA','¿Qué torneo disputan las selecciones sudamericanas?','Copa América','Copa Oro','Eurocopa','Nations League');
+q(1,'REGLAS','¿Cuántos minutos dura normalmente un partido?','90','80','100','120');
+q(1,'SELECCIONES','¿Qué selección es conocida como "La Albiceleste"?','Argentina','Uruguay','Paraguay','México');
+q(1,'SELECCIONES','¿Qué selección es conocida como "La Canarinha"?','Brasil','Argentina','Uruguay','Chile');
+q(1,'CLUBES','¿De qué país es el FC Barcelona?','España','Italia','Francia','Portugal');
+q(1,'REGLAS','¿Cuántos puntos vale una victoria en una liga habitual?','3','1','2','4');
+q(1,'REGLAS','¿Qué tarjeta significa expulsión?','Roja','Amarilla','Azul','Verde');
+q(1,'MUNDIALES','¿Qué selección ganó el Mundial de 2014?','Alemania','Argentina','Brasil','Países Bajos');
+q(1,'CLUBES','¿En qué país juega como local el Manchester United?','Inglaterra','Escocia','Alemania','Irlanda');
+q(1,'JUGADORES','¿Qué jugador es famoso por el apodo CR7?','Cristiano Ronaldo','Kylian Mbappé','Karim Benzema','Erling Haaland');
+q(1,'MUNDIAL FEM.','¿Qué selección ganó el Mundial femenino de 2023?','España','Estados Unidos','Inglaterra','Suecia');
+q(1,'CHAMPIONS','¿Cómo se llama el torneo de clubes más importante de Europa?','Champions League','Copa Libertadores','Copa América','Europa League');
+q(1,'MUNDIALES','¿Qué país ganó el Mundial de 2006?','Italia','Francia','Alemania','Brasil');
+q(1,'POSICIONES','¿Qué posición ocupa el jugador que intenta evitar los goles con las manos?','Portero','Delantero','Extremo','Mediocentro');
+q(1,'CLUBES','¿Qué club juega sus partidos como local en Anfield?','Liverpool','Arsenal','Chelsea','Everton');
+q(1,'MUNDIALES','¿Qué país organizó el Mundial de 2022?','Catar','Rusia','Japón','Sudáfrica');
+q(1,'REGLAS','¿Cuántos tiempos tiene un partido normal?','Dos','Uno','Tres','Cuatro');
+q(1,'CLUBES','¿Cómo se llama el estadio del Boca Juniors?','La Bombonera','El Monumental','Maracaná','Centenario');
+q(1,'ESTADIOS','¿En qué ciudad está el estadio Maracaná?','Río de Janeiro','São Paulo','Buenos Aires','Lima');
+q(1,'CLUBES','¿Qué club juega en el Camp Nou?','FC Barcelona','Real Madrid','Atlético de Madrid','Valencia');
+q(1,'CLUBES','¿Qué club juega en Old Trafford?','Manchester United','Manchester City','Liverpool','Leeds United');
+q(1,'JUGADORES','¿De qué país es Neymar?','Brasil','Argentina','Portugal','España');
+q(1,'JUGADORES','¿De qué país es Kylian Mbappé?','Francia','Bélgica','Marruecos','Senegal');
+q(1,'JUGADORES','¿De qué país es Erling Haaland?','Noruega','Suecia','Dinamarca','Alemania');
+q(1,'JUGADORES','¿De qué país es Mohamed Salah?','Egipto','Marruecos','Argelia','Arabia Saudita');
+q(1,'SELECCIONES','¿Qué selección es conocida como "Les Bleus"?','Francia','Italia','Bélgica','Inglaterra');
+q(1,'SELECCIONES','¿Qué selección es conocida como "La Mannschaft"?','Alemania','Austria','Suiza','Países Bajos');
+q(1,'SELECCIONES','¿Qué selección es conocida como los "Azzurri"?','Italia','Francia','Grecia','Uruguay');
+q(1,'MUNDIALES','¿Cada cuántos años se juega el Mundial masculino?','4','2','3','5');
+q(1,'CLUBES','¿Qué equipo es el gran rival ciudadano del Real Madrid?','Atlético de Madrid','Getafe','Rayo Vallecano','Sevilla');
+q(1,'MUNDIALES','¿Cómo terminó la final de Catar 2022 tras 120 minutos?','3-3','2-2','1-1','0-0');
+q(1,'REGLAS','¿Cómo se llama marcar tres goles en un mismo partido?','Hat-trick','Doblete','Póker','Manita');
+/* ---- 2 PUNTOS ---- */
+q(2,'CARRERAS','¿Qué jugador ganó la Champions con Manchester United y Real Madrid?','Cristiano Ronaldo','Karim Benzema','Luka Modrić','Toni Kroos');
+q(2,'MUNDIALES','¿Qué selección perdió la final del Mundial 2018?','Croacia','Bélgica','Inglaterra','Brasil');
+q(2,'CHAMPIONS','¿Qué club ganó la Champions League 2012?','Chelsea','Inter','Barcelona','Manchester United');
+q(2,'PREMIOS','¿Quién ganó el Balón de Oro en 2007?','Kaká','Cristiano Ronaldo','Lionel Messi','Ronaldinho');
+q(2,'LEYENDAS','¿Qué delantero fue conocido como "El Fenómeno"?','Ronaldo Nazário','Romário','Adriano','Bebeto');
+q(2,'EUROCOPA','¿Qué selección ganó la Eurocopa 2020 (jugada en 2021)?','Italia','Inglaterra','España','Portugal');
+q(2,'PREMIOS','¿Quién ganó el Balón de Oro en 2018?','Luka Modrić','Cristiano Ronaldo','Lionel Messi','Neymar');
+q(2,'CHAMPIONS','¿Qué club ganó la Champions League en 2013?','Bayern Múnich','Borussia Dortmund','Real Madrid','Barcelona');
+q(2,'MUNDIALES','¿Quién marcó el gol de España en la final del Mundial 2010?','Andrés Iniesta','David Villa','Fernando Torres','Xavi');
+q(2,'SUDAMÉRICA','¿Qué selección ganó la Copa América 2021?','Argentina','Brasil','Chile','Uruguay');
+q(2,'EUROCOPA','¿En qué año ganó España su primera Eurocopa?','1964','1984','2008','2012');
+q(2,'MUNDIALES','¿Qué selección fue subcampeona del Mundial de 2014?','Argentina','Brasil','Alemania','Países Bajos');
+q(2,'INGLATERRA','¿Qué club ganó la primera Premier League (1992-93)?','Manchester United','Arsenal','Blackburn Rovers','Liverpool');
+q(2,'EUROCOPA','¿Quién marcó el gol decisivo en la final de la Eurocopa 2016?','Éder','Cristiano Ronaldo','Nani','Renato Sanches');
+q(2,'MUNDIALES','¿Qué selección eliminó a Brasil en cuartos del Mundial 2006?','Francia','Alemania','Italia','Portugal');
+q(2,'CHAMPIONS','¿Qué club ganó la Champions League de 2019?','Liverpool','Tottenham','Ajax','Manchester City');
+q(2,'SUDAMÉRICA','¿Qué país ganó la Copa América de 2015?','Chile','Argentina','Brasil','Colombia');
+q(2,'MUNDIALES','¿Qué portero fue titular de España en la final del Mundial 2010?','Iker Casillas','David de Gea','Pepe Reina','Víctor Valdés');
+q(2,'CHAMPIONS','¿Qué club remontó un 3-0 al Milan en la final de 2005?','Liverpool','Chelsea','Manchester United','Barcelona');
+q(2,'EUROCOPA','¿Qué selección ganó la Eurocopa de 2004?','Grecia','Portugal','República Checa','Francia');
+q(2,'MUNDIALES','¿Quién marcó el gol más rápido en la historia de los Mundiales (11 segundos)?','Hakan Şükür','Miroslav Klose','Ronaldo Nazário','Pelé');
+q(2,'SUDAMÉRICA','¿Qué club ganó la Copa Libertadores de 2018?','River Plate','Boca Juniors','Grêmio','Palmeiras');
+q(2,'MUNDIALES','¿Qué selección derrotó a Argentina en la final de 1990?','Alemania Occidental','Italia','Brasil','Inglaterra');
+q(2,'MUNDIALES','¿Quién ganó la Bota de Oro del Mundial 2022?','Kylian Mbappé','Lionel Messi','Olivier Giroud','Julián Álvarez');
+q(2,'CHAMPIONS','¿Qué club ganó la Champions League de 2023?','Manchester City','Inter','Real Madrid','Bayern Múnich');
+q(2,'EUROCOPA','¿Qué selección ganó la Eurocopa 2024?','España','Inglaterra','Francia','Italia');
+q(2,'SUDAMÉRICA','¿Qué selección ganó la Copa América 2024?','Argentina','Colombia','Brasil','Uruguay');
+q(2,'CHAMPIONS','¿Qué club tiene más Copas de Europa/Champions League?','Real Madrid','AC Milan','Bayern Múnich','Liverpool');
+q(2,'MUNDIALES','¿Con qué marcador ganó Francia la final del Mundial 1998?','3-0','2-0','3-1','1-0');
+q(2,'MUNDIALES','¿Quién marcó el gol de la final del Mundial 2014?','Mario Götze','Thomas Müller','Miroslav Klose','Toni Kroos');
+q(2,'MUNDIALES','¿Qué selección ganó el Mundial de 2002?','Brasil','Alemania','Turquía','Corea del Sur');
+q(2,'MUNDIALES','¿Cómo terminó la semifinal Brasil-Alemania del Mundial 2014?','1-7','0-3','2-2','1-3');
+q(2,'MUNDIALES','¿Qué selección fue la gran sorpresa semifinalista del Mundial 2022?','Marruecos','Croacia','Japón','Senegal');
+q(2,'ENTRENADORES','¿Qué entrenador ganó la Champions con el Barcelona en 2009 y 2011?','Pep Guardiola','Luis Enrique','Frank Rijkaard','Ernesto Valverde');
+q(2,'ARGENTINA','¿Quién es el máximo goleador histórico de la selección de Argentina?','Lionel Messi','Gabriel Batistuta','Sergio Agüero','Diego Maradona');
+/* ---- 3 PUNTOS ---- */
+q(3,'MUNDIALES','¿Quién fue el máximo goleador del Mundial de 1990?','Salvatore Schillaci','Gary Lineker','Diego Maradona','Roger Milla');
+q(3,'CARRERAS','¿Qué jugador ganó la Champions con Ajax, Real Madrid y AC Milan?','Clarence Seedorf','Edgar Davids','Patrick Kluivert','Ruud Gullit');
+q(3,'HISTORIA','¿Qué selección ganó el Mundial de 1966?','Inglaterra','Brasil','Alemania','Argentina');
+q(3,'CHAMPIONS','¿Qué club ganó la primera Copa de Europa (1955-56)?','Real Madrid','AC Milan','Benfica','Barcelona');
+q(3,'LEYENDAS','¿Quién marcó el famoso gol de "La Mano de Dios"?','Diego Maradona','Pelé','Johan Cruyff','Zico');
+q(3,'HISTORIA','¿Qué país organizó el Mundial de 1970?','México','Brasil','Italia','Argentina');
+q(3,'MUNDIALES','¿Quién fue Bota de Oro del Mundial de 2014?','James Rodríguez','Thomas Müller','Lionel Messi','Neymar');
+q(3,'HISTORIA','¿Qué selección ganó el Mundial de 1954 ("Milagro de Berna")?','Alemania Occidental','Hungría','Brasil','Uruguay');
+q(3,'MUNDIALES','¿Quién marcó los dos goles de Brasil en la final del Mundial 2002?','Ronaldo Nazário','Rivaldo','Ronaldinho','Cafu');
+q(3,'HISTORIA','¿Qué selección ganó el primer Mundial, en 1930?','Uruguay','Argentina','Italia','Brasil');
+q(3,'MUNDIALES','¿Quién fue el máximo goleador del Mundial de 2006?','Miroslav Klose','Ronaldo Nazário','Thierry Henry','Zinedine Zidane');
+q(3,'CHAMPIONS','¿Qué equipo ganó la Copa de Europa de 1991?','Estrella Roja','Olympique de Marsella','AC Milan','Barcelona');
+q(3,'EUROCOPA','¿Qué país fue subcampeón de la Eurocopa de 1996?','República Checa','Alemania','Francia','Inglaterra');
+q(3,'EUROCOPA','¿Quién marcó el gol de oro en la final de la Eurocopa 2000?','David Trezeguet','Thierry Henry','Zinedine Zidane','Sylvain Wiltord');
+q(3,'SUDAMÉRICA','¿Qué club ganó la Copa Libertadores de 2013?','Atlético Mineiro','Olimpia','Boca Juniors','Corinthians');
+q(3,'MUNDIALES','¿Qué selección terminó tercera en el Mundial de 1998?','Croacia','Países Bajos','Brasil','Italia');
+q(3,'ENTRENADORES','¿Qué entrenador dirigió al Porto campeón de la Champions en 2004?','José Mourinho','Rafael Benítez','Carlo Ancelotti','Ottmar Hitzfeld');
+q(3,'EUROCOPA','¿Qué país ganó la Eurocopa de 1988?','Países Bajos','Unión Soviética','Alemania Occidental','Italia');
+q(3,'MUNDIALES','¿Cómo terminó la final del Mundial 1994 tras la prórroga, antes de los penales?','0-0','1-0','2-1','1-1');
+q(3,'HISTORIA','¿Qué club ganó la Recopa de Europa de 1994 al vencer al Parma?','Arsenal','Chelsea','Barcelona','Manchester United');
+q(3,'EUROCOPA','¿Quién fue el máximo goleador de la Eurocopa 2004?','Milan Baroš','Wayne Rooney','Ruud van Nistelrooy','Zlatan Ibrahimović');
+q(3,'MUNDIALES','¿Qué selección eliminó a Brasil en el Mundial de 1982?','Italia','Argentina','Alemania Occidental','Francia');
+q(3,'CHAMPIONS','¿Qué club ganó la Champions League de 2004?','FC Porto','AS Monaco','Deportivo La Coruña','Chelsea');
+q(3,'PREMIOS','¿Quién recibió el Balón de Oro de 1995?','George Weah','Jürgen Klinsmann','Paolo Maldini','Roberto Baggio');
+q(3,'MUNDIALES','¿Quién anotó 13 goles en un solo Mundial (Suecia 1958), un récord?','Just Fontaine','Pelé','Gerd Müller','Eusébio');
+q(3,'PREMIOS','¿Quién ganó el primer Balón de Oro, en 1956?','Stanley Matthews','Alfredo Di Stéfano','Raymond Kopa','Lev Yashin');
+q(3,'HISTORIA','¿Qué país organizó el Mundial de 1986?','México','Argentina','España','Italia');
+q(3,'EUROCOPA','¿Qué selección ganó la primera Eurocopa, en 1960?','Unión Soviética','Yugoslavia','España','Checoslovaquia');
+q(3,'MUNDIALES','¿Quién era el máximo goleador histórico de los Mundiales hasta Catar 2022?','Miroslav Klose','Ronaldo Nazário','Gerd Müller','Lionel Messi');
+q(3,'MUNDIALES','¿Quién ganó la Bota de Oro del Mundial 1986 con 6 goles?','Gary Lineker','Diego Maradona','Jorge Valdano','Emilio Butragueño');
+q(3,'HISTORIA','¿Qué selección ganó el Mundial de 1978?','Argentina','Países Bajos','Brasil','Italia');
+q(3,'HISTORIA','¿Qué selección ganó el Mundial de 1974?','Alemania Occidental','Países Bajos','Polonia','Brasil');
+q(3,'HISTORIA','¿Qué selección ganó el Maracanazo de 1950 en el estadio Maracaná?','Uruguay','Brasil','Argentina','España');
+q(3,'MUNDIALES','¿Quién fue el mejor jugador (Balón de Oro) del Mundial 2010?','Diego Forlán','Wesley Sneijder','Andrés Iniesta','David Villa');
+q(3,'MUNDIALES','¿Quién fue elegido mejor jugador del Mundial 1994?','Romário','Roberto Baggio','Hristo Stóichkov','Dunga');
+q(3,'PREMIOS','¿Quién fue el único portero en ganar el Balón de Oro (1963)?','Lev Yashin','Gordon Banks','Dino Zoff','Gianluigi Buffon');
+
+/* ---------- Rankings (más o menos / ordena) ---------- */
+const RANKS=[
+ {id:'mundiales',t:'Mundiales ganados (hasta Catar 2022)',u:'títulos',d:[['Brasil',5],['Alemania',4],['Italia',4],['Argentina',3],['Francia',2],['Uruguay',2],['Inglaterra',1],['España',1]]},
+ {id:'champions',t:'Copas de Europa/Champions (hasta 2024)',u:'títulos',d:[['Real Madrid',15],['AC Milan',7],['Bayern Múnich',6],['Liverpool',6],['FC Barcelona',5],['Ajax',4],['Inter',3],['Manchester United',3],['Juventus',2],['Benfica',2],['FC Porto',2],['Chelsea',2],['Manchester City',1],['Borussia Dortmund',1]]},
+ {id:'golesmundial',t:'Goles en Mundiales (jugadores retirados)',u:'goles',d:[['Miroslav Klose',16],['Ronaldo Nazário',15],['Gerd Müller',14],['Just Fontaine',13],['Pelé',12],['Jürgen Klinsmann',11],['Sándor Kocsis',11],['Gabriel Batistuta',10],['Gary Lineker',10],['Teófilo Cubillas',10],['Diego Maradona',8],['Zinedine Zidane',5]]},
+ {id:'balones',t:'Balones de Oro (hasta 2023)',u:'balones',d:[['Lionel Messi',8],['Cristiano Ronaldo',5],['Michel Platini',3],['Johan Cruyff',3],['Marco van Basten',3],['Franz Beckenbauer',2],['Alfredo Di Stéfano',2],['Ronaldo Nazário',2],['Karl-Heinz Rummenigge',2],['Zinedine Zidane',1],['Kaká',1],['Ronaldinho',1]]},
+ {id:'copaamerica',t:'Copas América ganadas (hasta 2024)',u:'títulos',d:[['Argentina',16],['Uruguay',15],['Brasil',9],['Chile',2],['Paraguay',2],['Perú',2],['Colombia',1],['Bolivia',1]]},
+ {id:'eurocopas',t:'Eurocopas ganadas (hasta 2024)',u:'títulos',d:[['España',4],['Alemania',3],['Italia',2],['Francia',2],['Países Bajos',1],['Portugal',1],['Grecia',1],['Dinamarca',1]]}
+];
+
+/* ---------- ¿Quién es? (pistas de menos a más fáciles) ---------- */
+const PLAYERS=[
+ ['Lionel Messi',['Messi','Leo'],'Nací en Rosario, Argentina.','Soy delantero y mi dorsal más famoso es el 10.','Pasé más de 20 años ligado al FC Barcelona, desde juvenil.','Gané el Mundial de 2022 con mi selección.','Tengo 8 Balones de Oro.'],
+ ['Cristiano Ronaldo',['Ronaldo','CR7','Cristiano'],'Nací en la isla de Madeira, Portugal.','Soy delantero y me llaman "El Bicho".','Jugué en Sporting, Manchester United, Real Madrid y Juventus.','Gané la Eurocopa 2016 con mi selección.','Mi marca personal es CR7.'],
+ ['Pelé',['Pele','Edson Arantes do Nascimento'],'Nací en Brasil en 1940.','Jugué la mayor parte de mi carrera en el Santos.','Debuté en un Mundial con solo 17 años.','Gané tres Mundiales con Brasil (1958, 1962 y 1970).','Me apodan "O Rei".'],
+ ['Diego Maradona',['Maradona','Diego','Pelusa'],'Nací en Villa Fiorito, Argentina.','Jugué en Boca Juniors, Barcelona y Napoli.','Fui capitán de mi selección campeona del mundo en 1986.','Marqué dos goles históricos a Inglaterra en cuartos de final de 1986.','Uno de ellos fue "La Mano de Dios".'],
+ ['Johan Cruyff',['Cruyff','Cruijff'],'Nací en Ámsterdam, Países Bajos.','Jugué en Ajax y en Barcelona.','Llevaba el dorsal 14, algo muy poco habitual.','Fui la gran estrella del "Fútbol Total" de Países Bajos en 1974.','Un famoso giro con el balón lleva mi nombre.'],
+ ['Franz Beckenbauer',['Beckenbauer','Kaiser'],'Nací en Múnich, Alemania.','Jugué como defensa y mi estilo fue el de "líbero" elegante.','Casi toda mi carrera fue en el Bayern Múnich.','Fui campeón del mundo como jugador (1974) y como entrenador (1990).','Me llaman "El Káiser".'],
+ ['Zinedine Zidane',['Zidane','Zizou'],'Nací en Marsella, Francia, de familia argelina.','Soy mediocampista y jugué en Juventus y Real Madrid.','Marqué dos goles de cabeza en la final del Mundial 1998.','Gané el Balón de Oro en 1998.','Terminé mi carrera con un cabezazo en la final de 2006.'],
+ ['Ronaldo Nazário',['Ronaldo Nazario','Nazario','El Fenomeno','Ronaldo'],'Nací en Río de Janeiro, Brasil.','Jugué en PSV, Barcelona, Inter, Real Madrid y Milan.','Sufrí graves lesiones de rodilla que casi acaban mi carrera.','Marqué dos goles en la final del Mundial 2002.','Me apodaron "El Fenómeno".'],
+ ['Ronaldinho',['Ronaldinho Gaucho','Gaucho','Dinho'],'Nací en Porto Alegre, Brasil.','Fui campeón del mundo con Brasil en 2002.','Brillé en el Barcelona entre 2003 y 2008.','Gané el Balón de Oro en 2005.','Siempre jugaba con una sonrisa y regates imposibles.'],
+ ['Thierry Henry',['Henry','Titi'],'Nací en las afueras de París, Francia.','Empecé mi carrera en el Mónaco.','Soy el máximo goleador histórico de un club londinense de rojo.','Gané el Mundial 1998 y la Eurocopa 2000 con Francia.','Jugué en Arsenal y Barcelona.'],
+ ['Xavi Hernández',['Xavi'],'Nací en Terrassa, España.','Soy mediocampista y mi pase era mi mayor arma.','Pasé casi toda mi carrera en el Barcelona.','Gané el Mundial 2010 y dos Eurocopas con España.','Después fui entrenador del Barcelona.'],
+ ['Andrés Iniesta',['Iniesta'],'Nací en Fuentealbilla, Albacete, España.','Soy mediocampista y llevé el 8 en el Barcelona.','Marqué el gol de una final del mundo en el minuto 116.','Ese gol dio a España su único Mundial, en 2010.','Terminé mi carrera en el Vissel Kobe, de Japón.'],
+ ['Iker Casillas',['Casillas','Iker'],'Nací en Móstoles, Madrid, España.','Soy portero y debuté muy joven en el Real Madrid.','Fui capitán de España campeona del mundo en 2010.','Gané tres Champions con el Real Madrid.','Terminé mi carrera en el Oporto.'],
+ ['Gianluigi Buffon',['Buffon','Gigi'],'Nací en Carrara, Italia.','Soy portero y jugué más de 20 años en la élite.','Empecé en el Parma.','Fui campeón del mundo con Italia en 2006.','Pasé casi toda mi carrera en la Juventus.'],
+ ['Paolo Maldini',['Maldini'],'Nací en Milán, Italia.','Soy defensa, hijo de otro gran defensa.','Jugué toda mi carrera en un solo club: el AC Milan.','Gané 5 Copas de Europa/Champions.','Fui capitán del Milan durante años.'],
+ ['Roberto Baggio',['Baggio','Il Divin Codino'],'Nací en Caldogno, Italia.','Jugué en Fiorentina, Juventus, Milan, Inter y Brescia.','Gané el Balón de Oro en 1993.','Mi apodo se debe a mi coleta: "Il Divin Codino".','Fallé el penal decisivo de la final del Mundial 1994.'],
+ ['Michel Platini',['Platini'],'Nací en Joeuf, Francia.','Soy mediocampista ofensivo.','Gané tres Balones de Oro seguidos (1983, 1984 y 1985).','Jugué en la Juventus.','Después fui presidente de la UEFA.'],
+ ['Eusébio',['Eusebio'],'Nací en Mozambique, pero jugué para Portugal.','Soy delantero y me apodaron "La Pantera Negra".','Mi gran club fue el Benfica.','Fui máximo goleador del Mundial 1966 con 9 goles.','Gané el Balón de Oro en 1965.'],
+ ['Alfredo Di Stéfano',['Di Stefano','Alfredo','La Saeta Rubia'],'Nací en Buenos Aires, Argentina.','Jugué para Argentina, Colombia y España.','Me llamaban "La Saeta Rubia".','Fui la gran estrella del Real Madrid de los años 50.','Gané las cinco primeras Copas de Europa con el Real Madrid.'],
+ ['Ferenc Puskás',['Puskas','Puskás','Ferenc'],'Nací en Budapest, Hungría.','Jugué en el Honvéd y en el Real Madrid.','Me llamaban "El Comandante galopante".','Fui la estrella de la "Hungría de Oro" de los años 50.','El premio al mejor gol del año lleva mi apellido.'],
+ ['Lev Yashin',['Yashin','Yashine','Arana Negra'],'Nací en Moscú, Unión Soviética.','Soy portero y siempre vestía de negro.','Me apodaron "La Araña Negra".','Jugué toda mi carrera en el Dinamo de Moscú.','Soy el único portero en ganar el Balón de Oro (1963).'],
+ ['Marco van Basten',['Van Basten','Basten'],'Nací en Utrecht, Países Bajos.','Soy delantero y jugué en Ajax y Milan.','Gané tres Balones de Oro.','Marqué una volea espectacular en la final de la Eurocopa 1988.','Me retiré muy joven por una lesión de tobillo.'],
+ ['Zlatan Ibrahimović',['Ibrahimovic','Zlatan','Ibra'],'Nací en Malmö, Suecia.','Soy delantero y mido casi 1,95 m.','Jugué en Ajax, Juventus, Inter, Barcelona, Milan y PSG, entre otros.','Marcaba golazos con artes marciales y chilenas.','Mi frase favorita habla de un dios en tercera persona.'],
+ ['Wayne Rooney',['Rooney'],'Nací en Liverpool, Inglaterra.','Debuté muy joven en el Everton.','Jugué en Manchester United y DC United.','Soy el máximo goleador histórico del Manchester United.','Fui capitán de Inglaterra.'],
+ ['Francesco Totti',['Totti'],'Nací en Roma, Italia.','Soy delantero/mediapunta.','Jugué toda mi carrera en la Roma.','Me llamaban "Il Capitano".','Gané el Mundial 2006 con Italia.'],
+ ['Andrea Pirlo',['Pirlo'],'Nací en Flero, Italia.','Soy mediocampista, un "regista" de pase largo.','Jugué en Brescia, Inter, Milan y Juventus.','Me apodaron "El Maestro".','Gané el Mundial 2006 con Italia.'],
+ ['Kaká',['Kaka','Ricardo Kaka'],'Nací en Brasilia, Brasil.','Soy mediocampista ofensivo.','Jugué en São Paulo, Milan y Real Madrid.','Fui campeón del mundo con Brasil en 2002.','Gané el Balón de Oro en 2007.'],
+ ['Luka Modrić',['Modric','Luka'],'Nací en Zadar, Croacia.','Soy mediocampista.','Jugué en Dinamo Zagreb, Tottenham y Real Madrid.','Llevé a Croacia a la final del Mundial 2018.','Gané el Balón de Oro en 2018.'],
+ ['Neymar',['Neymar Jr','Ney'],'Nací en Mogi das Cruzes, Brasil.','Soy delantero y mi primer gran club fue el Santos.','Jugué en Barcelona, PSG y Al Hilal.','Con Brasil gané el oro olímpico en 2016.','Formé el trío "MSN" en el Barcelona.'],
+ ['Kylian Mbappé',['Mbappe','Kylian'],'Nací en París, Francia.','Soy delantero muy veloz.','Empecé en el Mónaco y luego fui al PSG.','Gané el Mundial 2018 con solo 19 años.','Hice un triplete en la final del Mundial 2022.'],
+ ['Erling Haaland',['Haaland','Erling'],'Nací en Leeds, Inglaterra, pero juego para Noruega.','Soy delantero y mido casi 1,95 m.','Jugué en Molde, Salzburgo y Borussia Dortmund.','Mi padre también fue futbolista profesional.','Rompí récords de goles con el Manchester City.'],
+ ['Mohamed Salah',['Salah','Mo Salah'],'Nací en Nagrig, Egipto.','Soy extremo derecho.','Jugué en Basilea, Chelsea, Fiorentina y Roma.','Soy ídolo en el Liverpool.','Me apodan "El Faraón egipcio".'],
+ ['Karim Benzema',['Benzema','Karim'],'Nací en Lyon, Francia.','Soy delantero.','Empecé en el Olympique de Lyon.','Fui un pilar del Real Madrid durante 14 años.','Gané el Balón de Oro en 2022.'],
+ ['Luis Suárez',['Suarez','Luis','El Pistolero'],'Nací en Salto, Uruguay.','Soy delantero y jugué en Nacional y Ajax.','Jugué en Liverpool, Barcelona y Atlético de Madrid.','Soy el máximo goleador histórico de la selección de Uruguay.','Me apodan "El Pistolero".'],
+ ['Sergio Ramos',['Ramos','Sergio'],'Nací en Camas, Sevilla, España.','Soy defensa central.','Debuté en el Sevilla y luego fui al Real Madrid.','Marqué el gol del minuto 93 en la final de la Champions 2014.','Fui capitán del Real Madrid y campeón del mundo en 2010.']
+];
+
+/* ---------- Banderas (código ISO de flagcdn) ---------- */
+const FLAGS=[['Argentina','ar'],['Brasil','br'],['Francia','fr'],['Alemania','de'],['España','es'],['Italia','it'],['Inglaterra','gb-eng'],['Portugal','pt'],['Países Bajos','nl'],['Bélgica','be'],['Croacia','hr'],['Uruguay','uy'],['Colombia','co'],['México','mx'],['Estados Unidos','us'],['Japón','jp'],['Corea del Sur','kr'],['Marruecos','ma'],['Senegal','sn'],['Ghana','gh'],['Nigeria','ng'],['Camerún','cm'],['Egipto','eg'],['Argelia','dz'],['Túnez','tn'],['Australia','au'],['Canadá','ca'],['Chile','cl'],['Perú','pe'],['Ecuador','ec'],['Paraguay','py'],['Venezuela','ve'],['Bolivia','bo'],['Costa Rica','cr'],['Honduras','hn'],['Panamá','pa'],['Jamaica','jm'],['Suiza','ch'],['Dinamarca','dk'],['Suecia','se'],['Noruega','no'],['Polonia','pl'],['Serbia','rs'],['Turquía','tr'],['Ucrania','ua'],['Grecia','gr'],['Austria','at'],['República Checa','cz'],['Escocia','gb-sct'],['Gales','gb-wls'],['Irlanda','ie'],['Hungría','hu'],['Rumanía','ro'],['Arabia Saudita','sa'],['Irán','ir'],['Catar','qa'],['Nueva Zelanda','nz'],['Costa de Marfil','ci'],['Sudáfrica','za']];
+
+/* ---------- Línea de tiempo [evento, año] ---------- */
+const EVENTS=[
+ ['Primer Mundial, en Uruguay',1930],['El "Maracanazo": Uruguay vence a Brasil',1950],['El "Milagro de Berna": Alemania Occidental campeona',1954],['Brasil gana su primer Mundial en Suecia',1958],['Inglaterra campeona del mundo en Wembley',1966],['Brasil conquista su tercer Mundial en México',1970],['Alemania Occidental gana el Mundial en casa',1974],['Argentina gana su primer Mundial',1978],['Italia campeona en España',1982],['La "Mano de Dios" y el Mundial de Maradona',1986],['Mundial de Italia, gana Alemania Occidental',1990],['Brasil campeón del mundo en Estados Unidos',1994],['Francia gana su primer Mundial en casa',1998],['Brasil gana el "Mundial del 5" en Corea-Japón',2002],['Italia campeona en Alemania',2006],['España gana su primer Mundial en Sudáfrica',2010],['Alemania golea 7-1 a Brasil y es campeona',2014],['Francia campeona en Rusia',2018],['Argentina campeona en Catar',2022],
+ ['Primera Eurocopa (gana la URSS)',1960],['Grecia sorprende y gana la Eurocopa',2004],['Primer Mundial femenino (gana EE. UU.)',1991],['España gana la Eurocopa en Austria y Suiza',2008],['Portugal gana la Eurocopa en Francia',2016],['Primera Premier League',1992],['Chile gana su primera Copa América',2015],['Primer Balón de Oro (Stanley Matthews)',1956],['Italia gana la Eurocopa jugada en 2021',2020],['Alemania gana la Eurocopa en Inglaterra',1996]
+];
+
+/* ---------- Ahorcado ---------- */
+const WORDS={
+ 'Jugadores':['MESSI','MARADONA','ZIDANE','RONALDINHO','IBRAHIMOVIC','BECKENBAUER','CRUYFF','MALDINI','BUFFON','NEYMAR','HAALAND','MODRIC','BENZEMA','IKER CASILLAS','DI STEFANO','VAN BASTEN','LEWANDOWSKI'],
+ 'Clubes':['BARCELONA','JUVENTUS','LIVERPOOL','ARSENAL','FLAMENGO','BOCA JUNIORS','RIVER PLATE','BAYERN MUNICH','ATLETICO DE MADRID','BORUSSIA DORTMUND','PARIS SAINT GERMAIN','MANCHESTER CITY','AJAX','BENFICA','CHELSEA','NAPOLI'],
+ 'Selecciones':['ARGENTINA','MARRUECOS','ALEMANIA','HOLANDA','URUGUAY','COLOMBIA','CROACIA','SENEGAL','JAPON','PORTUGAL','MEXICO','ECUADOR','BELGICA','INGLATERRA'],
+ 'Fútbol':['FUERA DE JUEGO','TIRO LIBRE','CHILENA','REGATE','PENAL','CORNER','TARJETA ROJA','MEDIOCAMPISTA','DELANTERO','PORTERO','ENTRENADOR','GOL OLIMPICO','TRIPLETE','PRORROGA','MUNDIAL','CAMPEONATO','ESTADIO','HINCHADA','ARBITRO','LATERAL']
+};
+
+/* ---------- Memoria (escudos genéricos con colores de clubes) ---------- */
+const SHIELDS=[['Madrid','#ffffff','#1b1b1b','RM'],['Barça','#a50044','#fdb913','FCB'],['Bayern','#dc052d','#fff','FCB'],['Juve','#111','#fff','JUV'],['Liverpool','#c8102e','#fff','LIV'],['City','#6cabdd','#fff','MCI'],['Boca','#0b3d91','#f7d117','BOC'],['River','#fff','#e4002b','RIV'],['Flamengo','#d4001b','#111','FLA'],['Milan','#e30613','#111','MIL'],['Ajax','#fff','#d2122e','AJX'],['Dortmund','#fde100','#111','BVB']];
+
+/* ---------- Cartas (valoraciones inventadas para el juego) ---------- */
+const CARDS=[
+ ['Messi','DEL',94,96,92,98,34,64],['Cristiano','DEL',92,95,82,88,35,86],['Pelé','DEL',93,95,86,96,50,76],['Maradona','MED',90,92,88,99,45,72],['Cruyff','DEL',92,90,90,96,55,68],['Zidane','MED',74,86,94,94,66,78],['Ronaldo N.','DEL',96,95,78,95,38,84],['Ronaldinho','MED',88,88,92,97,40,70],['Henry','DEL',94,91,82,90,40,78],['Xavi','MED',64,76,98,90,70,66],['Iniesta','MED',76,80,94,96,62,60],['Casillas','POR',60,40,70,50,98,72],['Buffon','POR',56,38,68,48,97,78],['Maldini','DEF',80,52,78,70,97,86],['Beckenbauer','DEF',78,70,90,80,95,84],['Baggio','DEL',76,92,92,94,36,66],['Platini','MED',70,90,95,90,55,70],['Eusébio','DEL',95,94,76,90,45,82],['Di Stéfano','DEL',86,90,90,88,60,86],['Yashin','POR',58,36,66,46,99,80],['Van Basten','DEL',82,95,84,90,36,76],['Zlatan','DEL',72,93,82,86,42,90],['Mbappé','DEL',99,92,80,94,38,80],['Haaland','DEL',92,94,66,80,45,96],['Modrić','MED',80,82,94,92,74,74],['Kaká','MED',92,86,88,92,50,76],['Pirlo','MED',54,84,98,84,70,62],['Sergio Ramos','DEF',78,70,74,64,94,88],['Salah','DEL',94,90,82,92,42,78],['Neymar','DEL',92,86,86,98,32,70]
+];
+
+/* ---------- Mundial simulado: selecciones y fuerza del juego ---------- */
+const NATIONS=[['Argentina','🇦🇷',91],['Francia','🇫🇷',91],['España','🇪🇸',90],['Brasil','🇧🇷',90],['Inglaterra','🏴',89],['Portugal','🇵🇹',87],['Países Bajos','🇳🇱',86],['Alemania','🇩🇪',86],['Italia','🇮🇹',85],['Bélgica','🇧🇪',82],['Uruguay','🇺🇾',83],['Croacia','🇭🇷',82],['Colombia','🇨🇴',82],['Marruecos','🇲🇦',82],['México','🇲🇽',78],['Estados Unidos','🇺🇸',78],['Japón','🇯🇵',78],['Senegal','🇸🇳',77],['Suiza','🇨🇭',77],['Dinamarca','🇩🇰',77],['Corea del Sur','🇰🇷',75],['Ecuador','🇪🇨',75],['Chile','🇨🇱',74],['Nigeria','🇳🇬',74]];
+
+/* ---------- Carrera: clubes, nombres de eventos ---------- */
+const CLUBS=[['Real Madrid','España',95],['FC Barcelona','España',93],['Atlético de Madrid','España',89],['Sevilla','España',80],['Villarreal','España',80],['Athletic Club','España',82],['Real Sociedad','España',81],['Valencia','España',78],['Manchester City','Inglaterra',95],['Liverpool','Inglaterra',93],['Arsenal','Inglaterra',92],['Chelsea','Inglaterra',87],['Manchester United','Inglaterra',86],['Tottenham','Inglaterra',84],['Newcastle','Inglaterra',84],['Aston Villa','Inglaterra',84],['Brighton','Inglaterra',78],['Everton','Inglaterra',75],['Bayern München','Alemania',95],['Bayer Leverkusen','Alemania',89],['Borussia Dortmund','Alemania',87],['RB Leipzig','Alemania',85],['Stuttgart','Alemania',79],['Inter','Italia',92],['Juventus','Italia',89],['AC Milan','Italia',88],['Napoli','Italia',88],['AS Roma','Italia',84],['Atalanta','Italia',84],['Lazio','Italia',83],['Fiorentina','Italia',80],['Paris Saint-Germain','Francia',93],['Monaco','Francia',85],['Marseille','Francia',83],['Lille','Francia',82],['Lyon','Francia',80],['Benfica','Portugal',88],['FC Porto','Portugal',87],['Sporting CP','Portugal',87],['Braga','Portugal',80],['PSV','Países Bajos',86],['Ajax','Países Bajos',84],['Feyenoord','Países Bajos',84],['Flamengo','Brasil',87],['Palmeiras','Brasil',87],['Botafogo','Brasil',81],['River Plate','Argentina',86],['Boca Juniors','Argentina',86],['Racing Club','Argentina',79],['Club América','México',84],['Monterrey','México',83],['Inter Miami','Estados Unidos',82],['LAFC','Estados Unidos',79],['Al Hilal','Arabia Saudita',89],['Al Nassr','Arabia Saudita',87],['Galatasaray','Turquía',84],['Fenerbahçe','Turquía',83],['Celtic','Escocia',81],['Club Brugge','Bélgica',81],['Red Bull Salzburg','Austria',79],['Atlético Nacional','Colombia',77],['Peñarol','Uruguay',78]];
+/* =========================================================
+   JUEGOS A: Ruleta, Contrarreloj, Más o Menos, Ordena, Reto del día
+========================================================= */
+function renderQ(el,Q,order,onPick){
+  el.innerHTML=`<div class="row sb"><span class="chip on">${Q.l} PUNTO${Q.l>1?'S':''}</span><span class="mut sm">${esc(Q.c)}</span></div><p class="q" style="margin-top:14px">${esc(Q.t)}</p><div class="opts">${order.map(i=>`<button class="opt" data-i="${i}">${esc(Q.a[i])}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+  let done=false;
+  $$('.opt',el).forEach(b=>b.onclick=()=>{
+    if(done)return;done=true;const ok=+b.dataset.i===0;
+    $$('.opt',el).forEach(x=>{x.disabled=true;if(+x.dataset.i===0)x.classList.add('ok')});
+    if(!ok)b.classList.add('no');
+    const fb=$('#fb',el);fb.className='fb show '+(ok?'good':'bad');fb.textContent=ok?'¡Correcto!':'Incorrecto. La respuesta era: '+Q.a[0];
+    beep(ok?'ok':'no');onPick(ok);
+  });
+  return{
+    fifty(){if(done)return false;shuffle(order.filter(i=>i!==0)).slice(0,2).forEach(i=>{const b=$('.opt[data-i="'+i+'"]',el);b.disabled=true;b.style.opacity=.25});return true},
+    done:()=>done
+  };
+}
+const ofLevel=(l,used)=>{const p=QB.filter(x=>x.l===l&&!(used&&used.has(x)));return pick(p.length?p:QB.filter(x=>x.l===l))};
+
+/* ---------------- RULETA ---------------- */
+reg({id:'ruleta',t:'Ruleta Futbolera',i:'🎡',cat:'Suerte',unit:'pts',rec:true,d:'Gira la ruleta: te toca una pregunta de 1, 2 o 3 puntos. ¿Cuánto sabes de fútbol?',
+mount(box,g){
+  const MAX=30,VAL=[1,2,3,1,2,3],COL=['#42ff88','#101619','#42ff88','#101619','#42ff88','#101619'];
+  let score,n,streak,best,f50,used,rot=0,busy=false,dead=false,pts=0,cur=null;
+  const start=()=>{score=n=streak=best=0;f50=3;used=new Set();ui()};
+  function draw(th){
+    const cv=$('#cv');if(!cv)return;const x=cv.getContext('2d'),W=cv.width,R=W/2-14;
+    x.clearRect(0,0,W,W);x.save();x.translate(W/2,W/2);
+    x.beginPath();x.arc(0,0,R+10,0,7);x.fillStyle='#c99a42';x.fill();
+    x.rotate(th*Math.PI/180);
+    for(let k=0;k<6;k++){
+      const a0=(k*60-30-90)*Math.PI/180,a1=(k*60+30-90)*Math.PI/180;
+      x.beginPath();x.moveTo(0,0);x.arc(0,0,R,a0,a1);x.closePath();x.fillStyle=COL[k];x.fill();
+      x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=3;x.stroke();
+      x.save();x.rotate(k*60*Math.PI/180);x.fillStyle=k%2?'#fff':'#061009';x.font='900 56px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(VAL[k],0,-R*.66);x.restore();
+    }
+    x.restore();
+  }
+  function ui(){
+    box.innerHTML=hudHTML([['sc','PUNTOS',score,'g'],['qn','PREGUNTA',n+'/'+MAX],['st','RACHA',streak],['f5','COMODINES',f50]])+
+    `<div class="card center"><div class="bar" style="margin-bottom:14px"><i id="pg" style="width:${n/MAX*100}%"></i></div>
+    <div class="wheelwrap"><div class="pointer"></div><canvas id="cv" width="680" height="680"></canvas><div class="hub">⚽</div></div>
+    <button class="btn pri" id="spin">GIRAR RULETA</button><div id="qa" style="margin-top:18px;text-align:left"></div></div>`;
+    draw(rot);$('#spin').onclick=spin;
+  }
+  function upd(){$('#sc').textContent=score;$('#qn').textContent=n+'/'+MAX;$('#st').textContent=streak;$('#f5').textContent=f50;$('#pg').style.width=n/MAX*100+'%'}
+  function spin(){
+    if(busy||n>=MAX)return;busy=true;$('#spin').disabled=true;$('#qa').innerHTML='';
+    const k=rnd(0,5);pts=VAL[k];
+    const cur0=((rot%360)+360)%360,target=-(k*60)+rnd(-17,17);
+    const delta=(((target-cur0)%360)+360)%360,total=rnd(6,8)*360+delta,from=rot,t0=performance.now(),dur=4600;let lastTick=Math.floor(from/60);
+    (function frame(now){
+      if(dead)return;const p=Math.min((now-t0)/dur,1),e=1-Math.pow(1-p,4),th=from+total*e;
+      draw(th);const tk=Math.floor(th/60);if(tk>lastTick){beep('tick');lastTick=tk}
+      if(p<1)requestAnimationFrame(frame);else{rot=from+total;busy=false;ask()}
+    })(t0);
+  }
+  function ask(){
+    cur=ofLevel(pts,used);used.add(cur);
+    $('#qa').innerHTML=`<div id="qb"></div><div class="row c" style="margin-top:14px"><button class="btn sm" id="f50">🎲 50/50</button><button class="btn pri" id="nx" style="display:none">SIGUIENTE →</button></div>`;
+    const R=renderQ($('#qb'),cur,shuffle([0,1,2,3]),ok=>{
+      n++;if(ok){score+=pts;streak++;best=Math.max(best,streak)}else streak=0;upd();$('#f50').style.display='none';
+      const nx=$('#nx');nx.style.display='';nx.textContent=n>=MAX?'VER RESULTADO →':'SIGUIENTE →';nx.onclick=()=>{if(n>=MAX)end();else{$('#qa').innerHTML='';$('#spin').disabled=false}};
+    });
+    $('#f50').disabled=f50<=0;$('#f50').textContent='🎲 50/50 ('+f50+')';
+    $('#f50').onclick=()=>{if(f50>0&&R.fifty()){f50--;upd();$('#f50').textContent='🎲 50/50 ('+f50+')';$('#f50').disabled=true}};
+  }
+  function end(){endScreen(box,g,{title:score>=60?'¡Crack total!':score>=40?'¡Gran partida!':'Partida terminada',icon:score>=45?'🏆':'🎡',score,win:score>=45,lines:['Mejor racha: '+best,'Tu récord se guarda en este navegador.'],again:start,k:.8})}
+  intro(box,g,['Gira la ruleta: sale 1, 2 o 3.','Acierta la pregunta de ese nivel y ganas esos puntos.','Son 30 preguntas. Tienes 3 comodines 50/50.'],start);
+  return()=>{dead=true};
+}});
+
+/* ---------------- CONTRARRELOJ ---------------- */
+reg({id:'trivia',t:'Contrarreloj',i:'⏱️',cat:'Conocimiento',unit:'aciertos',rec:true,d:'Responde todo lo que puedas antes de que se acabe el tiempo o las vidas.',
+mount(box,g){
+  const GROUPS={'Todas':null,'Mundiales':['MUNDIAL','HISTORIA'],'Champions':['CHAMPIONS'],'Clubes':['CLUBES','INGLATERRA','ESTADIOS'],'Jugadores':['JUGADORES','CARRERAS','LEYENDAS','PREMIOS','ARGENTINA'],'Selecciones':['SELECCIONES','EUROCOPA','SUDAMÉRICA']};
+  let grp='Todas',time,lives,ok,streak,used,bank,tm,cq;
+  const poolOf=()=>GROUPS[grp]?QB.filter(x=>GROUPS[grp].some(k=>x.c.includes(k))):QB;
+  function start(){time=60;lives=3;ok=0;streak=0;used=new Set();bank=shuffle(poolOf());
+    box.innerHTML=hudHTML([['tm','TIEMPO','60','g'],['lv','VIDAS','❤❤❤'],['ok','ACIERTOS',0],['sk','RACHA',0]])+`<div class="card"><div class="bar" id="tb"><i style="width:100%"></i></div><div id="qb" style="margin-top:16px"></div></div>`;
+    next();tm=T.every(()=>{time--;paint();if(time<=0)end()},1000)}
+  function paint(){$('#tm').textContent=Math.max(0,time);$('#lv').textContent='❤'.repeat(lives)+'🖤'.repeat(3-lives);$('#ok').textContent=ok;$('#sk').textContent=streak;const b=$('#tb');b.firstElementChild.style.width=clamp(time/60*100,0,100)+'%';b.className='bar'+(time<=10?' low':time<=20?' warn':'')}
+  function next(){if(!bank.length)bank=shuffle(poolOf());cq=bank.pop();
+    renderQ($('#qb'),cq,shuffle([0,1,2,3]),good=>{
+      if(good){ok++;streak++;if(streak%5===0){time+=5;toast('⏱️ ¡Racha de '+streak+'! +5 s')}else time+=1}else{streak=0;lives--;time-=4}
+      paint();if(lives<=0||time<=0){T.out(end,700);return}T.out(next,850);
+    });}
+  function end(){T.stop(tm);endScreen(box,g,{title:lives<=0?'¡Te quedaste sin vidas!':'¡Se acabó el tiempo!',icon:ok>=20?'🏆':'⏱️',score:ok,win:ok>=20,lines:['Categoría: '+grp],again:()=>pre(),k:1.6})}
+  function pre(){intro(box,g,['Tienes 60 segundos y 3 vidas.','Cada acierto suma +1 s; cada 5 seguidos, +5 s.','Cada fallo resta 4 s y una vida.'],start,
+    `<div class="row c" style="margin-bottom:18px">${Object.keys(GROUPS).map(k=>`<span class="chip ${k===grp?'on':''}" data-k="${k}">${k}</span>`).join('')}</div>`);
+    $$('.chip[data-k]',box).forEach(c=>c.onclick=()=>{grp=c.dataset.k;$$('.chip[data-k]',box).forEach(x=>x.classList.toggle('on',x===c))})}
+  pre();
+}});
+
+/* ---------------- MÁS O MENOS ---------------- */
+reg({id:'masmenos',t:'Más o Menos',i:'📈',cat:'Conocimiento',unit:'racha',rec:true,d:'¿Tiene más o menos? Compara datos históricos del fútbol y encadena la racha más larga.',
+mount(box,g){
+  let sel='mix',streak,A,B,lock;
+  function pairFrom(prev){
+    const ds=prev?prev.ds:(sel==='mix'?pick(RANKS):RANKS.find(r=>r.id===sel));
+    const a=prev||{ds,n:pick(ds.d)};
+    let b;do{b=pick(ds.d)}while(b[0]===a.n[0]||b[1]===a.n[1]);
+    return[{ds,n:a.n},{ds,n:b}];
+  }
+  function start(){streak=0;[A,B]=pairFrom();round()}
+  function round(){
+    lock=false;
+    box.innerHTML=hudHTML([['sk','RACHA',streak,'g'],['bs','RÉCORD',bestOf('masmenos')]])+`<div class="card center"><p class="mut sm">${esc(A.ds.t)}</p>
+    <div class="grid g2" style="margin:16px 0"><div class="card" style="margin:0"><h3>${esc(A.n[0])}</h3><div class="big g" style="font-size:48px;margin:8px 0">${A.n[1]}</div><span class="mut sm">${A.ds.u}</span></div>
+    <div class="card" style="margin:0"><h3>${esc(B.n[0])}</h3><div class="big" id="bv" style="font-size:48px;margin:8px 0">?</div><span class="mut sm">${B.ds.u}</span></div></div>
+    <p style="font-weight:800;margin-bottom:12px">¿<b class="g">${esc(B.n[0])}</b> tiene MÁS o MENOS que ${esc(A.n[0])}?</p>
+    <div class="row c"><button class="btn pri" id="mas">▲ MÁS</button><button class="btn" id="menos">▼ MENOS</button></div></div>`;
+    const ans=more=>{if(lock)return;lock=true;const ok=more?B.n[1]>A.n[1]:B.n[1]<A.n[1];$('#bv').textContent=B.n[1];$('#bv').className='big '+(ok?'g':'red');beep(ok?'ok':'no');
+      if(ok){streak++;$('#sk').textContent=streak;T.out(()=>{A=B;B=pairFrom(B)[1];round()},900)}else T.out(end,1100)};
+    $('#mas').onclick=()=>ans(true);$('#menos').onclick=()=>ans(false);
+  }
+  function end(){endScreen(box,g,{title:streak>=10?'¡Ojo de águila!':'Se acabó la racha',icon:streak>=10?'🏆':'📈',score:streak,win:streak>=10,lines:['Datos históricos hasta 2022-2024, según cada ranking.'],again:pre,k:3})}
+  function pre(){intro(box,g,['Te mostramos un dato y debes decir si el siguiente es mayor o menor.','Un fallo termina la partida: ¡acumula racha!','Los datos son históricos (títulos, goles, premios…).'],start,
+    `<div class="row c" style="margin-bottom:18px"><span class="chip ${sel==='mix'?'on':''}" data-k="mix">🎲 Mezcla</span>${RANKS.map(r=>`<span class="chip ${sel===r.id?'on':''}" data-k="${r.id}">${esc(r.t.split(' (')[0])}</span>`).join('')}</div>`);
+    $$('.chip[data-k]',box).forEach(c=>c.onclick=()=>{sel=c.dataset.k;$$('.chip[data-k]',box).forEach(x=>x.classList.toggle('on',x===c))})}
+  pre();
+}});
+
+/* ---------------- ORDENA ---------------- */
+reg({id:'ordena',t:'Ordena el Ranking',i:'🔢',cat:'Puntos',unit:'pts',rec:true,d:'Ordena de mayor a menor 5 elementos. Toca dos para intercambiarlos.',
+mount(box,g){
+  const ROUNDS=5;let r,score,items,selI,done;
+  function setup(){
+    const ds=pick(RANKS);const seen=new Set();let pool=shuffle(ds.d).filter(x=>!seen.has(x[1])&&seen.add(x[1]));
+    items=shuffle(pool.slice(0,5)).map(x=>({n:x[0],v:x[1]}));if(items.length<5)return setup();
+    items.ds=ds;selI=null;done=false;draw();
+  }
+  function draw(){
+    const cor=[...items].sort((a,b)=>b.v-a.v);
+    box.innerHTML=hudHTML([['sc','PUNTOS',score,'g'],['rd','RONDA',r+'/'+ROUNDS]])+`<div class="card"><p class="mut sm">${esc(items.ds.t)}</p><h3>Ordena de MAYOR a MENOR</h3>
+    <div class="tl">${items.map((it,i)=>`<div class="it ${selI===i?'sel':''} ${done?(it.v===cor[i].v?'ok':'no'):''}" data-i="${i}"><span class="n">${i+1}</span>${esc(it.n)}${done?`<span class="yr">${it.v}</span>`:''}</div>`).join('')}</div>
+    <div class="row c" style="margin-top:16px">${done?`<button class="btn pri" id="nx">${r>=ROUNDS?'VER RESULTADO':'SIGUIENTE'} →</button>`:`<button class="btn pri" id="ck">COMPROBAR</button>`}</div></div>`;
+    if(!done){$$('.it',box).forEach(e=>e.onclick=()=>{const i=+e.dataset.i;if(selI===null)selI=i;else{[items[selI],items[i]]=[items[i],items[selI]];selI=null;beep('tick')}draw()});
+      $('#ck').onclick=()=>{done=true;let ok=0;items.forEach((it,i)=>{if(it.v===cor[i].v)ok++});score+=ok*2+(ok===5?3:0);beep(ok===5?'win':'ok');draw()}}
+    else $('#nx').onclick=()=>{if(r>=ROUNDS)end();else{r++;setup()}};
+  }
+  const start=()=>{r=1;score=0;setup()};
+  const end=()=>endScreen(box,g,{title:score>=40?'¡Perfecto!':'¡Buen trabajo!',icon:score>=40?'🏆':'🔢',score,win:score>=40,lines:['Cada posición correcta: 2 pts · ronda perfecta: +3'],again:start,k:.9});
+  intro(box,g,['Verás 5 elementos desordenados.','Toca uno y luego otro para intercambiar su posición.','Cada posición correcta suma 2 puntos; ronda perfecta, +3. Son 5 rondas.'],start);
+}});
+
+/* ---------------- RETO DEL DÍA ---------------- */
+reg({id:'diario',t:'Reto del Día',i:'🗓️',cat:'Conocimiento',unit:'pts',rec:false,daily:true,d:'5 preguntas iguales para todos, nuevas cada día. ¡Mantén tu racha de días!',
+mount(box,g){
+  const day=todayKey();Store.data.dailyRes=Store.data.dailyRes||{};
+  const streakDays=()=>{let n=0;const d=new Date();while(true){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(Store.data.days.includes(k)){n++;d.setDate(d.getDate()-1)}else break}return n};
+  function build(){const R=seeded(+day.replace(/-/g,'')),ps=[1,1,2,2,3];const used=new Set();
+    return ps.map(l=>{const p=QB.filter(x=>x.l===l&&!used.has(x));const Q=p[Math.floor(R()*p.length)];used.add(Q);const ord=[0,1,2,3].map(i=>[R(),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);return{Q,ord}})}
+  function done(sc){
+    box.innerHTML=`<div class="card center"><div class="big">🗓️</div><h2>Reto de hoy completado</h2><div class="big g" style="font-size:54px;margin:8px 0">${sc}<small style="font-size:16px"> / 9 pts</small></div>
+    <p class="mut">🔥 Racha de días: <b class="gold">${streakDays()}</b><br>Vuelve mañana para un reto nuevo.</p>
+    <div class="row c" style="margin-top:16px"><a class="btn pri" href="#/home" style="text-decoration:none">🏠 Más juegos</a></div></div>`;
+  }
+  const had=Store.data.dailyRes[day];
+  if(had!==undefined){done(had);return}
+  intro(box,g,['5 preguntas: dos de 1 punto, dos de 2 y una de 3 (máx. 9).','Las mismas para todos los jugadores del día.','Solo cuenta el primer intento de cada día.'],()=>{
+    const qs=build();let i=0,sc=0;
+    (function step(){
+      box.innerHTML=hudHTML([['sc','PUNTOS',sc,'g'],['qn','PREGUNTA',(i+1)+'/5']])+`<div class="card"><div id="qb"></div><div class="row c" style="margin-top:14px"><button class="btn pri" id="nx" style="display:none">${i>=4?'VER RESULTADO':'SIGUIENTE'} →</button></div></div>`;
+      renderQ($('#qb'),qs[i].Q,qs[i].ord,ok=>{if(ok)sc+=qs[i].Q.l;$('#sc').textContent=sc;$('#nx').style.display='';$('#nx').onclick=()=>{i++;if(i>=5){Store.data.dailyRes[day]=sc;Store.data.days.push(day);Store.save();addXP(15+sc*3);if(sc>=7)confetti();done(sc)}else step()}});
+    })();
+  });
+}});
+/* =========================================================
+   JUEGOS B: Penales, ¿Quién es?, Banderas, Línea de tiempo
+========================================================= */
+
+/* ---------------- PENALES ---------------- */
+reg({id:'penales',t:'Tanda de Penales',i:'🥅',cat:'Suerte',unit:'pts',rec:true,d:'Tanda de 5 penales contra la CPU: tú pateas y también atajas. ¡Muerte súbita si empatan!',
+mount(box,g){
+  const zp=z=>({x:14+72*((z%3)+.5)/3,y:12+44*(Math.floor(z/3)+.5)/2});
+  const adj=(a,b)=>Math.floor(a/3)===Math.floor(b/3)&&Math.abs(a%3-b%3)===1;
+  const ZN=['arriba-izq.','arriba-centro','arriba-der.','abajo-izq.','abajo-centro','abajo-der.'];
+  let u,c,busy,dead=false;
+  const cnt=a=>a.filter(x=>x==='y').length;
+  function dots(a){let h='';for(let i=0;i<Math.max(5,a.length);i++){const v=a[i];h+=`<span class="dot ${v==='y'?'y':v?'n':''}">${v==='y'?'⚽':v?'✕':''}</span>`}return h}
+  function view(){
+    box.innerHTML=hudHTML([['gu','TUS GOLES',cnt(u),'g'],['gc','CPU',cnt(c)]])+`<div class="card center">
+    <div class="row sb"><div><span class="mut sm">TÚ</span><div class="dots" id="du"></div></div><div><span class="mut sm">CPU</span><div class="dots" id="dc"></div></div></div>
+    <p id="msg" style="font-weight:900;margin:10px 0;min-height:24px"></p>
+    <div class="pitch"><div class="goal"></div><div class="keeper" id="kp">🧤</div><div class="ball" id="bl">⚽</div>
+    <div id="gz" style="position:absolute;left:14%;right:14%;top:12%;height:44%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);z-index:4">${[0,1,2,3,4,5].map(z=>`<button class="zone" data-z="${z}" style="position:static;width:auto;height:auto" title="${ZN[z]}">${'🎯'}</button>`).join('')}</div></div>
+    <p class="mut sm" style="margin-top:12px" id="hint"></p></div>`;
+    refresh();$$('.zone',box).forEach(b=>b.onclick=()=>act(+b.dataset.z));
+  }
+  function refresh(){$('#du').innerHTML=dots(u);$('#dc').innerHTML=dots(c);$('#gu').textContent=cnt(u);$('#gc').textContent=cnt(c);
+    const shoot=u.length===c.length;$('#msg').textContent=shoot?'⚽ TU TURNO: elige dónde patear':'🧤 TURNO DE ATAJAR: elige hacia dónde lanzarte';
+    $('#hint').textContent=shoot?'Arriba es más difícil de atajar, pero puedes mandarla afuera.':'Si te lanzas al lado correcto puedes llegar con la punta de los dedos.'}
+  function over(){
+    const nu=u.length,nc=c.length,gu=cnt(u),gc=cnt(c);
+    if(nu>=5&&nc>=5)return nu===nc&&gu!==gc;
+    return gu>gc+Math.max(0,5-nc)||gc>gu+Math.max(0,5-nu);
+  }
+  function act(z){
+    if(busy)return;busy=true;const shoot=u.length===c.length,bl=$('#bl'),kp=$('#kp');
+    const other=rnd(0,5);let res;beep('kick');
+    const kz=shoot?other:z,sz=shoot?z:other;                    // keeper zone / shot zone
+    const miss=Math.floor(sz/3)===0&&Math.random()<(shoot?.12:.10);
+    if(miss)res='miss';else if(kz===sz)res='saved';else if(adj(kz,sz)&&Math.random()<(shoot?.2:.3))res='saved';else res='goal';
+    const bp=miss?{x:zp(sz).x+(sz%3-1)*8,y:5}:zp(sz),kp2=zp(kz);
+    bl.style.left=bp.x+'%';bl.style.top=bp.y+'%';kp.style.left=kp2.x+'%';kp.style.top=kp2.y+'%';
+    T.out(()=>{
+      if(dead)return;
+      const goal=res==='goal';(shoot?u:c).push(goal?'y':'n');
+      $('#msg').textContent=goal?(shoot?'¡GOOOL!':'La CPU marca…'):res==='miss'?(shoot?'¡Afuera!':'¡La CPU la manda afuera!'):(shoot?'¡Te la atajaron!':'¡ATAJADA!');
+      beep(shoot?(goal?'ok':'no'):(goal?'no':'ok'));refresh();
+      T.out(()=>{
+        if(dead)return;bl.style.left='50%';bl.style.top='92%';kp.style.left='50%';kp.style.top='30%';
+        if(over()){end();return}busy=false;refresh();
+      },1000);
+    },650);
+  }
+  function end(){
+    const gu=cnt(u),gc=cnt(c),win=gu>gc;
+    if(win)flag('penWin');if(win&&u.slice(0,5).filter(x=>x==='y').length===5)flag('pen5');
+    endScreen(box,g,{title:win?'¡GANASTE LA TANDA!':'Perdiste la tanda',icon:win?'🏆':'😔',score:gu*2+(win?6:0),win,lines:['Resultado: '+gu+' - '+gc,win?'Bonus de victoria: +6':'¡Revancha!'],again:start,k:1.2});
+  }
+  function start(){u=[];c=[];busy=false;view()}
+  intro(box,g,['Primero pateas tú: toca una de las 6 zonas de la portería.','Luego te toca atajar: elige hacia qué lado lanzarte.','Gana quien tenga más goles tras 5 tiros; si empatan, muerte súbita.'],start);
+  return()=>{dead=true};
+}});
+
+/* ---------------- ¿QUIÉN ES? ---------------- */
+reg({id:'quien',t:'¿Quién es?',i:'🕵️',cat:'Conocimiento',unit:'pts',rec:true,d:'Adivina al futbolista con pistas que se van revelando. Cuantas menos pistas uses, más puntos ganas.',
+mount(box,g){
+  const ROUNDS=8;let list,r,score,shown,done;
+  const names=PLAYERS.map(p=>p[0]).sort((a,b)=>a.localeCompare(b));
+  function round(){
+    const P=list[r],hints=P.slice(2);shown=1;done=false;draw();
+    function draw(){
+      box.innerHTML=hudHTML([['sc','PUNTOS',score,'g'],['rd','JUGADOR',(r+1)+'/'+ROUNDS],['pt','VALE',6-shown+' pts']])+`<div class="card center"><div class="big">🕵️</div>
+      <div style="text-align:left;max-width:560px;margin:16px auto">${hints.slice(0,shown).map((h,i)=>`<div class="st"><span><b class="g">PISTA ${i+1}</b> · ${esc(h)}</span></div>`).join('')}</div>
+      <div class="row c" style="max-width:520px;margin:0 auto"><input id="gs" list="nl" placeholder="Escribe el nombre del jugador…" autocomplete="off" style="flex:1;min-width:200px"><button class="btn pri" id="ok">ADIVINAR</button></div>
+      <datalist id="nl">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+      <div class="row c" style="margin-top:12px"><button class="btn sm" id="hn" ${shown>=hints.length?'disabled':''}>💡 Otra pista (−1 pt)</button><button class="btn sm red" id="ps">Pasar</button></div><div class="fb" id="fb"></div></div>`;
+      const gs=$('#gs');gs.focus();
+      const check=()=>{
+        const v=norm(gs.value);if(!v)return;
+        if([P[0],...P[1]].some(n=>norm(n)===v)){done=true;const pts=6-shown;score+=pts;if(shown===1)flag('who1');beep('ok');reveal(true,pts)}
+        else{const f=$('#fb');f.className='fb show bad';f.textContent='No es '+gs.value+'. ¡Sigue intentando o pide otra pista!';beep('no');gs.select()}
+      };
+      $('#ok').onclick=check;gs.onkeydown=e=>{if(e.key==='Enter')check()};
+      $('#hn').onclick=()=>{shown++;draw()};$('#ps').onclick=()=>{beep('no');reveal(false,0)};
+    }
+    function reveal(ok,pts){
+      box.innerHTML=hudHTML([['sc','PUNTOS',score,'g'],['rd','JUGADOR',(r+1)+'/'+ROUNDS]])+`<div class="card center"><div class="big">${ok?'✅':'❌'}</div><h2>${esc(P[0])}</h2>
+      <p class="${ok?'g':'red'}" style="font-weight:900">${ok?'¡Correcto! +'+pts+' puntos':'Era '+esc(P[0])}</p>
+      <div style="text-align:left;max-width:560px;margin:14px auto">${hints.map((h,i)=>`<div class="st"><span><b class="g">${i+1}</b> · ${esc(h)}</span></div>`).join('')}</div>
+      <button class="btn pri" id="nx">${r+1>=ROUNDS?'VER RESULTADO':'SIGUIENTE'} →</button></div>`;
+      $('#nx').onclick=()=>{r++;if(r>=ROUNDS)end();else round()};
+    }
+  }
+  const start=()=>{list=shuffle(PLAYERS).slice(0,ROUNDS);r=0;score=0;round()};
+  const end=()=>endScreen(box,g,{title:score>=30?'¡Eres un enciclopedia!':'¡Buen ojo!',icon:score>=30?'🏆':'🕵️',score,win:score>=30,lines:['Máximo posible: '+ROUNDS*5+' puntos'],again:start,k:1.3});
+  intro(box,g,['Verás una pista y puedes pedir hasta 5.','Con 1 pista ganas 5 puntos; con 5 pistas, 1 punto.','Escribe el nombre o apellido del jugador. Son 8 jugadores.'],start);
+}});
+
+/* ---------------- BANDERAS ---------------- */
+reg({id:'bandera',t:'Adivina la Bandera',i:'🚩',cat:'Conocimiento',unit:'pts',rec:true,d:'Reconoce la bandera de las selecciones más famosas. ¡Cuanto más rápido, más puntos!',
+mount(box,g){
+  const ROUNDS=12,TIME=10;let list,r,score,ok,tm,left,locked;
+  const emoji=code=>{if(code==='gb-eng')return'🏴󠁧󠁢󠁥󠁮󠁧󠁿';if(code==='gb-sct')return'🏴󠁧󠁢󠁳󠁣󠁴󠁿';if(code==='gb-wls')return'🏴󠁧󠁢󠁷󠁬󠁳󠁿';return String.fromCodePoint(...[...code.toUpperCase()].map(c=>127397+c.charCodeAt(0)))};
+  function round(){
+    const f=list[r];const opts=shuffle([f,...shuffle(FLAGS.filter(x=>x!==f)).slice(0,3)]);left=TIME;locked=false;
+    box.innerHTML=hudHTML([['sc','PUNTOS',score,'g'],['rd','BANDERA',(r+1)+'/'+ROUNDS],['tm','TIEMPO',TIME]])+`<div class="card center"><div class="bar" id="tb"><i style="width:100%"></i></div>
+    <div id="fw"><img class="flag" alt="¿De qué país es esta bandera?" src="https://flagcdn.com/w320/${f[1]}.png"></div>
+    <p class="mut sm">¿De qué selección es esta bandera?</p><div class="opts">${opts.map(o=>`<button class="opt" data-n="${esc(o[0])}">${esc(o[0])}</button>`).join('')}</div><div class="fb" id="fb"></div></div>`;
+    const img=$('.flag',box);img.onerror=()=>{$('#fw').innerHTML='<div style="font-size:90px;line-height:1.2">'+emoji(f[1])+'</div>'};
+    const answer=name=>{
+      if(locked)return;locked=true;T.stop(tm);const good=name===f[0];
+      $$('.opt',box).forEach(b=>{b.disabled=true;if(b.dataset.n===f[0])b.classList.add('ok');else if(b.dataset.n===name)b.classList.add('no')});
+      if(good){ok++;score+=10+Math.floor(left);beep('ok')}else beep('no');
+      $('#sc').textContent=score;const fb=$('#fb');fb.className='fb show '+(good?'good':'bad');fb.textContent=good?'¡Correcto! +'+(10+Math.floor(left)):name?'Era '+f[0]:'¡Se acabó el tiempo! Era '+f[0];
+      T.out(()=>{r++;if(r>=ROUNDS)end();else round()},1100);
+    };
+    $$('.opt',box).forEach(b=>b.onclick=()=>answer(b.dataset.n));
+    tm=T.every(()=>{left-=.1;if(left<=0){left=0;answer('')}$('#tm').textContent=Math.ceil(left);const b=$('#tb');if(b){b.firstElementChild.style.width=left/TIME*100+'%';b.className='bar'+(left<3?' low':left<6?' warn':'')}},100);
+  }
+  const start=()=>{list=shuffle(FLAGS).slice(0,ROUNDS);r=0;score=0;ok=0;round()};
+  const end=()=>endScreen(box,g,{title:ok>=10?'¡Geógrafo del fútbol!':'¡Partida terminada!',icon:ok>=10?'🏆':'🚩',score,win:ok>=10,lines:['Aciertos: '+ok+' de '+ROUNDS],again:start,k:.18});
+  intro(box,g,['Tienes 10 segundos por bandera.','Cada acierto da 10 puntos + los segundos que te sobren.','Son 12 banderas de selecciones de todo el mundo.'],start,'<p class="mut sm" style="margin-bottom:14px">Las imágenes se cargan por Internet (flagcdn.com).</p>');
+}});
+
+/* ---------------- LÍNEA DE TIEMPO ---------------- */
+reg({id:'linea',t:'Línea de Tiempo',i:'⏳',cat:'Conocimiento',unit:'pts',rec:true,d:'Ordena 4 hitos del fútbol del más antiguo al más reciente.',
+mount(box,g){
+  const ROUNDS=6;let r,score,items,picks,done;
+  function setup(){
+    do{items=shuffle(EVENTS).slice(0,4)}while(new Set(items.map(x=>x[1])).size<4||Math.min(...items.map((x,i)=>Math.min(...items.filter((_,j)=>j!==i).map(y=>Math.abs(x[1]-y[1])))))<2);
+    picks=[];done=false;draw();
+  }
+  function draw(){
+    const cor=[...items].sort((a,b)=>a[1]-b[1]);
+    box.innerHTML=hudHTML([['sc','PUNTOS',score,'g'],['rd','RONDA',r+'/'+ROUNDS]])+`<div class="card"><h3>Toca los hechos en orden: del MÁS ANTIGUO al MÁS RECIENTE</h3>
+    <div class="tl">${items.map((it,i)=>{const p=picks.indexOf(i);return`<div class="it ${p>=0&&!done?'sel':''} ${done?(cor[p]===it?'ok':'no'):''}" data-i="${i}"><span class="n">${p>=0?p+1:'·'}</span>${esc(it[0])}${done?`<span class="yr">${it[1]}</span>`:''}</div>`}).join('')}</div>
+    <div class="row c" style="margin-top:16px">${done?`<button class="btn pri" id="nx">${r>=ROUNDS?'VER RESULTADO':'SIGUIENTE'} →</button>`:`<button class="btn sm" id="rs">Reiniciar selección</button>`}</div></div>`;
+    if(!done){
+      $$('.it',box).forEach(e=>e.onclick=()=>{const i=+e.dataset.i;if(picks.includes(i))return;picks.push(i);beep('tick');
+        if(picks.length===4){done=true;let ok=0;picks.forEach((ix,p)=>{if(cor[p]===items[ix])ok++});
+          // reordenar visualmente según lo elegido
+          items=picks.map(ix=>items[ix]);picks=[0,1,2,3];score+=ok*2+(ok===4?4:0);beep(ok===4?'win':'ok');}
+        draw()});
+      $('#rs').onclick=()=>{picks=[];draw()};
+    }else $('#nx').onclick=()=>{if(r>=ROUNDS)end();else{r++;setup()}};
+  }
+  const start=()=>{r=1;score=0;setup()};
+  const end=()=>endScreen(box,g,{title:score>=40?'¡Historiador del fútbol!':'¡Bien jugado!',icon:score>=40?'🏆':'⏳',score,win:score>=40,lines:['Cada hito bien colocado: 2 pts · orden perfecto: +4'],again:start,k:.9});
+  intro(box,g,['Verás 4 hechos históricos desordenados.','Tócalos en orden cronológico (del más antiguo al más reciente).','Cada acierto vale 2 puntos; orden perfecto, +4. Son 6 rondas.'],start);
+}});
+/* =========================================================
+   JUEGOS C: Ahorcado, Memoria, Cartas, Simulador de Mundial
+========================================================= */
+
+/* ---------------- AHORCADO ---------------- */
+reg({id:'ahorcado',t:'Ahorcado Futbolero',i:'🔤',cat:'Conocimiento',unit:'pts',rec:true,d:'Adivina jugadores, clubes, selecciones y términos de fútbol letra a letra.',
+mount(box,g){
+  const ROUNDS=5,MAXERR=6;let cat='Mixto',words,r,score,solved;
+  const LET='ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('');
+  function round(){
+    const w=words[r];let used=new Set(),err=0;
+    const shown=()=>[...w.t].map(ch=>ch===' '?'  ':(used.has(ch)||ch==='.'?ch:'_')).join(' ');
+    const won=()=>[...w.t].every(ch=>ch===' '||used.has(ch));
+    function draw(){
+      box.innerHTML=hudHTML([['sc','PUNTOS',score,'g'],['rd','PALABRA',(r+1)+'/'+ROUNDS],['er','VIDAS','❤️'.repeat(MAXERR-err)+'🖤'.repeat(err)]])+`<div class="card center"><p class="mut sm">Categoría: <b class="g">${esc(w.cat)}</b></p><div class="word" id="wd">${shown()}</div>
+      <div class="kb">${LET.map(l=>`<button data-l="${l}" class="${used.has(l)?(w.t.includes(l)?'ok':'no'):''}" ${used.has(l)?'disabled':''}>${l}</button>`).join('')}</div><div class="fb" id="fb"></div></div>`;
+      $$('.kb button',box).forEach(b=>b.onclick=()=>guess(b.dataset.l));
+    }
+    function guess(l){
+      if(used.has(l))return;used.add(l);
+      if(w.t.includes(l))beep('ok');else{err++;beep('no')}
+      if(won()){const pts=10+(MAXERR-err)*2;score+=pts;solved++;if(err===0)flag('hang0');fin(true,pts)}
+      else if(err>=MAXERR)fin(false,0);else draw();
+    }
+    function fin(ok,pts){
+      draw();$$('.kb button',box).forEach(b=>b.disabled=true);$('#wd').textContent=[...w.t].join(' ');
+      $('#wd').className='word '+(ok?'g':'red');const f=$('#fb');f.className='fb show '+(ok?'good':'bad');f.textContent=ok?'¡Bien! +'+pts+' puntos':'Era: '+w.t;
+      $('#sc').textContent=score;
+      T.out(()=>{r++;if(r>=ROUNDS)end();else round()},1500);
+    }
+    draw();
+  }
+  function start(){
+    const pool=cat==='Mixto'?Object.keys(WORDS).flatMap(k=>WORDS[k].map(t=>({t,cat:k}))):WORDS[cat].map(t=>({t,cat}));
+    words=shuffle(pool).slice(0,ROUNDS).map(x=>({t:x.t,cat:x.cat}));r=0;score=0;solved=0;round();
+  }
+  const end=()=>endScreen(box,g,{title:solved>=3?'¡Crack de las palabras!':'¡Casi!',icon:solved>=3?'🏆':'🔤',score,win:solved>=3,lines:['Palabras resueltas: '+solved+' de '+ROUNDS],again:()=>intro2(),k:.5});
+  function intro2(){
+    intro(box,g,['Elige una categoría y adivina 5 palabras.','Tienes 6 vidas por palabra.','10 puntos por palabra + 2 por cada vida que te sobre.'],start,
+    `<div class="row c" style="margin-bottom:14px">${['Mixto',...Object.keys(WORDS)].map(c=>`<span class="chip ${c===cat?'on':''}" data-c="${c}">${c}</span>`).join('')}</div>`);
+    $$('.chip',box).forEach(ch=>ch.onclick=()=>{cat=ch.dataset.c;$$('.chip',box).forEach(x=>x.classList.toggle('on',x===ch))});
+  }
+  intro2();
+}});
+
+/* ---------------- MEMORIA ---------------- */
+reg({id:'memoria',t:'Memoria de Escudos',i:'🧠',cat:'Puntos',unit:'mov.',rec:true,d:'Encuentra las 8 parejas de escudos con el menor número de movimientos.',
+mount(box,g){
+  let cards,open,moves,found,lock,secs,tm;
+  const sh=s=>`<div class="shield" style="background:${s[1]};color:${s[2]};border-color:${s[2]}">${esc(s[3])}</div><span style="margin-top:4px">${esc(s[0])}</span>`;
+  function start(){
+    cards=shuffle(shuffle(SHIELDS).slice(0,8).flatMap(s=>[s,s]));open=[];moves=0;found=0;lock=false;secs=0;
+    box.innerHTML=hudHTML([['mv','MOVIMIENTOS',0,'g'],['pr','PAREJAS','0/8'],['tm','TIEMPO','0s']])+`<div class="card center"><div class="mem">${cards.map((c,i)=>`<button class="mc" data-i="${i}">❓</button>`).join('')}</div><p class="mut sm">Busca las parejas. ¡Menos movimientos = mejor!</p></div>`;
+    tm=T.every(()=>{secs++;const e=$('#tm');if(e)e.textContent=secs+'s'},1000);
+    $$('.mc',box).forEach(b=>b.onclick=()=>flip(b));
+  }
+  function flip(b){
+    const i=+b.dataset.i;if(lock||open.includes(i)||b.classList.contains('m'))return;
+    b.classList.add('f');b.innerHTML=sh(cards[i]);open.push(i);beep('tick');
+    if(open.length===2){
+      moves++;$('#mv').textContent=moves;const[a,c]=open;
+      if(cards[a]===cards[c]){
+        found++;$$('.mc',box).filter(x=>open.includes(+x.dataset.i)).forEach(x=>{x.classList.remove('f');x.classList.add('m')});open=[];beep('ok');$('#pr').textContent=found+'/8';
+        if(found===8){T.stop(tm);T.out(end,700)}
+      }else{lock=true;T.out(()=>{$$('.mc',box).filter(x=>open.includes(+x.dataset.i)).forEach(x=>{x.classList.remove('f');x.innerHTML='❓'});open=[];lock=false},800)}
+    }
+  }
+  const end=()=>endScreen(box,g,{title:moves<=20?'¡Memoria de elefante!':'¡Completado!',icon:moves<=20?'🏆':'🧠',score:moves,low:true,win:moves<=20,lines:['Tiempo: '+secs+' s','Con 20 movimientos o menos desbloqueas un logro.'],again:start,xp:clamp(40-moves,8,40)});
+  intro(box,g,['Hay 16 cartas con 8 escudos distintos.','Destapa dos por turno: si coinciden, se quedan.','Gana quien termine con menos movimientos (el récord es el mínimo).'],start);
+}});
+
+/* ---------------- CARTAS ---------------- */
+reg({id:'cartas',t:'Duelo de Cartas',i:'🃏',cat:'Puntos',unit:'pts',rec:true,d:'Elige el atributo en el que tu leyenda supera a la de la CPU. Valoraciones inventadas para el juego.',
+mount(box,g){
+  const ROUNDS=8,ST=['Ritmo','Tiro','Pase','Regate','Defensa','Físico'];let deck,r,me,cpu,wins,ties;
+  const card=(c,hide)=>`<div class="fcard"><div class="rt">${hide?'?':Math.max(...c.slice(2))}</div><div class="nm">${hide?'???':esc(c[0])}</div><div class="mut sm">${hide?'':c[1]}</div>${ST.map((s,i)=>`<div class="st ${hide?'':'pick'}" data-s="${i}"><span>${s}</span><b>${hide?'??':c[2+i]}</b></div>`).join('')}</div>`;
+  function round(){
+    me=deck[r*2];cpu=deck[r*2+1];
+    box.innerHTML=hudHTML([['sc','PUNTOS',wins*3+ties,'g'],['rd','RONDA',(r+1)+'/'+ROUNDS],['w','VICTORIAS',wins]])+`<div class="card"><p class="center" style="font-weight:900">Elige un atributo de tu carta:</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><div><p class="mut sm center">TU CARTA</p>${card(me)}</div><div><p class="mut sm center">CPU</p>${card(cpu,true)}</div></div><div class="fb" id="fb"></div></div>`;
+    $$('.st.pick',box).forEach(e=>e.onclick=()=>play(+e.dataset.s));
+  }
+  function play(s){
+    const a=me[2+s],b=cpu[2+s],res=a>b?1:a<b?-1:0;
+    box.innerHTML=hudHTML([['sc','PUNTOS',wins*3+ties,'g'],['rd','RONDA',(r+1)+'/'+ROUNDS],['w','VICTORIAS',wins+(res>0?1:0)]])+`<div class="card"><p class="center" style="font-weight:900">Atributo: <span class="g">${ST[s]}</span></p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><div>${card(me)}</div><div>${card(cpu)}</div></div>
+    <div class="fb show ${res>0?'good':res<0?'bad':''}" id="fb">${res>0?'¡Ganas! '+a+' vs '+b:res<0?'Pierdes… '+a+' vs '+b:'Empate '+a+' - '+b}</div>
+    <div class="row c" style="margin-top:14px"><button class="btn pri" id="nx">${r+1>=ROUNDS?'VER RESULTADO':'SIGUIENTE'} →</button></div></div>`;
+    $$('.fcard',box).forEach((f,i)=>{const e=f.querySelectorAll('.st')[s];e.classList.add(i===0?(res>0?'win':res<0?'lose':''):(res<0?'win':res>0?'lose':''))});
+    beep(res>0?'ok':res<0?'no':'tick');if(res>0)wins++;else if(res===0)ties++;
+    $('#nx').onclick=()=>{r++;if(r>=ROUNDS)end();else round()};
+  }
+  const start=()=>{deck=shuffle(CARDS).slice(0,ROUNDS*2);r=0;wins=0;ties=0;round()};
+  const end=()=>{const win=wins>=5;if(win)flag('cards');endScreen(box,g,{title:win?'¡Ganaste el duelo!':'Duelo perdido',icon:win?'🏆':'🃏',score:wins*3+ties,win,lines:['Victorias: '+wins+' · Empates: '+ties+' · Derrotas: '+(ROUNDS-wins-ties),'Con 5 victorias o más ganas el duelo.'],again:start,k:1.5})};
+  intro(box,g,['Cada ronda recibes una carta de leyenda y la CPU otra oculta.','Elige el atributo que creas más alto que el de la CPU.','Victoria = 3 pts, empate = 1 pt. 8 rondas.','Las valoraciones son inventadas, solo para jugar.'],start);
+}});
+
+/* ---------------- MUNDIAL SIMULADO ---------------- */
+reg({id:'mundial',t:'Simulador de Mundial',i:'🏆',cat:'Simuladores',unit:'pts',rec:true,d:'Elige una selección, decide la táctica en cada partido y llévala hasta la final (equipos y fuerzas ficticios).',
+mount(box,g){
+  const TAC={A:{n:'Ofensiva',a:1.3,d:1.25},E:{n:'Equilibrada',a:1,d:1},D:{n:'Defensiva',a:.78,d:.72}};
+  const PTS={'Fase de grupos':5,'Octavos':12,'Cuartos':25,'Semifinal':40,'Final':60,'Campeón':100};
+  let teams,groups,me,day,tac,ko,round,stage,dead=false;
+  const pois=l=>{let L=Math.exp(-l),k=0,p=1;do{k++;p*=Math.random()}while(p>L);return k-1};
+  function sim(a,b,ta,tb,knock){
+    const x=1.3*Math.exp((a.s-b.s)/28),y=1.3*Math.exp((b.s-a.s)/28);
+    const ga=pois(x*(ta?ta.a:1)*(tb?tb.d:1)),gb=pois(y*(tb?tb.a:1)*(ta?ta.d:1));
+    let pen=null,w=ga>gb?a:ga<gb?b:null;
+    if(!w&&knock){const pa=3+rnd(0,2),pb=3+rnd(0,2);const pr=a.s>b.s?.55:.45;let A=pa,B=pb;if(A===B){Math.random()<pr?A++:B++}pen=[A,B];w=A>B?a:b}
+    return{ga,gb,pen,w};
+  }
+  function setup(idx){
+    teams=NATIONS.map((n,i)=>({n:n[0],e:n[1],s:n[2],i,pts:0,gf:0,ga:0,p:0}));
+    me=teams[idx];const o=shuffle(teams);
+    groups=[0,1,2,3,4,5].map(k=>o.slice(k*4,k*4+4));
+    if(!groups.some(gr=>gr.includes(me)))return setup(idx);
+    day=0;tac='E';stage='Fase de grupos';ko=null;viewGroup();
+  }
+  const grOf=()=>groups.find(gr=>gr.includes(me));
+  const sorted=gr=>[...gr].sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||b.s-a.s);
+  const tbl=gr=>`<table style="width:100%;font-size:12.5px;border-collapse:collapse"><tr class="mut"><th align="left">#</th><th align="left">Selección</th><th>PJ</th><th>DG</th><th>PTS</th></tr>${sorted(gr).map((t,i)=>`<tr style="${t===me?'color:var(--g);font-weight:900':''};${i<2?'':'opacity:.7'}"><td>${i+1}</td><td>${t.e} ${esc(t.n)}</td><td align="center">${t.p}</td><td align="center">${t.gf-t.ga}</td><td align="center"><b>${t.pts}</b></td></tr>`).join('')}</table>`;
+  const tacUI=()=>`<div class="row c" style="margin:12px 0">${Object.entries(TAC).map(([k,v])=>`<span class="chip ${k===tac?'on':''}" data-t="${k}">${v.n}</span>`).join('')}</div><p class="mut sm center">Ofensiva: más goles a favor y en contra · Defensiva: al revés.</p>`;
+  const bindTac=()=>$$('.chip[data-t]',box).forEach(c=>c.onclick=()=>{tac=c.dataset.t;$$('.chip[data-t]',box).forEach(x=>x.classList.toggle('on',x===c))});
+  function viewGroup(){
+    const gr=grOf();
+    box.innerHTML=hudHTML([['st','FASE',stage],['jr','JORNADA',(day+1)+'/3'],['tm','TU EQUIPO',me.e+' '+me.n]])+`<div class="card"><h3>Tu grupo</h3>${tbl(gr)}${tacUI()}<div class="row c"><button class="btn pri" id="pl">▶ Jugar jornada ${day+1}</button></div></div>`;
+    bindTac();$('#pl').onclick=playDay;
+  }
+  const FIX=[[[0,1],[2,3]],[[0,2],[1,3]],[[0,3],[1,2]]];
+  function playDay(){
+    let mine,others=[];
+    groups.forEach(gr=>FIX[day].forEach(([i,j])=>{
+      const a=gr[i],b=gr[j],isMe=a===me||b===me,t=isMe?TAC[tac]:null;
+      const res=sim(a,b,a===me?t:null,b===me?t:null,false);
+      a.p++;b.p++;a.gf+=res.ga;a.ga+=res.gb;b.gf+=res.gb;b.ga+=res.ga;
+      if(res.ga>res.gb)a.pts+=3;else if(res.ga<res.gb)b.pts+=3;else{a.pts++;b.pts++}
+      const line={a,b,res};if(isMe)mine=line;else others.push(line);
+    }));
+    const my=grOf();const mm=mine.a===me?mine.res.ga-mine.res.gb:mine.res.gb-mine.res.ga;beep(mm>0?'ok':mm<0?'no':'tick');
+    box.innerHTML=hudHTML([['st','FASE',stage],['jr','JORNADA',(day+1)+'/3']])+`<div class="card"><h3>Tu partido</h3><div class="match" style="font-size:16px"><span>${mine.a.e} ${esc(mine.a.n)}</span><b class="${mm>0?'g':mm<0?'red':'gold'}">${mine.res.ga} - ${mine.res.gb}</b><span>${esc(mine.b.n)} ${mine.b.e}</span></div>
+    <h3 style="margin-top:14px">Tu grupo</h3>${tbl(my)}<details style="margin-top:12px"><summary class="mut sm" style="cursor:pointer">Otros resultados del día</summary>${others.map(o=>`<div class="match"><span>${o.a.e} ${esc(o.a.n)}</span><b>${o.res.ga} - ${o.res.gb}</b><span>${esc(o.b.n)} ${o.b.e}</span></div>`).join('')}</details>
+    <div class="row c" style="margin-top:14px"><button class="btn pri" id="nx">Continuar →</button></div></div>`;
+    $('#nx').onclick=()=>{day++;if(day<3)viewGroup();else endGroups()};
+  }
+  function endGroups(){
+    const firsts=groups.flatMap(gr=>sorted(gr).slice(0,2));
+    const thirds=groups.map(gr=>sorted(gr)[2]).sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf).slice(0,4);
+    const q=[...firsts,...thirds];
+    if(!q.includes(me)){finishCup('Fase de grupos',false);return}
+    ko=shuffle(q);round=0;stage='Octavos';viewKO();
+  }
+  const RN=['Octavos','Cuartos','Semifinal','Final'];
+  function viewKO(){
+    const mi=ko.indexOf(me),opp=ko[mi^1];
+    box.innerHTML=hudHTML([['st','FASE',stage],['rv','RIVAL',opp.e+' '+opp.n],['fz','FUERZA',me.s+' vs '+opp.s]])+`<div class="card center"><h2>${stage}</h2><div class="match" style="font-size:18px"><span>${me.e} ${esc(me.n)}</span><b>vs</b><span>${esc(opp.n)} ${opp.e}</span></div>${tacUI()}<div class="row c"><button class="btn pri" id="pl">▶ Jugar ${stage==='Final'?'la FINAL':'el partido'}</button></div><p class="mut sm" style="margin-top:10px">Si empatan, se define por penales.</p></div>`;
+    bindTac();$('#pl').onclick=playKO;
+  }
+  function playKO(){
+    const next=[],lines=[];let mine;
+    for(let i=0;i<ko.length;i+=2){
+      const a=ko[i],b=ko[i+1],isMe=a===me||b===me;
+      const res=sim(a,b,a===me?TAC[tac]:null,b===me?TAC[tac]:null,true);next.push(res.w);
+      const line={a,b,res};if(isMe)mine=line;else lines.push(line);
+    }
+    const won=mine.res.w===me;beep(won?'ok':'no');
+    const fmt=l=>`<div class="match"><span>${l.a.e} ${esc(l.a.n)}</span><b>${l.res.ga} - ${l.res.gb}${l.res.pen?` <small class="mut">(${l.res.pen[0]}-${l.res.pen[1]} pen.)</small>`:''}</b><span>${esc(l.b.n)} ${l.b.e}</span></div>`;
+    box.innerHTML=hudHTML([['st','FASE',stage]])+`<div class="card"><h3>${stage}</h3><div style="font-size:16px">${fmt(mine)}</div><p class="center ${won?'g':'red'}" style="font-weight:900;margin:12px 0">${won?'¡Pasas de ronda!':'Eliminado…'}</p>
+    ${lines.length?`<details><summary class="mut sm" style="cursor:pointer">Otros partidos</summary>${lines.map(fmt).join('')}</details>`:''}
+    <div class="row c" style="margin-top:14px"><button class="btn pri" id="nx">Continuar →</button></div></div>`;
+    $('#nx').onclick=()=>{
+      if(!won){finishCup(stage,false);return}
+      if(stage==='Final'){finishCup('Campeón',true);return}
+      ko=next;round++;stage=RN[round];viewKO();
+    };
+  }
+  function finishCup(st,champ){
+    if(champ)flag('cup');
+    const score=PTS[st];
+    endScreen(box,g,{title:champ?'¡CAMPEÓN DEL MUNDO!':'Eliminado en: '+st,icon:champ?'🏆':'⚽',score,win:champ,lines:[me.e+' '+me.n+' · '+(champ?'¡Levantaste la copa!':'Llegaste hasta: '+st),'Puntos por etapa: grupos 5 · octavos 12 · cuartos 25 · semis 40 · final 60 · campeón 100'],again:pickTeam,k:.5});
+  }
+  function pickTeam(){
+    box.innerHTML=`<div class="card center"><div class="big">🏆</div><h2>${esc(g.t)}</h2><p class="mut">${esc(g.d)}</p><ul class="rules"><li>Elige tu selección: 24 equipos en 6 grupos.</li><li>Clasifican los 2 primeros de cada grupo y los 4 mejores terceros.</li><li>Antes de cada partido eliges táctica. Eliminatorias con penales.</li><li>Las fuerzas son ficticias: ¡cualquiera puede ganar!</li></ul>
+    <p class="mut sm">Tu récord: <b class="g">${bestOf(g.id)}</b> pts</p><p style="font-weight:900;margin:10px 0">Elige tu selección:</p><div class="row c">${NATIONS.map((n,i)=>`<button class="btn sm" data-i="${i}">${n[1]} ${esc(n[0])} <small class="mut">${n[2]}</small></button>`).join('')}</div></div>`;
+    $$('button[data-i]',box).forEach(b=>b.onclick=()=>{beep('tick');setup(+b.dataset.i)});
+  }
+  pickTeam();
+}});
+/* =========================================================
+   JUEGOS D: Carrera de Jugador, Predicciones
+========================================================= */
+
+/* ---------------- CARRERA ---------------- */
+reg({id:'carrera',t:'Carrera de Jugador',i:'⭐',cat:'Simuladores',unit:'pts',rec:true,d:'Crea un jugador desde los 17 años: entrena, ficha por clubes, gana títulos y busca el Balón de Oro. Se guarda sola.',
+mount(box,g){
+  const POS={DEL:{n:'Delantero',f:.5},MED:{n:'Mediocampista',f:.18},DEF:{n:'Defensa',f:.05},POR:{n:'Portero',f:0}};
+  const FOC={fis:{n:'💪 Físico'},tec:{n:'🎯 Técnica'},men:{n:'🧠 Mentalidad'}};
+  const cl=i=>CLUBS[i];let c,foc='tec',offers=null;
+  const save=()=>{Store.data.career=c;Store.save()};
+  const score=()=>c.titles*10+c.ballons*40+Math.floor(c.goals/5)+c.peak;
+  function menu(){
+    const sv=Store.data.career;
+    box.innerHTML=`<div class="card center"><div class="big">${g.i}</div><h2>${esc(g.t)}</h2><p class="mut">${esc(g.d)}</p><ul class="rules"><li>Empiezas con 17 años en un club modesto.</li><li>Cada temporada eliges en qué entrenar y juegas la temporada.</li><li>Te llegarán ofertas de otros clubes si rindes bien.</li><li>Te retiras a los 37 (o antes si quieres). Puntos: títulos, Balones de Oro, goles y tu mejor nivel.</li></ul>
+    ${sv&&!sv.over?`<div class="row c" style="margin-bottom:12px"><button class="btn pri" id="ct">▶ Continuar: ${esc(sv.name)} (${sv.age} años, ${esc(CLUBS[sv.club][0])})</button></div><p class="mut sm">O empieza una nueva (se perderá la guardada):</p>`:''}
+    <div class="row c" style="margin:10px 0"><input id="nm" maxlength="18" placeholder="Nombre del jugador" value="Mi Crack"><select id="ps">${Object.entries(POS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select><button class="btn ${sv&&!sv.over?'':'pri'}" id="nw">Nueva carrera</button></div>
+    <p class="mut sm" style="margin-top:12px">Tu récord: <b class="g">${bestOf(g.id)}</b> pts</p></div>`;
+    const ct=$('#ct');if(ct)ct.onclick=()=>{c=sv;season()};
+    $('#nw').onclick=()=>{
+      const small=CLUBS.map((x,i)=>[x,i]).filter(([x])=>x[2]>=75&&x[2]<=80);
+      c={name:$('#nm').value.trim()||'Mi Crack',pos:$('#ps').value,age:17,r:58+rnd(0,6),pot:80+rnd(0,16),club:pick(small)[1],goals:0,ast:0,apps:0,titles:0,ballons:0,peak:0,hist:[],over:false};
+      c.peak=c.r;save();season();
+    };
+  }
+  function season(){
+    offers=null;
+    box.innerHTML=hudHTML([['ag','EDAD',c.age],['ov','NIVEL',Math.round(c.r),'g'],['tt','TÍTULOS',c.titles,'gold'],['bd','BALONES',c.ballons]])+`<div class="card"><h3>${esc(c.name)} · ${POS[c.pos].n}</h3><p class="mut">🏟️ ${esc(cl(c.club)[0])} (${esc(cl(c.club)[1])}) · fuerza ${cl(c.club)[2]}<br>Goles: <b>${c.goals}</b> · Asistencias: <b>${c.ast}</b> · Partidos: <b>${c.apps}</b></p>
+    <p style="font-weight:900;margin-top:12px">Foco de entrenamiento esta temporada:</p><div class="row" style="margin:8px 0">${Object.entries(FOC).map(([k,v])=>`<span class="chip ${k===foc?'on':''}" data-f="${k}">${v.n}</span>`).join('')}</div>
+    <div class="row c" style="margin-top:14px"><button class="btn pri" id="pl">▶ Jugar temporada ${c.age}</button><button class="btn red sm" id="rt">Retirarme</button></div>
+    ${c.hist.length?`<details style="margin-top:14px"><summary class="mut sm" style="cursor:pointer">Historial (${c.hist.length})</summary>${c.hist.slice().reverse().map(h=>`<div class="match"><span>${h.age} años · ${esc(h.club)}</span><span>${h.g}⚽ ${h.a}🅰️ ${h.t?'🏆'.repeat(h.t):''}${h.b?' 🥇':''}</span></div>`).join('')}</details>`:''}</div>`;
+    $$('.chip[data-f]',box).forEach(x=>x.onclick=()=>{foc=x.dataset.f;$$('.chip[data-f]',box).forEach(y=>y.classList.toggle('on',y===x))});
+    $('#pl').onclick=play;$('#rt').onclick=()=>{if(confirm('¿Seguro que quieres retirarte ahora?'))retire()};
+  }
+  function play(){
+    const club=cl(c.club),a=c.age;let ev=[];
+    // crecimiento
+    let d=a<=24?rnd(2,5):a<=29?rnd(-1,2):a<=33?-rnd(0,3):-rnd(2,4);
+    d+=1;if(foc==='fis'&&a>29)d+=1;if(foc==='tec'&&a<=24)d+=1;if(foc==='men'&&Math.random()<.4)d+=1;
+    if(c.r+d>c.pot&&d>0)d=Math.max(0,Math.floor((c.pot-c.r)/2));
+    let apps=clamp(Math.round(20+(c.r-club[2]+12)*1.2+rnd(-4,4)),8,38);
+    if(Math.random()<.12){const lost=rnd(5,18);apps=Math.max(3,apps-lost);d-=rnd(1,3);ev.push('🤕 Lesión: te pierdes '+lost+' partidos.')}
+    c.r=clamp(c.r+d,40,99);c.peak=Math.max(c.peak,Math.round(c.r));
+    const f=POS[c.pos].f,k=Math.pow(c.r/80,3);
+    const gl=Math.max(0,Math.round(apps*f*k*(.7+Math.random()*.6)));
+    const as=Math.max(0,Math.round(apps*(c.pos==='MED'?.3:c.pos==='DEL'?.2:.08)*k*(.6+Math.random()*.8)));
+    // títulos
+    let t=0;const pw=clamp((club[2]-80)/45+(c.r-75)/200,.01,.65);
+    if(Math.random()<pw){t++;ev.push('🏆 ¡Campeón de liga!')}
+    if(Math.random()<pw*.55){t++;ev.push('🏆 ¡Copa nacional!')}
+    if(club[2]>=84&&Math.random()<pw*.5){t++;ev.push('🌍 ¡CAMPEÓN CONTINENTAL!')}
+    let b=0;if(c.r>=88&&a>=21&&Math.random()<clamp((c.r-86)*.05+t*.12,0,.6)){b=1;ev.push('🥇 ¡BALÓN DE ORO!')}
+    if(!ev.length)ev.push('Temporada sin títulos.');
+    c.goals+=gl;c.ast+=as;c.apps+=apps;c.titles+=t;c.ballons+=b;
+    c.hist.push({age:a,club:club[0],g:gl,a:as,t,b});c.age++;
+    save();
+    if(t||b)beep('win');else beep('ok');
+    // ofertas
+    const want=c.r>=club[2]-10&&Math.random()<.7&&c.age<36;
+    offers=want?shuffle(CLUBS.map((x,i)=>i).filter(i=>i!==c.club&&Math.abs(CLUBS[i][2]-c.r)<=9)).slice(0,3):[];
+    box.innerHTML=hudHTML([['gl','GOLES',gl,'g'],['as','ASIST.',as],['pj','PARTIDOS',apps]])+`<div class="card center"><h2>Temporada ${a} terminada</h2>${ev.map(e=>`<p style="font-weight:900;margin:6px 0">${e}</p>`).join('')}<p class="mut">Nivel: ${Math.round(c.r-d)} → <b class="${d>=0?'g':'red'}">${Math.round(c.r)}</b></p>
+    ${offers.length?`<p style="font-weight:900;margin:14px 0 8px">📨 Ofertas de otros clubes:</p><div class="row c">${offers.map(i=>`<button class="btn sm" data-o="${i}">${esc(CLUBS[i][0])} <small class="mut">${CLUBS[i][2]}</small></button>`).join('')}<button class="btn sm red" data-o="-1">Quedarme en ${esc(club[0])}</button></div>`:`<div class="row c" style="margin-top:14px"><button class="btn pri" id="nx">Continuar →</button></div>`}</div>`;
+    $$('button[data-o]',box).forEach(x=>x.onclick=()=>{const i=+x.dataset.o;if(i>=0){c.club=i;save();toast('Fichaste por '+CLUBS[i][0])}next()});
+    const nx=$('#nx');if(nx)nx.onclick=next;
+  }
+  function next(){if(c.age>=37)retire();else season()}
+  function retire(){
+    c.over=true;save();flag('retired');
+    const sc=score(),h=c.hist;
+    endScreen(box,g,{title:c.ballons?'¡Leyenda del fútbol!':'Te retiraste',icon:c.ballons?'🥇':'⭐',score:sc,win:sc>=120,lines:[c.name+' · '+POS[c.pos].n,c.goals+' goles · '+c.ast+' asistencias · '+c.apps+' partidos','Títulos: '+c.titles+' · Balones de Oro: '+c.ballons+' · Mejor nivel: '+c.peak,'Puntos = títulos×10 + Balones×40 + goles/5 + mejor nivel'],again:menu,k:.3});
+  }
+  menu();
+}});
+
+/* ---------------- PREDICCIONES ---------------- */
+reg({id:'predicciones',t:'Predicciones de Liga',i:'🔮',cat:'Simuladores',unit:'',rec:false,d:'Arma tu pronóstico: campeón, puestos de Champions y goleador de una liga. Se guarda y puedes compartirlo.',
+mount(box,g){
+  const LIGAS=['España','Inglaterra','Alemania','Italia','Francia'],NAME={España:'LaLiga',Inglaterra:'Premier League',Alemania:'Bundesliga',Italia:'Serie A',Francia:'Ligue 1'};
+  let lg='España',sel=[];
+  const list=()=>CLUBS.filter(x=>x[1]===lg).map(x=>x[0]);
+  function view(){
+    const names=list(),preds=Store.data.pred||[];
+    box.innerHTML=`<div class="card"><h3>${g.i} ${esc(g.t)}</h3><div class="row" style="margin:10px 0">${LIGAS.map(l=>`<span class="chip ${l===lg?'on':''}" data-l="${l}">${NAME[l]}</span>`).join('')}</div>
+    <p style="font-weight:900">Toca los equipos en orden: 1º (campeón), 2º, 3º y 4º.</p>
+    <div class="row" style="margin:10px 0">${names.map(n=>{const p=sel.indexOf(n);return`<button class="btn sm ${p>=0?'pri':''}" data-n="${esc(n)}">${p>=0?(p+1)+'º · ':''}${esc(n)}</button>`}).join('')}</div>
+    <div class="row" style="margin:12px 0"><input id="gs" placeholder="Goleador de la temporada (nombre)" style="flex:1;min-width:200px" maxlength="30"><input id="gg" type="number" min="1" max="80" placeholder="Goles" style="width:90px"></div>
+    <div class="row c"><button class="btn pri" id="sv" ${sel.length<4?'disabled':''}>💾 Guardar predicción</button><button class="btn sm" id="rs">Reiniciar</button></div></div>
+    <div class="card" style="margin-top:14px"><h3>Mis predicciones (${preds.length})</h3>${preds.length?preds.slice().reverse().map((p,ri)=>`<div class="st" style="display:block"><b class="g">${esc(p.liga)}</b> <span class="mut sm">${esc(p.d)}</span><br>🥇 ${esc(p.t[0])} · 🥈 ${esc(p.t[1])} · 🥉 ${esc(p.t[2])} · 4º ${esc(p.t[3])}${p.s?`<br>⚽ ${esc(p.s)}${p.n?' ('+esc(p.n)+' goles)':''}`:''}<br><button class="btn sm" data-c="${preds.length-1-ri}" style="margin-top:6px">📋 Copiar</button> <button class="btn sm red" data-x="${preds.length-1-ri}" style="margin-top:6px">🗑️</button></div>`).join(''):'<p class="mut sm">Aún no guardaste ninguna.</p>'}</div>`;
+    $$('.chip[data-l]',box).forEach(x=>x.onclick=()=>{lg=x.dataset.l;sel=[];view()});
+    $$('button[data-n]',box).forEach(b=>b.onclick=()=>{const n=b.dataset.n;if(sel.includes(n)||sel.length>=4)return;sel.push(n);beep('tick');view()});
+    $('#rs').onclick=()=>{sel=[];view()};
+    $('#sv').onclick=()=>{
+      const p={liga:NAME[lg],t:[...sel],s:$('#gs').value.trim(),n:$('#gg').value,d:todayKey()};
+      (Store.data.pred=Store.data.pred||[]).push(p);Store.save();flag('pred');addXP(8);toast('🔮 Predicción guardada (+8 XP)');sel=[];view();
+    };
+    $$('button[data-c]',box).forEach(b=>b.onclick=()=>{
+      const p=preds[+b.dataset.c],tx=`🔮 Mi predicción de ${p.liga}: 🥇 ${p.t[0]}, 🥈 ${p.t[1]}, 🥉 ${p.t[2]}, 4º ${p.t[3]}${p.s?'. Goleador: '+p.s+(p.n?' ('+p.n+' goles)':''):''} — FOOTBALL GAMES`;
+      (navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>toast('Copiado'),()=>prompt('Copia tu predicción:',tx));
+    });
+    $$('button[data-x]',box).forEach(b=>b.onclick=()=>{Store.data.pred.splice(+b.dataset.x,1);Store.save();view()});
+  }
+  view();
+}});
+/* =========================================================
+   INICIO, PERFIL, MENÚ Y ARRANQUE
+========================================================= */
+function Home(app){
+  const s=Store.data,l=lvl(s.xp),cats=['Todos','Conocimiento','Puntos','Suerte','Simuladores'];
+  let cat=sessionStorageGet('fgcat')||'Todos';
+  const played=Object.keys(s.games).length,nb=Object.keys(s.badges).length;
+  const dailyDone=(s.days||[]).includes(todayKey());
+  app.innerHTML=`<section class="hero"><h1 style="font-size:clamp(34px,7vw,64px);font-weight:950;line-height:1">⚽ FOOTBALL <span class="g">GAMES</span><br><small style="font-size:.38em;letter-spacing:6px;color:var(--mu)">SIMULATOR</small></h1>
+  <p>${GAMES.length} juegos de fútbol: trivia, ruletas, penales, banderas, mundial y carrera de jugador. Sube de nivel, desbloquea logros y rompe tus récords.</p>
+  <div class="row c" style="margin-top:20px"><a class="btn pri" href="#/${dailyDone?'ruleta':'diario'}" style="text-decoration:none">${dailyDone?'🎡 Girar la ruleta':'🗓️ Jugar el Reto del día'}</a><a class="btn" href="#/perfil" style="text-decoration:none">🏅 Mi perfil</a></div></section>
+  <div class="hud"><div class="kpi"><b class="g">NIV ${l}</b><span>NIVEL</span></div><div class="kpi"><b>${s.xp}</b><span>XP TOTAL</span></div><div class="kpi"><b>${played}/${GAMES.length}</b><span>JUEGOS PROBADOS</span></div><div class="kpi"><b class="gold">${nb}/${BADGES.length}</b><span>LOGROS</span></div></div>
+  <h2 class="sec">🎮 Todos los juegos</h2><div class="row" style="margin-bottom:14px">${cats.map(c=>`<span class="chip ${c===cat?'on':''}" data-c="${c}">${c}</span>`).join('')}</div><div class="grid" id="gg" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"></div>`;
+  const draw=()=>{
+    $('#gg').innerHTML=GAMES.filter(g=>cat==='Todos'||g.cat===cat).map(g=>`<a class="gcard ${g.id==='diario'?'daily':''}" href="#/${g.id}"><span class="ic">${g.i}</span><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p><div class="ft"><span>${esc(g.cat.toUpperCase())}</span><small>${g.rec?'Récord: '+bestOf(g.id)+(g.unit?' '+g.unit:''):g.id==='diario'?(dailyDone?'✅ Hecho hoy':'Pendiente'):''}</small></div></a>`).join('');
+  };
+  draw();
+  $$('.chip[data-c]',app).forEach(ch=>ch.onclick=()=>{cat=ch.dataset.c;sessionStoragePut('fgcat',cat);$$('.chip[data-c]',app).forEach(x=>x.classList.toggle('on',x===ch));draw()});
+}
+function sessionStorageGet(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
+function sessionStoragePut(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
+
+function Perfil(app){
+  const s=Store.data,l=lvl(s.xp),a=lvlStart(l),b=lvlStart(l+1);
+  const rows=GAMES.map(g=>{const r=s.games[g.id];return`<tr><td>${g.i} <a href="#/${g.id}" style="color:inherit">${esc(g.t)}</a></td><td align="center">${r?r.played:0}</td><td align="center"><b class="g">${g.rec&&r?r.best:'—'}</b></td></tr>`}).join('');
+  const lbs=GAMES.filter(g=>g.rec&&(s.lb[g.id]||[]).length).map(g=>`<div class="st" style="display:block"><b>${g.i} ${esc(g.t)}</b><br>${s.lb[g.id].map((e,i)=>`<span class="mut sm">${i+1}º <b class="gold">${e.s}</b> (${e.d})</span>`).join(' · ')}</div>`).join('');
+  app.innerHTML=`<div class="ghead"><span style="font-size:28px">🏅</span><b>Mi perfil</b><a class="back" href="#/home">← Inicio</a></div>
+  <div class="card center"><div class="big g" style="font-size:54px">NIVEL ${l}</div><div class="bar" style="max-width:420px;margin:10px auto"><i style="width:${Math.round((s.xp-a)/(b-a)*100)}%"></i></div><p class="mut sm">${s.xp} XP · faltan ${b-s.xp} para el nivel ${l+1}</p></div>
+  <h2 class="sec">🏅 Logros (${Object.keys(s.badges).length}/${BADGES.length})</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">${BADGES.map(x=>`<div class="badge ${s.badges[x.id]?'on':''}"><span class="bi">${x.i}</span><div><b>${esc(x.n)}</b><span>${esc(x.d)}</span></div></div>`).join('')}</div>
+  <h2 class="sec">📊 Estadísticas</h2><div class="card"><table style="width:100%;font-size:13px;border-collapse:collapse"><tr class="mut"><th align="left">Juego</th><th>Partidas</th><th>Récord</th></tr>${rows}</table></div>
+  ${lbs?`<h2 class="sec">🏆 Mis mejores marcas</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">${lbs}</div>`:''}
+  <h2 class="sec">⚙️ Datos</h2><div class="card"><div class="row"><button class="btn sm" id="snd">${s.sound?'🔊 Sonido: sí':'🔇 Sonido: no'}</button><button class="btn sm" id="ex">📤 Exportar progreso</button><button class="btn sm" id="im">📥 Importar</button><button class="btn sm red" id="rs">🗑️ Borrar todo</button></div><p class="mut sm" style="margin-top:10px">Tu progreso se guarda solo en este navegador. Exporta una copia si cambias de dispositivo.</p><textarea id="ta" style="display:none;width:100%;height:120px;margin-top:10px"></textarea></div>`;
+  $('#snd').onclick=e=>{s.sound=!s.sound;Store.save();e.target.textContent=s.sound?'🔊 Sonido: sí':'🔇 Sonido: no'};
+  const ta=$('#ta');
+  $('#ex').onclick=()=>{ta.style.display='block';ta.value=JSON.stringify(s);ta.select();try{navigator.clipboard.writeText(ta.value);toast('Copiado al portapapeles')}catch(e){}};
+  $('#im').onclick=()=>{
+    if(ta.style.display==='none'||!ta.value){ta.style.display='block';ta.value='';ta.placeholder='Pega aquí tu progreso exportado y vuelve a pulsar Importar';return}
+    try{const d=JSON.parse(ta.value);if(typeof d.xp!=='number')throw 0;Store.data=Object.assign(Store.data,d);Store.save();renderXP();toast('Progreso importado');Perfil(app)}catch(e){toast('Texto no válido')}
+  };
+  $('#rs').onclick=()=>{if(confirm('¿Borrar todo tu progreso? No se puede deshacer.')){try{localStorage.removeItem(KEY)}catch(e){}Store.load();renderXP();toast('Progreso borrado');route()}};
+}
+
+function buildMenu(){
+  $('#menu').innerHTML='<div class="mg">'+GAMES.map(g=>`<a href="#/${g.id}"><span style="font-size:20px">${g.i}</span>${esc(g.t)}</a>`).join('')+'</div>';
+  const tog=()=>$('#menu').classList.toggle('open');
+  $('#gmBtn').onclick=e=>{e.stopPropagation();tog()};$('#burger').onclick=e=>{e.stopPropagation();tog()};
+  document.addEventListener('click',e=>{if(!e.target.closest('#menu'))$('#menu').classList.remove('open')});
+}
+buildMenu();renderXP();
+window.addEventListener('hashchange',route);
+route();
+</script></body></html>
