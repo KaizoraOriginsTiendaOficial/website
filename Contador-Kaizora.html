@@ -131,6 +131,7 @@ function iniciarPanel(){
  const K=E.kick||KDEF;$('khost').value=K.host;$('kport').value=K.port;$('kpass').value=K.pass;$('kpk').value=K.pk;$('ksub').value=K.sub;$('kres').value=K.res;$('kgift').value=K.gift;$('kfol').value=K.fol;
  ['khost','kport','kpass','kpk','ksub','kres','kgift','kfol'].forEach(i=>$(i).addEventListener('change',leerAjustes));
  pintarPanel();
+ setTimeout(()=>{if(E.kick&&E.kick.auto)kConectar();},400);   // se reconecta sola si la dejaste conectada
  document.addEventListener('keydown',ev=>{if(/INPUT|SELECT|TEXTAREA/.test(ev.target.tagName))return;
   if(ev.ctrlKey&&ev.key.toLowerCase()==='z'){deshacer();ev.preventDefault();return;}
   if(ev.key==='ArrowUp'){mover(paso(),'manual');ev.preventDefault();return;}if(ev.key==='ArrowDown'){mover(-paso(),'manual');ev.preventDefault();return;}
@@ -138,7 +139,7 @@ function iniciarPanel(){
 }
 function leerAjustes(){E.titulo=$('tit').value;E.color=$('col').value;E.tam=parseInt($('tam').value)||160;
  E.yt={key:$('ykey').value.trim(),video:$('yvid').value.trim(),seg:Math.max(3,parseFloat($('yseg').value)||6),sc:parseFloat($('ysc').value)||0,mi:parseFloat($('ymi').value)||0,owner:$('yown').checked};
- E.kick={host:$('khost').value.trim()||'127.0.0.1',port:parseInt($('kport').value)||8080,pass:$('kpass').value,pk:parseFloat($('kpk').value)||0,sub:parseFloat($('ksub').value)||0,res:parseFloat($('kres').value)||0,gift:parseFloat($('kgift').value)||0,fol:parseFloat($('kfol').value)||0};guardar();}
+ E.kick={host:$('khost').value.trim()||'127.0.0.1',port:parseInt($('kport').value)||8080,pass:$('kpass').value,pk:parseFloat($('kpk').value)||0,sub:parseFloat($('ksub').value)||0,res:parseFloat($('kres').value)||0,gift:parseFloat($('kgift').value)||0,fol:parseFloat($('kfol').value)||0,auto:!!(E.kick&&E.kick.auto)};guardar();}
 function paso(){return parseFloat($('paso').value)||1;}
 function mover(d,motivo){aplicar(E,d,motivo);guardar();pintarPanel();}
 function poner(){const v=parseFloat($('fijar').value);if(isNaN(v))return;mover(v-E.puntos,'valor fijado');}
@@ -166,7 +167,7 @@ function kEstado(t,ok){const e=$('kest');e.textContent=t;e.className=ok===undefi
 async function sha(t){return new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)));}
 function b64(u){let s='';u.forEach(b=>s+=String.fromCharCode(b));return btoa(s);}
 function kSuscribir(){kWs.send(JSON.stringify({request:'Subscribe',id:'kz-sub',events:{Kick:['Subscription','Resubscription','GiftSubscription','MassGiftSubscription','KicksGifted','Follow']}}));}
-function kConectar(){leerAjustes();kDesconectar(true);kOn=true;kMem={};kEstado('Conectando a Streamer.bot…');
+function kConectar(){leerAjustes();E.kick.auto=true;guardar();kDesconectar(true);kOn=true;kMem={};kEstado('Conectando a Streamer.bot…');
  try{kWs=new WebSocket('ws://'+E.kick.host+':'+E.kick.port+'/');}catch(e){kEstado('Dirección no válida: '+e,false);return;}
  kWs.onopen=()=>kEstado('Conectado al socket, esperando a Streamer.bot…',true);
  kWs.onerror=()=>kEstado('No pude conectar. ¿Streamer.bot está abierto y con el WebSocket Server iniciado?',false);
@@ -180,7 +181,7 @@ function kConectar(){leerAjustes();kDesconectar(true);kOn=true;kMem={};kEstado('
   if(m.id==='kz-auth'){if(m.status==='ok')kSuscribir();else kEstado('Contraseña incorrecta.',false);return;}
   if(m.id==='kz-sub'){kEstado(m.status==='ok'?'Conectado a Streamer.bot y escuchando Kick.':'Streamer.bot no aceptó la suscripción: '+(m.error||''),m.status==='ok');return;}
   if(m.event&&m.event.source==='Kick')kProcesar(m.event.type,m.data);};}
-function kDesconectar(silencio){kOn=false;if(kTim)clearTimeout(kTim);try{if(kWs){kWs.onclose=null;kWs.close();}}catch(e){}kWs=null;if(!silencio)kEstado('Desconectado.');}
+function kDesconectar(silencio){kOn=false;if(kTim)clearTimeout(kTim);try{if(kWs){kWs.onclose=null;kWs.close();}}catch(e){}kWs=null;if(!silencio){E.kick.auto=false;guardar();kEstado('Desconectado.');}}
 function kProcesar(tipo,d){if(d&&d.isTest===true&&false)return;
  kRaw.unshift(new Date().toLocaleTimeString()+' '+tipo+' '+JSON.stringify(d).slice(0,260));kRaw=kRaw.slice(0,6);$('kraw').textContent=kRaw.join('\n');$('kraw').style.whiteSpace='pre-wrap';
  kickEvento(tipo,d,E.kick,kMem,Date.now()).forEach(x=>{if(x.aviso){kEstado('Llegó un KicksGifted pero no encuentro la cantidad: mándame la línea de arriba.',false);}else mover(x.delta,x.motivo);});}
