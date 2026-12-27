@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Contador Kaizora</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#0b0e0a;color:#eee}
+body.ov{background:transparent;overflow:hidden}
+#ov{display:none;text-align:center;padding:10px}
+body.ov #ov{display:block}body.ov #panel{display:none}
+#ovt{font-size:34px;font-weight:800;letter-spacing:4px;color:#53fc18;text-shadow:0 2px 8px #000a}
+#ovn{font-size:var(--tam,160px);font-weight:900;line-height:1;text-shadow:0 4px 16px #000b;transition:transform .15s}
+#ovn.sube{transform:scale(1.12);color:#53fc18!important}#ovn.baja{transform:scale(.9);color:#ff4d4d!important}
+#pop{position:absolute;left:0;right:0;top:48%;font-size:40px;font-weight:800;opacity:0;text-shadow:0 2px 8px #000}
+#pop.go{animation:pop 1.6s ease-out}
+@keyframes pop{0%{opacity:0;transform:translateY(20px)}15%{opacity:1}100%{opacity:0;transform:translateY(-70px)}}
+#panel{max-width:980px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:0 0 10px}h2{font-size:15px;margin:18px 0 6px;color:#53fc18}
+.card{background:#141a12;border:1px solid #23311d;border-radius:10px;padding:12px;margin-bottom:12px}
+.num{font-size:64px;font-weight:900;text-align:center}
+button{background:#263020;color:#fff;border:0;border-radius:6px;padding:8px 12px;margin:2px;cursor:pointer;font-size:14px}
+button:hover{background:#34432b}button.g{background:#53fc18;color:#0b0e0a;font-weight:700}button.r{background:#b3304a}button.a{background:#53fc18;color:#0b0e0a;font-weight:700}
+input,select{background:#0b0e0a;color:#eee;border:1px solid #444;border-radius:5px;padding:6px;font-size:14px}
+table{width:100%;border-collapse:collapse}td,th{padding:3px;text-align:left;font-size:13px}
+.fila{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+small,.nota{color:#8fa089;font-size:12px}#log{max-height:170px;overflow:auto;font-size:13px}
+.ok{color:#53fc18}.mal{color:#ff6b6b}
+</style></head><body>
+<div id="ov"><div id="ovt"></div><div id="ovn">0</div><div id="pop"></div></div>
+<div id="panel">
+<h1><span style="color:#53fc18">KICK</span> · Contador Kaizora <small>— panel</small></h1>
+<div class="card"><div id="pt" class="nota"></div><div class="num" id="n">0</div>
+<div class="fila" style="justify-content:center">
+<button class="r" onclick="mover(-10,'manual')">-10</button><button class="r" onclick="mover(-5,'manual')">-5</button><button class="r" onclick="mover(-1,'manual')">-1</button>
+<button class="g" onclick="mover(1,'manual')">+1</button><button class="g" onclick="mover(5,'manual')">+5</button><button class="g" onclick="mover(10,'manual')">+10</button>
+</div>
+<div class="fila" style="justify-content:center;margin-top:6px">
+<input id="paso" type="number" value="1" style="width:80px"> <button onclick="mover(-paso(),'manual')">Restar</button><button onclick="mover(paso(),'manual')">Sumar</button>
+<input id="fijar" type="number" placeholder="valor" style="width:90px"><button onclick="poner()">Poner este valor</button>
+<button onclick="deshacer()">↶ Deshacer</button><button id="brs" class="r" onclick="reiniciar()">Reiniciar a 0</button>
+</div></div>
+
+<div class="card"><h2>Acciones (cada botón suma o resta lo que pongas)</h2>
+<div id="btns" class="fila"></div>
+<table id="tr"></table>
+<button class="a" onclick="nuevaRegla()">+ Añadir acción</button>
+<div class="nota">«Tecla»: una letra o número; funciona cuando este panel está seleccionado (también ↑ suma y ↓ resta el valor de «Paso»; Ctrl+Z deshace). «Palabra del chat»: si alguien escribe esa palabra en el chat de YouTube, se aplica la acción.</div></div>
+
+<div class="card"><h2>Kick (vía Streamer.bot)</h2>
+<div class="nota">Streamer.bot es un programa gratis para tu PC: conecta tu cuenta de Kick en <b>Platforms → Kick</b> y arranca <b>Servers/Clients → WebSocket Server</b> (por defecto 127.0.0.1:8080). Esta página se conecta a él y recibe los eventos de tu canal.</div>
+<div class="fila" style="margin-top:6px">Dirección <input id="khost" style="width:110px"> Puerto <input id="kport" type="number" style="width:70px"> Contraseña (si la pusiste) <input id="kpass" type="password" style="width:120px">
+<button class="g" onclick="kConectar()">Conectar</button><button onclick="kDesconectar()">Desconectar</button></div>
+<table style="margin-top:6px">
+<tr><td>Por cada <b>Kick</b> regalado (donación)</td><td><input id="kpk" type="number" step="0.01" style="width:80px"> puntos</td></tr>
+<tr><td>Sub nueva</td><td><input id="ksub" type="number" step="0.01" style="width:80px"> puntos</td></tr>
+<tr><td>Resub (renovación)</td><td><input id="kres" type="number" step="0.01" style="width:80px"> puntos</td></tr>
+<tr><td>Por cada sub regalada (también cuenta las de un regalo masivo)</td><td><input id="kgift" type="number" step="0.01" style="width:80px"> puntos</td></tr>
+<tr><td>Follow nuevo</td><td><input id="kfol" type="number" step="0.01" style="width:80px"> puntos</td></tr></table>
+<div id="kest" class="nota">Desconectado.</div>
+<div class="nota">Últimos eventos de Kick recibidos (por si algo no cuenta, esto me dice cómo vienen):</div><div id="kraw" class="nota" style="max-height:110px;overflow:auto;font-family:monospace"></div></div>
+
+<details class="card"><summary style="cursor:pointer"><b>YouTube en directo (opcional, no hace falta para Kick)</b></summary><h2 style="display:none"></h2>
+<div class="fila"><input id="ykey" placeholder="API key de YouTube" style="width:260px" type="password"><input id="yvid" placeholder="ID del video en directo" style="width:200px">
+<button class="g" onclick="conectar()">Conectar</button><button onclick="desconectar()">Desconectar</button></div>
+<div class="fila" style="margin-top:6px">Super Chat: <input id="ysc" type="number" step="0.1" style="width:70px"> puntos por cada 1 de moneda &nbsp;·&nbsp; Miembro nuevo: <input id="ymi" type="number" style="width:70px"> puntos &nbsp;·&nbsp; Revisar cada <input id="yseg" type="number" style="width:60px"> s</div>
+<div class="fila" style="margin-top:6px"><label><input id="yown" type="checkbox"> Aceptar órdenes del dueño del chat: <b>!sumar 5</b>, <b>!restar 3</b>, <b>!poner 100</b>, <b>!reset</b></label></div>
+<div id="yest" class="nota">Desconectado.</div>
+<div class="nota">La clave se guarda solo en este navegador/panel de OBS, no dentro del archivo. Cada consulta gasta cuota de tu proyecto de Google; con 6 s o más aguanta varias horas de directo.</div></details>
+
+<div class="card"><h2>Apariencia del contador</h2>
+<div class="fila">Título <input id="tit" style="width:160px"> Color <input id="col" type="color"> Tamaño <input id="tam" type="number" style="width:80px"> px</div>
+<div class="nota">En OBS: Fuentes → Navegador → pega esta URL (ancho 700, alto 300). Este mismo panel va en Docks → Docks de navegador personalizados. Los dos tienen que cargar el mismo archivo.</div>
+<div class="fila"><input id="urlov" readonly style="width:100%"></div></div>
+
+<div class="card"><h2>Historial</h2><div id="log"></div></div>
+</div>
+<script>
+//#LOGICA
+const DEF={puntos:0,titulo:'PUNTOS',color:'#ffffff',tam:160,
+ reglas:[{id:1,nombre:'Regalo',delta:10,tecla:'g',palabra:'',activa:true},{id:2,nombre:'Penalización',delta:-5,tecla:'p',palabra:'',activa:true},{id:3,nombre:'Like',delta:1,tecla:'l',palabra:'',activa:true}],
+ yt:{key:'',video:'',seg:6,sc:1,mi:50,owner:true},kick:{host:'127.0.0.1',port:8080,pass:'',pk:1,sub:50,res:50,gift:50,fol:0},hist:[],ultimo:null};
+function aplicar(e,delta,motivo){const antes=e.puntos;e.puntos=Math.round((e.puntos+delta)*100)/100;
+ e.hist.push({t:Date.now(),delta:delta,motivo:motivo,antes:antes});if(e.hist.length>200)e.hist.shift();
+ e.ultimo={id:Date.now()+Math.random(),delta:delta,motivo:motivo};return e;}
+function deshacerUno(e){const h=e.hist.pop();if(h){e.puntos=h.antes;e.ultimo=null;}return !!h;}
+function porPalabra(reglas,texto){const t=(texto||'').toLowerCase(),r=[];
+ for(const x of reglas){if(x.activa&&x.palabra&&t.includes(x.palabra.toLowerCase()))r.push(x);}return r;}
+function parseOrden(texto){const m=/^\s*!(sumar|restar|poner|reset)\b\s*(-?\d+(?:[.,]\d+)?)?/i.exec(texto||'');if(!m)return null;
+ const n=m[2]!==undefined?parseFloat(m[2].replace(',','.')):null;const k=m[1].toLowerCase();
+ if(k==='reset')return{tipo:'reset'};if(n===null||isNaN(n))return null;return{tipo:k,n:n};}
+function puntosSuperChat(micros,pu){return Math.round((micros/1e6)*pu*100)/100;}
+const KDEF={host:'127.0.0.1',port:8080,pass:'',pk:1,sub:50,res:50,gift:50,fol:0};
+function nombreDe(u){return (u&&(u.name||u.login))||'';}
+function idDe(d){if(!d||d.isAnonymous)return 'anon';const u=d.user||{};return String(u.id||u.login||u.name||'anon');}
+function cantidadKicks(d){if(!d||typeof d!=='object')return null;
+ for(const k of ['amount','kicks','kicksAmount','quantity','value','total']){if(typeof d[k]==='number'&&isFinite(d[k]))return d[k];if(typeof d[k]==='string'&&d[k]!==''&&isFinite(+d[k]))return +d[k];}
+ for(const k of Object.keys(d)){if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])){const r=cantidadKicks(d[k]);if(r!==null)return r;}}return null;}
+// Devuelve [{delta,motivo}] para un evento de Kick. mem guarda los regalos recientes para no contar dos veces (suelto + masivo).
+function kickEvento(tipo,d,c,mem,now){d=d||{};const out=[];const quien=d.isAnonymous?'Anónimo':nombreDe(d.user)||'?';const gid=idDe(d);
+ mem.sueltas=mem.sueltas||{};mem.masivo=mem.masivo||{};
+ if(tipo==='Subscription'){if(c.sub)out.push({delta:c.sub,motivo:'Sub · '+quien});}
+ else if(tipo==='Resubscription'){if(c.res)out.push({delta:c.res,motivo:'Resub · '+quien});}
+ else if(tipo==='Follow'){if(c.fol)out.push({delta:c.fol,motivo:'Follow · '+quien});}
+ else if(tipo==='KicksGifted'){const n=cantidadKicks(d);if(n===null)out.push({delta:0,motivo:'KicksGifted sin cantidad reconocida',aviso:true});else{const p=Math.round(n*c.pk*100)/100;if(p)out.push({delta:p,motivo:n+' Kicks · '+(d.sender?nombreDe(d.sender):quien)});}}
+ else if(tipo==='GiftSubscription'){const m=mem.masivo[gid];
+  if(m&&now-m.t<10000&&m.rest>0){m.rest--;}
+  else{(mem.sueltas[gid]=(mem.sueltas[gid]||[]).filter(t=>now-t<10000)).push(now);if(c.gift)out.push({delta:c.gift,motivo:'Sub regalada · '+quien});}}
+ else if(tipo==='MassGiftSubscription'){const n=Array.isArray(d.recipients)?d.recipients.length:(d.quantity||d.total||d.amount||1);
+  const ya=(mem.sueltas[gid]||[]).filter(t=>now-t<10000).length;const extra=Math.max(0,n-ya);
+  mem.masivo[gid]={t:now,rest:extra};mem.sueltas[gid]=[];if(extra&&c.gift)out.push({delta:Math.round(extra*c.gift*100)/100,motivo:n+' subs regaladas · '+quien});}
+ return out;}
+//#FIN
+const LS='kz_contador_v1',CH='kz_contador_canal';
+let E=cargar();const canal=('BroadcastChannel' in window)?new BroadcastChannel(CH):null;
+function cargar(){try{const s=JSON.parse(localStorage.getItem(LS));if(s)return Object.assign({},JSON.parse(JSON.stringify(DEF)),s);}catch(e){}return JSON.parse(JSON.stringify(DEF));}
+function guardar(){try{localStorage.setItem(LS,JSON.stringify(E));}catch(e){}if(canal)canal.postMessage(E);}
+const $=id=>document.getElementById(id);
+const modoOv=new URLSearchParams(location.search).get('vista')==='contador';
+if(modoOv){document.body.classList.add('ov');
+ const pintar=(nuevo)=>{const viejo=E.ultimo&&E.ultimo.id;E=nuevo;$('ovt').textContent=E.titulo;$('ovn').style.color=E.color;document.documentElement.style.setProperty('--tam',E.tam+'px');
+  const n=$('ovn');const antes=parseFloat(n.textContent)||0;n.textContent=E.puntos;
+  if(E.ultimo&&E.ultimo.id!==viejo){const d=E.ultimo.delta;n.classList.remove('sube','baja');void n.offsetWidth;n.classList.add(d>=0?'sube':'baja');setTimeout(()=>n.classList.remove('sube','baja'),500);
+   const p=$('pop');p.textContent=(d>=0?'+':'')+d+(E.ultimo.motivo&&E.ultimo.motivo!=='manual'?'  '+E.ultimo.motivo:'');p.style.color=d>=0?'#53fc18':'#ff6b6b';p.classList.remove('go');void p.offsetWidth;p.classList.add('go');}};
+ pintar(E);if(canal)canal.onmessage=ev=>pintar(Object.assign({},JSON.parse(JSON.stringify(DEF)),ev.data));
+ window.addEventListener('storage',ev=>{if(ev.key===LS)pintar(cargar());});setInterval(()=>pintar(cargar()),1500);
+}else{iniciarPanel();}
+function iniciarPanel(){
+ $('urlov').value=location.href.split('?')[0]+'?vista=contador';
+ $('tit').value=E.titulo;$('col').value=E.color;$('tam').value=E.tam;
+ $('ykey').value=E.yt.key;$('yvid').value=E.yt.video;$('yseg').value=E.yt.seg;$('ysc').value=E.yt.sc;$('ymi').value=E.yt.mi;$('yown').checked=E.yt.owner;
+ ['tit','col','tam','ykey','yvid','yseg','ysc','ymi','yown'].forEach(i=>$(i).addEventListener('change',leerAjustes));
+ const K=E.kick||KDEF;$('khost').value=K.host;$('kport').value=K.port;$('kpass').value=K.pass;$('kpk').value=K.pk;$('ksub').value=K.sub;$('kres').value=K.res;$('kgift').value=K.gift;$('kfol').value=K.fol;
+ ['khost','kport','kpass','kpk','ksub','kres','kgift','kfol'].forEach(i=>$(i).addEventListener('change',leerAjustes));
+ pintarPanel();
+ document.addEventListener('keydown',ev=>{if(/INPUT|SELECT|TEXTAREA/.test(ev.target.tagName))return;
+  if(ev.ctrlKey&&ev.key.toLowerCase()==='z'){deshacer();ev.preventDefault();return;}
+  if(ev.key==='ArrowUp'){mover(paso(),'manual');ev.preventDefault();return;}if(ev.key==='ArrowDown'){mover(-paso(),'manual');ev.preventDefault();return;}
+  const r=E.reglas.find(x=>x.activa&&x.tecla&&x.tecla.toLowerCase()===ev.key.toLowerCase());if(r)mover(r.delta,r.nombre);});
+}
+function leerAjustes(){E.titulo=$('tit').value;E.color=$('col').value;E.tam=parseInt($('tam').value)||160;
+ E.yt={key:$('ykey').value.trim(),video:$('yvid').value.trim(),seg:Math.max(3,parseFloat($('yseg').value)||6),sc:parseFloat($('ysc').value)||0,mi:parseFloat($('ymi').value)||0,owner:$('yown').checked};
+ E.kick={host:$('khost').value.trim()||'127.0.0.1',port:parseInt($('kport').value)||8080,pass:$('kpass').value,pk:parseFloat($('kpk').value)||0,sub:parseFloat($('ksub').value)||0,res:parseFloat($('kres').value)||0,gift:parseFloat($('kgift').value)||0,fol:parseFloat($('kfol').value)||0};guardar();}
+function paso(){return parseFloat($('paso').value)||1;}
+function mover(d,motivo){aplicar(E,d,motivo);guardar();pintarPanel();}
+function poner(){const v=parseFloat($('fijar').value);if(isNaN(v))return;mover(v-E.puntos,'valor fijado');}
+function deshacer(){if(deshacerUno(E)){guardar();pintarPanel();}}
+let confirmando=0;function reiniciar(){const b=$('brs');if(!confirmando){confirmando=1;b.textContent='¿Seguro? Pulsa otra vez';setTimeout(()=>{confirmando=0;b.textContent='Reiniciar a 0';},3000);return;}
+ confirmando=0;b.textContent='Reiniciar a 0';mover(-E.puntos,'reinicio');}
+function nuevaRegla(){E.reglas.push({id:Date.now(),nombre:'Nueva acción',delta:1,tecla:'',palabra:'',activa:true});guardar();pintarPanel();}
+function pintarPanel(){
+ $('n').textContent=E.puntos;$('pt').textContent=E.titulo;
+ const b=$('btns');b.innerHTML='';E.reglas.filter(r=>r.activa).forEach(r=>{const x=document.createElement('button');x.className=r.delta>=0?'g':'r';x.textContent=r.nombre+' ('+(r.delta>=0?'+':'')+r.delta+')'+(r.tecla?' ['+r.tecla+']':'');x.onclick=()=>mover(r.delta,r.nombre);b.appendChild(x);});
+ const t=$('tr');t.innerHTML='<tr><th>Activa</th><th>Nombre</th><th>Puntos (±)</th><th>Tecla</th><th>Palabra del chat</th><th></th></tr>';
+ E.reglas.forEach((r,i)=>{const tr=document.createElement('tr');
+  const celda=(el)=>{const td=document.createElement('td');td.appendChild(el);tr.appendChild(td);};
+  const mk=(tipo,val,ancho,campo,conv)=>{const e=document.createElement('input');e.type=tipo;e.style.width=ancho;if(tipo==='checkbox')e.checked=val;else e.value=val;
+   e.onchange=()=>{r[campo]=tipo==='checkbox'?e.checked:conv?conv(e.value):e.value;guardar();pintarPanel();};return e;};
+  celda(mk('checkbox',r.activa,'auto','activa'));celda(mk('text',r.nombre,'150px','nombre'));celda(mk('number',r.delta,'80px','delta',v=>parseFloat(v)||0));
+  celda(mk('text',r.tecla,'50px','tecla',v=>v.slice(0,1)));celda(mk('text',r.palabra,'150px','palabra'));
+  const q=document.createElement('button');q.className='r';q.textContent='✕';q.onclick=()=>{E.reglas.splice(i,1);guardar();pintarPanel();};celda(q);t.appendChild(tr);});
+ const l=$('log');l.innerHTML='';E.hist.slice(-40).reverse().forEach(h=>{const d=document.createElement('div');d.className=h.delta>=0?'ok':'mal';
+  d.textContent=new Date(h.t).toLocaleTimeString()+'  '+(h.delta>=0?'+':'')+h.delta+'  '+h.motivo+'  → '+(Math.round((h.antes+h.delta)*100)/100);l.appendChild(d);});
+}
+// ---------- Kick (Streamer.bot) ----------
+let kWs=null,kOn=false,kMem={},kRaw=[],kTim=null;
+function kEstado(t,ok){const e=$('kest');e.textContent=t;e.className=ok===undefined?'nota':ok?'ok':'mal';}
+async function sha(t){return new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)));}
+function b64(u){let s='';u.forEach(b=>s+=String.fromCharCode(b));return btoa(s);}
+function kSuscribir(){kWs.send(JSON.stringify({request:'Subscribe',id:'kz-sub',events:{Kick:['Subscription','Resubscription','GiftSubscription','MassGiftSubscription','KicksGifted','Follow']}}));}
+function kConectar(){leerAjustes();kDesconectar(true);kOn=true;kMem={};kEstado('Conectando a Streamer.bot…');
+ try{kWs=new WebSocket('ws://'+E.kick.host+':'+E.kick.port+'/');}catch(e){kEstado('Dirección no válida: '+e,false);return;}
+ kWs.onopen=()=>kEstado('Conectado al socket, esperando a Streamer.bot…',true);
+ kWs.onerror=()=>kEstado('No pude conectar. ¿Streamer.bot está abierto y con el WebSocket Server iniciado?',false);
+ kWs.onclose=()=>{if(kOn){kEstado('Se cortó la conexión, reintento en 3 s…',false);kTim=setTimeout(kConectar,3000);}};
+ kWs.onmessage=async ev=>{let m;try{m=JSON.parse(ev.data);}catch(e){return;}
+  if(m.request==='Hello'){
+   if(m.authentication&&m.authentication.challenge){if(!E.kick.pass){kEstado('Streamer.bot pide contraseña y no la pusiste.',false);return;}
+    const sec=b64(await sha(E.kick.pass+m.authentication.salt));const au=b64(await sha(sec+m.authentication.challenge));
+    kWs.send(JSON.stringify({request:'Authenticate',authentication:au,id:'kz-auth'}));}
+   else kSuscribir();return;}
+  if(m.id==='kz-auth'){if(m.status==='ok')kSuscribir();else kEstado('Contraseña incorrecta.',false);return;}
+  if(m.id==='kz-sub'){kEstado(m.status==='ok'?'Conectado a Streamer.bot y escuchando Kick.':'Streamer.bot no aceptó la suscripción: '+(m.error||''),m.status==='ok');return;}
+  if(m.event&&m.event.source==='Kick')kProcesar(m.event.type,m.data);};}
+function kDesconectar(silencio){kOn=false;if(kTim)clearTimeout(kTim);try{if(kWs){kWs.onclose=null;kWs.close();}}catch(e){}kWs=null;if(!silencio)kEstado('Desconectado.');}
+function kProcesar(tipo,d){if(d&&d.isTest===true&&false)return;
+ kRaw.unshift(new Date().toLocaleTimeString()+' '+tipo+' '+JSON.stringify(d).slice(0,260));kRaw=kRaw.slice(0,6);$('kraw').textContent=kRaw.join('\n');$('kraw').style.whiteSpace='pre-wrap';
+ kickEvento(tipo,d,E.kick,kMem,Date.now()).forEach(x=>{if(x.aviso){kEstado('Llegó un KicksGifted pero no encuentro la cantidad: mándame la línea de arriba.',false);}else mover(x.delta,x.motivo);});}
+// ---------- YouTube ----------
+let yOn=false,yVistos=new Set(),yTimer=null,yChat=null,yTok=null,yPrimera=true;
+function estado(t,ok){const e=$('yest');e.textContent=t;e.className=ok===undefined?'nota':ok?'ok':'mal';}
+async function conectar(){leerAjustes();if(!E.yt.key||!E.yt.video){estado('Falta la API key o el ID del video.',false);return;}
+ desconectar();estado('Conectando…');
+ try{const r=await fetch('https://www.googleapis.com/youtube/v3/videos?part=liveStreamingDetails&id='+encodeURIComponent(E.yt.video)+'&key='+encodeURIComponent(E.yt.key));
+  const j=await r.json();if(j.error){estado('YouTube dice: '+(j.error.message||'error'),false);return;}
+  yChat=j.items&&j.items[0]&&j.items[0].liveStreamingDetails&&j.items[0].liveStreamingDetails.activeLiveChatId;
+  if(!yChat){estado('Ese video no tiene un chat en directo activo (¿ya empezó el stream?).',false);return;}
+  yOn=true;yPrimera=true;yTok=null;yVistos=new Set();estado('Conectado. Solo cuenta lo que se escriba a partir de ahora.',true);sondear();
+ }catch(e){estado('No pude conectar: '+e,false);}}
+function desconectar(){yOn=false;if(yTimer)clearTimeout(yTimer);yTimer=null;estado('Desconectado.');}
+async function sondear(){if(!yOn)return;let espera=E.yt.seg*1000;
+ try{let u='https://www.googleapis.com/youtube/v3/liveChat/messages?liveChatId='+encodeURIComponent(yChat)+'&part=snippet,authorDetails&maxResults=200&key='+encodeURIComponent(E.yt.key);if(yTok)u+='&pageToken='+encodeURIComponent(yTok);
+  const r=await fetch(u);const j=await r.json();
+  if(j.error){estado('YouTube dice: '+(j.error.message||'error'),false);if(j.error.code===403||j.error.code===404){yOn=false;return;}}
+  else{yTok=j.nextPageToken||yTok;espera=Math.max(espera,j.pollingIntervalMillis||0);
+   for(const it of (j.items||[])){if(yVistos.has(it.id))continue;yVistos.add(it.id);if(!yPrimera)procesar(it);}
+   yPrimera=false;estado('Conectado · último chequeo '+new Date().toLocaleTimeString(),true);}
+ }catch(e){estado('Fallo de red, reintento…',false);}
+ if(yOn)yTimer=setTimeout(sondear,espera);}
+function procesar(it){const s=it.snippet||{},a=it.authorDetails||{};const quien=a.displayName||'?';
+ if(s.type==='textMessageEvent'){const txt=s.displayMessage||'';
+  if(E.yt.owner&&(a.isChatOwner)){const o=parseOrden(txt);if(o){if(o.tipo==='sumar')mover(o.n,'!sumar');else if(o.tipo==='restar')mover(-o.n,'!restar');else if(o.tipo==='poner')mover(o.n-E.puntos,'!poner');else if(o.tipo==='reset')mover(-E.puntos,'!reset');return;}}
+  porPalabra(E.reglas,txt).forEach(r=>mover(r.delta,r.nombre+' · '+quien));}
+ else if((s.type==='superChatEvent'||s.type==='superStickerEvent')&&E.yt.sc){const d=s.superChatDetails||s.superStickerDetails||{};const p=puntosSuperChat(parseFloat(d.amountMicros)||0,E.yt.sc);if(p)mover(p,'Super Chat · '+quien);}
+ else if(s.type==='newSponsorEvent'&&E.yt.mi){mover(E.yt.mi,'Miembro nuevo · '+quien);}}
+</script></body></html>
